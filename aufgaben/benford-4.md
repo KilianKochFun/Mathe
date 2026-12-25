@@ -58,13 +58,17 @@ Zwischen $v+n$ und $u+n+1$ passiert auch noch etwas.
 Gleichheit gilt zum Beispiel für $f=2\cdot\mathbf 1_{[0,1/2)}$.
 
 ### Lösung
-Sei $u<v$. In (b) wurden nur die Zuwächse von $u+n$ nach $v+n$ benutzt. Mit den Zuwächsen von $v+n$ nach $u+n+1$ gilt
+Sei $u<v$. Die Punkte aus (b) bilden eine einzige geordnete Folge
+$$\dots<u+n<v+n<u+n+1<\dots$$
+Ihre Schritte wechseln sich ab: von $u+n$ nach $v+n$, dann von $v+n$ nach $u+n+1$. Jeder Punkt beendet einen Schritt und beginnt den nächsten, aber jeder Schritt kommt nur einmal vor. In (b) wurde nur die erste Art benutzt. Mit beiden gilt
 $$\begin{aligned}
 &\sum_{n\in\mathbb Z}|f(v+n)-f(u+n)|\\[4pt]
 &\;+\sum_{n\in\mathbb Z}|f(u+n+1)-f(v+n)|\\[4pt]
 &\le\mathrm{TV}(f).
 \end{aligned}$$
-Die erste Summe ist mindestens $|F(v)-F(u)|$. Die zweite auch, denn $\sum_n f(u+n+1)=F(u)$. Zusammen ist $2\,|F(v)-F(u)|\le\mathrm{TV}(f)$.
+Für endlich viele Schritte ist das die Definition von $\mathrm{TV}(f)$. Alle Summanden sind $\ge0$, also gilt es auch im Grenzwert.
+
+Nach (b) sind $F(u)$ und $F(v)$ endlich, man darf die Reihen also aufteilen. Nach der Dreiecksungleichung ist die erste Summe mindestens $|F(v)-F(u)|$. Die zweite auch, denn $\sum_n f(u+n+1)=F(u)$. Zusammen ist $2\,|F(v)-F(u)|\le\mathrm{TV}(f)$.
 
 **Beispiel.** $f=2\cdot\mathbf 1_{[0,1/2)}$ springt einmal um 2 nach oben und einmal um 2 nach unten, also $\mathrm{TV}(f)=4$. Auf $[0,1)$ ist $F=f$, und $F(0)-F(\frac12)=2=\frac12\mathrm{TV}(f)$.
 
