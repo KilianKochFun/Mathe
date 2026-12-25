@@ -52,3 +52,7 @@ kbd { font: 600 .8em/1 ui-monospace, monospace; border: 1px solid currentColor; 
 @media (max-width: 520px) { .pedale button { padding: 8px 6px; font-size: .95rem; flex-wrap: wrap; } }
 .mitte { text-align: center; padding: 32px 16px; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+.kopf h1 { margin: 0; } .kopf:has(h1) { margin-bottom: 18px; }
+.formular { display: grid; gap: 14px; } .formular p { margin: 0; } .formular label { display: grid; gap: 4px; font-size: .95rem; }
+input { font: inherit; color: inherit; width: 100%; padding: 11px 12px; border: 1px solid var(--rand); border-radius: 10px; background: var(--bg); }
+.fehler { color: var(--schlecht); }

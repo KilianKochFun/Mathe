@@ -1,8 +1,10 @@
-// Seiten: #/ Übersicht · #/a/<id> Aufgabe · #/lernen Karteikarten · #/ueben frei üben
+// Seiten: #/ Übersicht · #/a/<id> Aufgabe · #/lernen Karteikarten · #/ueben frei üben · #/konto
 import { html as text } from './text.js';
 import { GEBIETE, STUDIUM } from './gebiete.js';
 import { hole, aendere } from './speicher.js';
+import { kartenAus } from './stand.js';
 import { bewerte, neueKarte, kartenVon, faellige } from './karten.js';
+import { konto, start, anmelden, abmelden } from './konto.js';
 
 const app = document.getElementById('app');
 const t = md => text(md, window.katex);
@@ -11,6 +13,7 @@ const heute = () => Date.now();
 let aufgaben = [];
 let studium = 'Alle';
 let tasten = null;   // Pedale der aktuellen Seite: { a, b, c }
+let neuerStand = null;   // was die Seite tut, wenn der Abgleich fertig ist
 
 // Pedale (und Tasten A, B, C) nach ihrer Lage: links A, Mitte B, rechts C
 addEventListener('keydown', ev => {
@@ -22,14 +25,14 @@ addEventListener('keydown', ev => {
 
 const taste = k => `<kbd>${k.toUpperCase()}</kbd>`;
 const klick = (wahl, f, in_ = app) => in_.querySelectorAll(wahl).forEach(el => { el.onclick = () => f(el); });
-const speichere = f => { if (!aendere(f)) alert('Der Browser speichert hier nichts (privates Fenster oder voller Speicher).'); };
+const speichere = (teile, felder) => { if (!aendere(teile, felder)) alert('Der Browser speichert hier nichts (privates Fenster oder voller Speicher).'); };
 
 // ── Übersicht ────────────────────────────────────────────────────────────────
 
 function uebersicht() {
-  tasten = null;
   document.title = 'Matheaufgaben';
-  const { karten, geloest } = hole();
+  neuerStand = uebersicht;
+  const stand = hole(), karten = kartenAus(stand), k = konto();
   const imStapel = Object.keys(karten).length, dran = faellige(karten, heute()).length;
   const liste = aufgaben.filter(a => studium === 'Alle' || a.studium === studium);
   const gebiete = Object.entries(GEBIETE).map(([gebiet, themen]) => {
@@ -39,7 +42,7 @@ function uebersicht() {
       const reihen = [...new Set(l.map(a => a.reihe || ''))];
       return `<h3>${thema}</h3>${reihen.map(r => `<div class="kachel liste">${r ? `<div class="reihe">${r}</div>` : ''}${
         l.filter(a => (a.reihe || '') === r).sort((x, y) => x.nummer - y.nummer).map(a => {
-          const n = kartenVon(a).filter(k => geloest[k]).length;
+          const n = kartenVon(a).filter(k => stand[k]?.geloest).length;
           return `<a class="eintrag" href="#/a/${a.id}"><span class="nr">${a.nummer || ''}</span><span class="titel">${zeile(a.titel)}</span>
             <span class="leise">${a.studium} · ${a.umfang}</span><span class="stand${n === a.teile.length ? ' fertig' : ''}">${n} / ${a.teile.length}</span></a>`;
         }).join('')}</div>`).join('')}`;
@@ -47,14 +50,14 @@ function uebersicht() {
     return bloecke ? `<section><h2>${gebiet}</h2>${bloecke}</section>` : '';
   }).join('');
   app.innerHTML = `
-    <h1>Matheaufgaben</h1>
+    <div class="kopf"><h1>Matheaufgaben</h1><a class="knopf klein" href="#/konto">${k ? 'Konto' : 'Anmelden'}</a></div>
     <section class="kachel stapel">
       <div><b>Karteikarten</b><div class="leise">${imStapel ? `${dran} von ${imStapel} heute dran` : 'Noch keine. In jeder Aufgabe gibt es dafür einen Knopf.'}</div></div>
       ${imStapel ? `<div class="knoepfe"><a class="knopf" href="#/ueben">Alle üben</a><a class="knopf haupt${dran ? '' : ' aus'}" ${dran ? 'href="#/lernen"' : 'aria-disabled="true"'}>Lernen</a></div>` : ''}
     </section>
     <div class="wahl" role="group" aria-label="Studium">${['Alle', ...STUDIUM].map(s => `<button data-studium="${s}" aria-pressed="${s === studium}">${s}</button>`).join('')}</div>
     ${gebiete || '<p class="leise">Hier gibt es noch keine Aufgaben.</p>'}
-    <p class="leise fuss">Dein Lernstand liegt nur in diesem Browser.</p>`;
+    <p class="leise fuss">${k ? ({ 'läuft': 'Lernstand wird abgeglichen …', gleich: 'Lernstand ist im Konto gespeichert.', fehler: 'Lernstand ist hier gespeichert und kommt ins Konto, sobald wieder Verbindung da ist.' })[k.zustand] : 'Dein Lernstand liegt nur in diesem Browser.'}</p>`;
   klick('[data-studium]', el => { studium = el.dataset.studium; uebersicht(); app.querySelector(`[data-studium="${studium}"]`).focus(); });
 }
 
@@ -83,28 +86,31 @@ function aufgabe(id) {
     <div class="knoepfe weiter">${vor ? `<a class="knopf" href="#/a/${vor.id}">← ${zeile(vor.titel)}</a>` : ''}${nach ? `<a class="knopf" href="#/a/${nach.id}">${zeile(nach.titel)} →</a>` : ''}</div>
     <p class="leise fuss">Pedale: ${taste('a')} voriger Teil · ${taste('b')} aufklappen · ${taste('c')} nächster Teil</p>`;
 
+  const imStapel = k => hole()[k]?.stufe != null;
   const zeichneStand = () => {
-    const { karten, geloest } = hole();
+    const stand = hole();
     app.querySelectorAll('[data-geloest]').forEach(k => {
-      const ja = !!geloest[`${a.id}:${k.dataset.geloest}`];
+      const ja = !!stand[`${a.id}:${k.dataset.geloest}`]?.geloest;
       k.textContent = ja ? '✓ Gelöst' : 'Gelöst?';
       k.setAttribute('aria-pressed', ja);
     });
-    const drin = kartenVon(a).every(k => karten[k]);
+    const drin = kartenVon(a).every(imStapel);
     const s = app.querySelector('[data-stapel]');
     s.textContent = drin ? '✓ In den Karteikarten · herausnehmen' : `Zu den Karteikarten (${a.teile.length})`;
     s.setAttribute('aria-pressed', drin);
   };
   zeichneStand();
+  neuerStand = zeichneStand;
   klick('[data-geloest]', el => {
     const k = `${a.id}:${el.dataset.geloest}`;
-    speichere(s => { if (s.geloest[k]) delete s.geloest[k]; else s.geloest[k] = heute(); });
+    speichere(k, { geloest: hole()[k]?.geloest ? null : heute() });
     zeichneStand();
   });
   klick('[data-stapel]', () => {
-    const alle = kartenVon(a), drin = alle.every(k => hole().karten[k]);
-    if (drin && alle.some(k => hole().karten[k].stufe) && !confirm('Diese Karten herausnehmen? Ihr Lernstand geht dabei verloren.')) return;
-    speichere(s => { for (const k of alle) { if (drin) delete s.karten[k]; else s.karten[k] ||= neueKarte(heute()); } });
+    const alle = kartenVon(a), drin = alle.every(imStapel);
+    if (drin && alle.some(k => hole()[k].stufe) && !confirm('Diese Karten herausnehmen? Ihr Lernstand geht dabei verloren.')) return;
+    if (drin) speichere(alle, { stufe: null, faellig: null });
+    else speichere(alle.filter(k => !imStapel(k)), neueKarte(heute()));
     zeichneStand();
   });
   const klappe = (teil, feld, auf) => {
@@ -139,7 +145,7 @@ function aufgabe(id) {
 function lernen(frei) {
   document.title = 'Karteikarten · Matheaufgaben';
   const finde = k => { const [id, teil] = k.split(':'); const a = aufgaben.find(x => x.id === id); const x = a?.teile.find(y => y.id === teil); return x && { k, a, x }; };
-  const { karten } = hole();
+  const karten = kartenAus(hole());
   const runde = (frei ? Object.keys(karten).sort() : faellige(karten, heute())).map(finde).filter(Boolean);
   const gesamt = runde.length;
   const falsch = new Set();   // schon einmal falsch in dieser Runde
@@ -169,15 +175,15 @@ function lernen(frei) {
     scrollTo(0, 0);
 
     const werte = gut => {
-      const vorher = { runde: [...runde], karte: hole().karten[k], falsch: falsch.has(k) };
+      const vorher = { runde: [...runde], karte: kartenAus(hole())[k], falsch: falsch.has(k) };
       // Nur die erste Antwort der Runde zählt; Wiederholen in der Runde ändert nichts mehr.
-      if (!frei && !falsch.has(k)) speichere(s => { if (s.karten[k]) s.karten[k] = bewerte(s.karten[k], gut, heute()); });
+      if (!frei && !falsch.has(k) && vorher.karte) speichere(k, bewerte(vorher.karte, gut, heute()));
       runde.shift();
       if (!gut) { falsch.add(k); runde.splice(Math.min(3, runde.length), 0, { k, a, x }); }
       letzte = () => {
         runde.splice(0, runde.length, ...vorher.runde);
         if (!vorher.falsch) falsch.delete(k);
-        if (!frei) speichere(s => { if (vorher.karte) s.karten[k] = vorher.karte; });
+        if (!frei && vorher.karte) speichere(k, vorher.karte);
         letzte = null;
         zeige();
       };
@@ -199,14 +205,49 @@ function lernen(frei) {
   zeige();
 }
 
+// ── Konto ────────────────────────────────────────────────────────────────────
+
+function kontoSeite(fehler = '', mail = '') {
+  document.title = 'Konto · Matheaufgaben';
+  const k = konto();
+  app.innerHTML = `<div class="kopf"><a class="knopf klein" href="#/">← Übersicht</a></div>` + (k ? `
+    <h1>Konto</h1>
+    <section class="kachel"><p>Angemeldet als <b>${mailText(k.email)}</b>. Dein Lernstand ist auf allen Geräten gleich, auf denen du angemeldet bist.</p>
+      <button data-ab>Abmelden</button></section>
+    <p class="leise fuss">Abmelden gilt in diesem Browser auch für die Mandarin-Seite.</p>` : `
+    <h1>Anmelden</h1>
+    <form class="kachel formular">
+      <p>Mit deinem Konto der Mandarin-Seite. Der Lernstand aus diesem Browser kommt mit ins Konto.</p>
+      <label>E-Mail<input type="email" name="mail" autocomplete="username" required value="${mailText(mail)}"></label>
+      <label>Passwort<input type="password" name="passwort" autocomplete="current-password" required></label>
+      ${fehler ? `<p class="fehler" role="alert">${mailText(fehler)}</p>` : ''}
+      <button class="haupt">Anmelden</button>
+    </form>
+    <p class="leise fuss">Neue Konten kann man hier nicht anlegen. Aufgaben und Karteikarten gehen auch ohne.</p>`);
+  neuerStand = () => { if (!!konto() !== !!k) kontoSeite(); };
+  klick('[data-ab]', async el => { el.disabled = true; await abmelden(); location.hash = '#/'; });
+  const f = app.querySelector('form');
+  if (f) f.onsubmit = async ev => {
+    ev.preventDefault();
+    const d = new FormData(f), knopf = f.querySelector('button');
+    knopf.disabled = true; knopf.textContent = 'Melde an …';
+    neuerStand = null;
+    try { await anmelden(d.get('mail').trim(), d.get('passwort')); location.hash = '#/'; }
+    catch (err) { kontoSeite(err.message, d.get('mail')); }
+  };
+}
+const mailText = s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+
 // ── Start ────────────────────────────────────────────────────────────────────
 
 function zeichne() {
   const [, seite, id] = location.hash.split('/');
   scrollTo(0, 0);
+  tasten = null; neuerStand = null;
   if (seite === 'a') aufgabe(decodeURIComponent(id || ''));
   else if (seite === 'lernen') lernen(false);
   else if (seite === 'ueben') lernen(true);
+  else if (seite === 'konto') kontoSeite();
   else uebersicht();
 }
 
@@ -214,6 +255,7 @@ try {
   const r = await fetch('aufgaben.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error(r.status);
   aufgaben = await r.json();
+  start(() => neuerStand?.());
   addEventListener('hashchange', zeichne);
   zeichne();
 } catch (err) {

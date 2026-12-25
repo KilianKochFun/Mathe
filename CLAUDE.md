@@ -34,10 +34,26 @@ aus den Obsidian-Notizen übernehmen, keine persönlichen Notizen oder Fehlerlis
   nächsten Karte holt C die letzte zurück (wie auf der Mandarin-Seite).
 - Karten: Abstände 1, 3, 7, 14, 30, 90, 180 Tage (`js/karten.js`), falsch → Stufe 1.
   Nur die erste Antwort einer Runde zählt.
-- Lernstand: localStorage `mathe-stand` (`js/speicher.js`).
+
+## Lernstand und Konto
+
+- Ohne Konto: localStorage `mathe-stand`, es wird nichts nach außen geschickt.
+- Mit Konto: **dieselben Zugänge wie auf der Mandarin-Seite** (gleiches
+  Supabase-Projekt, Kilian 25.12.2026). Keine Registrierung, sie ist im Projekt
+  gesperrt und soll es bleiben: Wer ein Konto hat, sieht dort auch die Vokabeln.
+- Beide Seiten liegen unter derselben Adresse und teilen sich die Anmeldung im
+  Browser. An- und Abmelden gilt also für beide.
+- Tabelle `mathe_stand` (`supabase/migrations/`), jeder sieht nur eigene Zeilen.
+  Migrationen im Ordner `../Russisch` einspielen, dort liegt der Zugang:
+  `node scripts/migrate.mjs ../Mathe/supabase/migrations/<datei>.sql`
+- Abgleich je Teilaufgabe, die spätere Änderung gewinnt. Ohne Netz bleibt alles
+  lokal und wird nachgereicht.
+- Test mit Browser und Testkonto (nicht gleichzeitig mit dem der Mandarin-Seite):
+  `node --env-file=../Russisch/.env tests/konto.mjs`
 
 ## Dateien
 
 `js/app.js` Seiten · `js/text.js` Markdown + KaTeX · `js/karten.js` Abstände ·
-`js/speicher.js` Lernstand · `js/gebiete.js` Einteilung · `scripts/bauen.mjs`
+`js/stand.js` Lernstand als Daten · `js/speicher.js` Lernstand im Browser ·
+`js/konto.js` Login und Abgleich · `js/gebiete.js` Einteilung · `scripts/bauen.mjs`
 liest die Aufgaben · `vendor/katex/` KaTeX 0.19.2 (MIT).
