@@ -1,0 +1,11 @@
+{
+  "name": "mathe",
+  "private": true,
+  "type": "module",
+  "description": "Matheaufgaben mit Tipps, Lösungen und Karteikarten — statisch, GitHub Pages",
+  "scripts": {
+    "bauen": "node scripts/bauen.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080"
+  }
+}
