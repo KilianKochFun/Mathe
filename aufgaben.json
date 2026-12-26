@@ -215,5 +215,220 @@
     "loesung": "Mit $\\log_{10}x=\\frac{\\ln x}{\\ln10}$ ist\n$$\\begin{aligned}\n\\varphi(n)&=\\int_0^1x^{-2\\pi i n/\\ln10}\\,dx=\\frac1{1-\\frac{2\\pi i n}{\\ln10}},\\\\[4pt]\n|\\varphi(n)|&=\\Big(1+\\Big(\\frac{2\\pi n}{\\ln10}\\Big)^2\\Big)^{-1/2}.\n\\end{aligned}$$\n\nNach (a) hat $\\log_{10}(X_1\\cdots X_5)\\bmod1$ die Fourierkoeffizienten $\\varphi(n)^5$. Sie sind summierbar, also ist die Dichte gleich ihrer Fourierreihe, und der Abstand zu 1 ist höchstens\n$$\\begin{aligned}\n&2\\sum_{n\\ge1}|\\varphi(n)|^5\\\\[4pt]\n&\\;=2\\sum_{n\\ge1}\\Big(1+\\Big(\\frac{2\\pi n}{\\ln10}\\Big)^2\\Big)^{-5/2}\\\\[4pt]\n&\\;\\approx0{,}0101.\n\\end{aligned}$$\nFast alles kommt vom ersten Term: $|\\varphi(1)|\\approx0{,}344$ und $2\\,|\\varphi(1)|^5\\approx0{,}0096$."
    }
   ]
+ },
+ {
+  "id": "isoperimetrie-1",
+  "titel": "Wirtinger-Ungleichung",
+  "reihe": "Isoperimetrie",
+  "nummer": 1,
+  "studium": "Bachelor",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Geometrische Flüsse",
+  "umfang": "kurz",
+  "einleitung": "Sei $u\\in H^1(\\mathbb R/2\\pi\\mathbb Z)$ reellwertig.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige: Aus $\\int_0^{2\\pi}u\\,dx=0$ folgt\n$$\\int_0^{2\\pi}u^2\\,dx\\le\\int_0^{2\\pi}(u')^2\\,dx.$$",
+    "tipp": "Parseval.",
+    "loesung": "Sei $\\hat u(n)=\\frac1{2\\pi}\\int_0^{2\\pi}u\\,e^{-inx}\\,dx$. Dann ist $\\widehat{u'}(n)=in\\,\\hat u(n)$, und Parseval gibt\n$$\\begin{aligned}\n&\\int_0^{2\\pi}(u')^2\\,dx-\\int_0^{2\\pi}u^2\\,dx\\\\[4pt]\n&\\quad=2\\pi\\sum_{n\\in\\mathbb Z}(n^2-1)\\,|\\hat u(n)|^2.\n\\end{aligned}$$\nDer einzige negative Faktor gehört zu $n=0$, und $\\hat u(0)=0$, weil $u$ Mittelwert 0 hat. Also ist die Summe $\\ge0$."
+   },
+   {
+    "id": "b",
+    "frage": "Für welche $u$ mit $\\int_0^{2\\pi}u\\,dx=0$ gilt Gleichheit in\n$$\\int_0^{2\\pi}u^2\\,dx\\le\\int_0^{2\\pi}(u')^2\\,dx\\,?$$",
+    "tipp": "Welche Fourierkoeffizienten dürfen übrig bleiben?",
+    "ergebnis": "Genau für $u(x)=a\\cos x+b\\sin x$ mit $a,b\\in\\mathbb R$.",
+    "loesung": "Die Differenz der beiden Seiten ist $2\\pi\\sum_n(n^2-1)|\\hat u(n)|^2$ mit $\\hat u(0)=0$. Alle Summanden sind $\\ge0$, also ist sie genau dann 0, wenn $\\hat u(n)=0$ für alle $|n|\\ge2$ ist. Übrig bleiben $n=\\pm1$, und das sind für reelles $u$ genau die Funktionen $a\\cos x+b\\sin x$."
+   },
+   {
+    "id": "c",
+    "frage": "Wie lautet die Ungleichung aus (a) mit bester Konstante auf $\\mathbb R/L\\mathbb Z$ statt $\\mathbb R/2\\pi\\mathbb Z$?",
+    "tipp": "Skaliere auf Periode $2\\pi$.",
+    "ergebnis": "Für $\\int_0^Lu\\,dx=0$ gilt\n$$\\int_0^Lu^2\\,dx\\le\\frac{L^2}{4\\pi^2}\\int_0^L(u')^2\\,dx.$$",
+    "loesung": "Die Funktion $x\\mapsto u\\big(\\frac{L}{2\\pi}x\\big)$ hat Periode $2\\pi$ und Mittelwert 0. Setzt man sie in (a) ein, dann gibt jede Ableitung einen Faktor $\\frac L{2\\pi}$, und die Substitution kürzt sich auf beiden Seiten. Das ist die Behauptung.\n\nDie Konstante ist die beste, weil nach (b) für $u(x)=\\cos\\frac{2\\pi x}L$ Gleichheit gilt."
+   },
+   {
+    "id": "d",
+    "frage": "Ersetze die Bedingung $\\int_0^{2\\pi}u\\,dx=0$ durch $u(0)=0$. Gilt\n$$\\int_0^{2\\pi}u^2\\,dx\\le\\int_0^{2\\pi}(u')^2\\,dx$$\ndann immer noch? Was ist die beste Konstante?",
+    "tipp": "Auf $(0,2\\pi)$ mit $u(0)=u(2\\pi)=0$ passt eine andere Basis als $e^{inx}$.",
+    "ergebnis": "Nein. Die beste Konstante ist $4$, mit Gleichheit genau für Vielfache von $\\sin\\frac x2$.",
+    "loesung": "Wegen der Periodizität ist $u(0)=u(2\\pi)=0$. Auf $(0,2\\pi)$ ist also die Basis aus Eigenfunktionen von $-\\frac{d^2}{dx^2}$ mit Nullrandwerten passend, das sind $\\sin\\frac{nx}2$ mit Eigenwert $\\frac{n^2}4$, $n\\ge1$.\n\n**Entwickeln.** Die $\\sin\\frac{nx}2$ mit $n\\ge1$ sind eine Orthogonalbasis von $L^2(0,2\\pi)$, ebenso $1$ und $\\cos\\frac{nx}2$ mit $n\\ge1$. Die Sinus und die Kosinus haben alle Normquadrat $\\pi$. Schreibe\n$$u=\\sum_{n\\ge1}b_n\\sin\\frac{nx}2.$$\nPartielle Integration gibt ohne Randterme, weil $u(0)=u(2\\pi)=0$ ist,\n$$\\int_0^{2\\pi}u'\\cos\\frac{nx}2\\,dx=\\frac n2\\int_0^{2\\pi}u\\sin\\frac{nx}2\\,dx,$$\nund $\\int_0^{2\\pi}u'\\,dx=0$. Also ist $u'=\\sum_{n\\ge1}\\frac n2\\,b_n\\cos\\frac{nx}2$.\n\n**Vergleichen.** Parseval in beiden Basen gibt\n$$\\begin{aligned}\n\\int_0^{2\\pi}u^2\\,dx&=\\pi\\sum_{n\\ge1}b_n^2\\\\[4pt]\n&\\le4\\pi\\sum_{n\\ge1}\\frac{n^2}4\\,b_n^2\\\\[4pt]\n&=4\\int_0^{2\\pi}(u')^2\\,dx.\n\\end{aligned}$$\nGleichheit gilt genau dann, wenn nur $b_1\\neq0$ ist. $\\sin\\frac x2$ auf $[0,2\\pi]$, periodisch fortgesetzt, ist stetig mit einem Knick bei $0$, liegt also in $H^1(\\mathbb R/2\\pi\\mathbb Z)$. Mit Konstante 1 ist die Ungleichung deshalb falsch."
+   }
+  ]
+ },
+ {
+  "id": "isoperimetrie-2",
+  "titel": "Die isoperimetrische Ungleichung",
+  "reihe": "Isoperimetrie",
+  "nummer": 2,
+  "studium": "Bachelor",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Geometrische Flüsse",
+  "umfang": "mittel",
+  "einleitung": "$\\gamma:\\mathbb R/L\\mathbb Z\\to\\mathbb R^2$ ist eine glatte, einfach geschlossene Kurve mit Länge $L$, nach Bogenlänge parametrisiert ($|\\gamma'|=1$) und gegen den Uhrzeigersinn durchlaufen. Sie umschließt die Fläche $A$. $N$ ist die Drehung von $\\gamma'$ um $90^\\circ$ nach links, also die innere Normale.\n\nBenutzen darfst du die Wirtinger-Ungleichung: Für $u\\in H^1(\\mathbb R/L\\mathbb Z)$ mit $\\int_0^Lu\\,ds=0$ ist\n$$\\int_0^Lu^2\\,ds\\le\\frac{L^2}{4\\pi^2}\\int_0^L(u')^2\\,ds.$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige\n$$A=-\\frac12\\int_0^L\\gamma\\cdot N\\,ds.$$",
+    "tipp": "Satz von Gauß für das Vektorfeld $x\\mapsto x$.",
+    "loesung": "Das Vektorfeld $x\\mapsto x$ hat in $\\mathbb R^2$ Divergenz 2, und die äußere Normale ist $-N$. Der Satz von Gauß auf dem umschlossenen Gebiet gibt\n$$2A=\\int_0^L\\gamma\\cdot(-N)\\,ds.$$"
+   },
+   {
+    "id": "b",
+    "frage": "Zeige\n$$4\\pi A\\le L^2.$$",
+    "tipp": "Verschiebe die Kurve so, dass $\\int_0^L\\gamma\\,ds=0$ ist, und schätze $A=-\\frac12\\int_0^L\\gamma\\cdot N\\,ds$ ab.",
+    "loesung": "$L$ und $A$ ändern sich beim Verschieben nicht. Sei also $\\int_0^L\\gamma\\,ds=0$. Mit (a), Cauchy–Schwarz und Wirtinger für beide Komponenten von $\\gamma$ folgt\n$$\\begin{aligned}\n2A&=-\\int_0^L\\gamma\\cdot N\\,ds\\le\\int_0^L|\\gamma|\\,ds\\\\[4pt]\n&\\le\\sqrt L\\,\\Big(\\int_0^L|\\gamma|^2\\,ds\\Big)^{1/2}\\\\[4pt]\n&\\le\\sqrt L\\cdot\\frac L{2\\pi}\\Big(\\int_0^L|\\gamma'|^2\\,ds\\Big)^{1/2}=\\frac{L^2}{2\\pi}.\n\\end{aligned}$$\nIm letzten Schritt ist $|\\gamma'|=1$ eingegangen."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige, dass in $4\\pi A\\le L^2$ nur für Kreise Gleichheit gilt.",
+    "tipp": "Geh die Abschätzungen aus (b) einzeln durch. Was heißt Gleichheit bei Cauchy–Schwarz?",
+    "loesung": "Beim Kreis mit Radius $r$ ist $4\\pi\\cdot\\pi r^2=(2\\pi r)^2$.\n\nUmgekehrt gelte Gleichheit, und die Kurve sei wieder so verschoben, dass $\\int_0^L\\gamma\\,ds=0$ ist. Dann sind alle Schritte aus (b) Gleichheiten. Cauchy–Schwarz für $|\\gamma|$ und $1$ sagt, dass $|\\gamma|$ konstant ist. Aus der Gleichheit bei Wirtinger folgt\n$$L\\,|\\gamma|^2=\\int_0^L|\\gamma|^2\\,ds=\\frac{L^2}{4\\pi^2}\\cdot L,$$\nalso $|\\gamma|=\\frac L{2\\pi}$. Die Kurve liegt damit auf einem Kreis mit Umfang $L$. Sie ist einfach geschlossen und hat selbst Länge $L$, also ist sie der ganze Kreis."
+   },
+   {
+    "id": "d",
+    "frage": "Fasse $\\gamma$ als komplexwertige Funktion auf, $\\gamma(s)=\\sum_{n\\in\\mathbb Z}\\hat\\gamma(n)\\,e^{2\\pi i n s/L}$. Drücke $L^2-4\\pi A$ durch die $\\hat\\gamma(n)$ aus. Lies daran $4\\pi A\\le L^2$ und den Gleichheitsfall direkt ab.",
+    "tipp": "$|\\gamma'|=1$ gibt $L=\\int_0^L|\\gamma'|^2\\,ds$. Für $A$ brauchst du den Imaginärteil von $\\overline\\gamma\\,\\gamma'$.",
+    "ergebnis": "$$L^2-4\\pi A=4\\pi^2\\sum_{n\\in\\mathbb Z}(n^2-n)\\,|\\hat\\gamma(n)|^2.$$",
+    "loesung": "**Länge.** Parseval für $\\gamma'$ gibt\n$$L=\\int_0^L|\\gamma'|^2\\,ds=L\\sum_{n\\in\\mathbb Z}\\frac{4\\pi^2n^2}{L^2}\\,|\\hat\\gamma(n)|^2,$$\nalso $L^2=4\\pi^2\\sum_nn^2|\\hat\\gamma(n)|^2$.\n\n**Fläche.** Drehen um $90^\\circ$ nach links ist Multiplikation mit $i$, also $N=i\\gamma'$ und\n$$\\gamma\\cdot N=\\operatorname{Re}(\\overline\\gamma\\,i\\gamma')=-\\operatorname{Im}(\\overline\\gamma\\,\\gamma').$$\nMit (a) und Parseval folgt\n$$\\begin{aligned}\nA&=\\frac12\\operatorname{Im}\\int_0^L\\overline\\gamma\\,\\gamma'\\,ds\\\\[4pt]\n&=\\frac12\\operatorname{Im}\\Big(L\\sum_{n\\in\\mathbb Z}\\frac{2\\pi i n}L\\,|\\hat\\gamma(n)|^2\\Big)\\\\[4pt]\n&=\\pi\\sum_{n\\in\\mathbb Z}n\\,|\\hat\\gamma(n)|^2.\n\\end{aligned}$$\n\n**Ablesen.** Zusammen ist das die Formel. Für ganze $n$ ist $n^2-n=n(n-1)\\ge0$, also $L^2\\ge4\\pi A$. Null ist der Faktor nur für $n=0$ und $n=1$. Bei Gleichheit ist also\n$$\\gamma(s)=\\hat\\gamma(0)+\\hat\\gamma(1)\\,e^{2\\pi i s/L},$$\nund das ist ein Kreis."
+   }
+  ]
+ },
+ {
+  "id": "isoperimetrie-3",
+  "titel": "Krümmung",
+  "reihe": "Isoperimetrie",
+  "nummer": 3,
+  "studium": "Bachelor",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Geometrische Flüsse",
+  "umfang": "mittel",
+  "einleitung": "$\\gamma:\\mathbb R/L\\mathbb Z\\to\\mathbb R^2$ ist eine glatte, einfach geschlossene Kurve mit Länge $L$, nach Bogenlänge parametrisiert und gegen den Uhrzeigersinn durchlaufen. Sie umschließt die Fläche $A$. $T=\\gamma'$ ist der Tangentenvektor, $N$ seine Drehung um $90^\\circ$ nach links, und die Krümmung $\\kappa$ ist definiert durch\n$$\\gamma''=\\kappa N.$$\n\nBenutzen darfst du den Umlaufsatz $\\int_0^L\\kappa\\,ds=2\\pi$ und die isoperimetrische Ungleichung $4\\pi A\\le L^2$ (Gleichheit nur für Kreise).",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige $N'=-\\kappa T$.",
+    "tipp": "$T$ und $N$ sind in jedem Punkt eine Orthonormalbasis.",
+    "loesung": "Aus $N\\cdot N=1$ folgt $N'\\cdot N=0$. Aus $N\\cdot T=0$ folgt\n$$N'\\cdot T=-N\\cdot T'=-N\\cdot\\kappa N=-\\kappa.$$\nWeil $T,N$ eine Orthonormalbasis ist, heißt das $N'=-\\kappa T$."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige $\\int_0^L\\kappa\\,\\gamma\\cdot N\\,ds=-L$.",
+    "tipp": "$\\kappa N=\\gamma''$.",
+    "loesung": "Partielle Integration auf $\\mathbb R/L\\mathbb Z$ hat keine Randterme:\n$$\\begin{aligned}\n\\int_0^L\\gamma\\cdot\\kappa N\\,ds&=\\int_0^L\\gamma\\cdot\\gamma''\\,ds\\\\[4pt]\n&=-\\int_0^L|\\gamma'|^2\\,ds=-L.\n\\end{aligned}$$"
+   },
+   {
+    "id": "c",
+    "frage": "Zeige\n$$\\int_0^L\\kappa^2\\,ds\\ge\\frac{4\\pi^2}L.$$\nWann gilt Gleichheit?",
+    "tipp": "Cauchy–Schwarz mit dem Umlaufsatz.",
+    "ergebnis": "Gleichheit gilt genau für Kreise.",
+    "loesung": "Cauchy–Schwarz gibt\n$$4\\pi^2=\\Big(\\int_0^L\\kappa\\,ds\\Big)^2\\le L\\int_0^L\\kappa^2\\,ds.$$\nGleichheit gilt genau dann, wenn $\\kappa$ konstant ist, also $\\kappa=\\frac{2\\pi}L$. Dann ist nach (a)\n$$\\Big(\\gamma+\\frac1\\kappa N\\Big)'=T-T=0.$$\nAlso ist $\\gamma+\\frac1\\kappa N$ ein fester Punkt, und $\\gamma$ hat von ihm den Abstand $\\frac1\\kappa=\\frac L{2\\pi}$. Das ist ein Kreis. Umgekehrt ist beim Kreis $\\kappa$ konstant."
+   },
+   {
+    "id": "d",
+    "frage": "Für konvexe Kurven ($\\kappa\\ge0$) gilt die Ungleichung von Gage:\n$$\\int_0^L\\kappa^2\\,ds\\ge\\frac{\\pi L}A.$$\nIst diese Schranke stärker oder schwächer als $\\int_0^L\\kappa^2\\,ds\\ge\\frac{4\\pi^2}L$?",
+    "tipp": "Isoperimetrische Ungleichung.",
+    "ergebnis": "Die Schranke von Gage ist stärker. Gleich sind beide nur für Kreise.",
+    "loesung": "Es ist\n$$\\frac{\\pi L}A\\ge\\frac{4\\pi^2}L\\quad\\Longleftrightarrow\\quad L^2\\ge4\\pi A,$$\nund das ist die isoperimetrische Ungleichung."
+   },
+   {
+    "id": "e",
+    "frage": "Berechne die Schranken $\\frac{4\\pi^2}L$ und $\\frac{\\pi L}A$ näherungsweise für ein sehr dünnes Rechteck mit Seiten $1$ und $\\varepsilon$ (Ecken abgerundet). Was passiert für $\\varepsilon\\to0$?",
+    "tipp": "$L\\approx2$ und $A\\approx\\varepsilon$.",
+    "ergebnis": "$\\frac{4\\pi^2}L\\approx2\\pi^2$ bleibt beschränkt, $\\frac{\\pi L}A\\approx\\frac{2\\pi}\\varepsilon$ geht gegen $\\infty$.",
+    "loesung": "Mit $L\\approx2$ und $A\\approx\\varepsilon$ stehen die beiden Werte sofort da.\n\nNur die Schranke von Gage sieht, was wirklich passiert: Rundet man die kurzen Seiten zu zwei Halbkreisen mit Radius $\\frac\\varepsilon2$, dann ist dort $\\kappa=\\frac2\\varepsilon$, und sie haben zusammen die Länge $\\pi\\varepsilon$. Also ist\n$$\\int_0^L\\kappa^2\\,ds=\\frac4{\\varepsilon^2}\\cdot\\pi\\varepsilon=\\frac{4\\pi}\\varepsilon.$$\nDas ist dieselbe Größenordnung wie $\\frac{2\\pi}\\varepsilon$."
+   }
+  ]
+ },
+ {
+  "id": "isoperimetrie-4",
+  "titel": "Curve-Shortening-Flow",
+  "reihe": "Isoperimetrie",
+  "nummer": 4,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Geometrische Flüsse",
+  "umfang": "lang",
+  "einleitung": "$\\gamma(x,t)$ mit $x\\in\\mathbb R/2\\pi\\mathbb Z$ und $t\\in[0,t_*)$ ist eine glatte Familie einfach geschlossener Kurven in $\\mathbb R^2$, gegen den Uhrzeigersinn durchlaufen, mit\n$$\\partial_t\\gamma=\\kappa N.$$\nDabei ist $ds=|\\partial_x\\gamma|\\,dx$, $T=\\partial_s\\gamma$ der Tangentenvektor, $N$ seine Drehung um $90^\\circ$ nach links und $\\kappa$ die Krümmung. $L(t)$ ist die Länge, $A(t)$ die umschlossene Fläche.\n\nBenutzen darfst du für jede dieser Kurven:\n\n- $\\partial_sT=\\kappa N$ und $\\partial_sN=-\\kappa T$\n- $\\int\\kappa\\,ds=2\\pi$ und $\\int\\kappa^2\\,ds\\ge\\frac{4\\pi^2}L$\n- $4\\pi A\\le L^2$\n- $\\int\\kappa^2\\,ds\\ge\\frac{\\pi L}A$, falls die Kurve konvex ist (Gage)",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige $\\partial_t|\\partial_x\\gamma|=-\\kappa^2\\,|\\partial_x\\gamma|$ und folgere $\\frac{dL}{dt}=-\\int\\kappa^2\\,ds$.",
+    "tipp": "Leite $|\\partial_x\\gamma|^2$ nach $t$ ab und vertausche $\\partial_t$ mit $\\partial_x$.",
+    "loesung": "Es ist $\\partial_x=|\\partial_x\\gamma|\\,\\partial_s$, also\n$$\\begin{aligned}\n\\partial_t|\\partial_x\\gamma|^2&=2\\,\\partial_x\\gamma\\cdot\\partial_x(\\kappa N)\\\\[4pt]\n&=2\\,|\\partial_x\\gamma|^2\\;T\\cdot\\partial_s(\\kappa N)\\\\[4pt]\n&=2\\,|\\partial_x\\gamma|^2\\;T\\cdot(\\partial_s\\kappa\\,N-\\kappa^2T)\\\\[4pt]\n&=-2\\kappa^2\\,|\\partial_x\\gamma|^2.\n\\end{aligned}$$\nDie linke Seite ist $2\\,|\\partial_x\\gamma|\\,\\partial_t|\\partial_x\\gamma|$, das gibt die erste Behauptung. Integrieren über $x$ gibt\n$$\\frac{dL}{dt}=\\int_0^{2\\pi}\\partial_t|\\partial_x\\gamma|\\,dx=-\\int\\kappa^2\\,ds.$$"
+   },
+   {
+    "id": "b",
+    "frage": "Zeige $\\frac{dA}{dt}=-2\\pi$.",
+    "tipp": "Schreib $A$ als Integral über $x$ und integriere partiell, bis nur noch $\\partial_t\\gamma$ und $\\partial_x\\gamma$ dastehen.",
+    "loesung": "Der Satz von Gauß gibt $A=-\\frac12\\int\\gamma\\cdot N\\,ds$, und es ist $-\\gamma\\cdot N=\\det(\\gamma,T)$. Also ist\n$$A=\\frac12\\int_0^{2\\pi}\\det(\\gamma,\\partial_x\\gamma)\\,dx.$$\nBeim Ableiten nach $t$ wird der Term $\\det(\\gamma,\\partial_x\\partial_t\\gamma)$ durch partielle Integration zu $-\\det(\\partial_x\\gamma,\\partial_t\\gamma)=\\det(\\partial_t\\gamma,\\partial_x\\gamma)$. Beide Terme sind also gleich, und\n$$\\begin{aligned}\n\\frac{dA}{dt}&=\\int_0^{2\\pi}\\det(\\partial_t\\gamma,\\partial_x\\gamma)\\,dx\\\\[4pt]\n&=\\int\\kappa\\,\\det(N,T)\\,ds\\\\[4pt]\n&=-\\int\\kappa\\,ds=-2\\pi.\n\\end{aligned}$$"
+   },
+   {
+    "id": "c",
+    "frage": "Folgere $t_*\\le\\frac{A(0)}{2\\pi}$. Prüfe am Kreis, ob die Schranke scharf ist.",
+    "tipp": "Wie groß ist $A(t)$? Für den Kreis setze einen Radius an, der von $t$ abhängt.",
+    "ergebnis": "Sie ist scharf: Der Kreis existiert genau bis $\\frac{A(0)}{2\\pi}$.",
+    "loesung": "Nach (b) ist $A(t)=A(0)-2\\pi t$. Für $t<t_*$ ist $A(t)>0$, also $t<\\frac{A(0)}{2\\pi}$.\n\nEin Kreis mit Radius $r(t)$ löst die Gleichung genau dann, wenn $r'=-\\frac1r$ ist, also\n$$r(t)^2=r(0)^2-2t.$$\nEr existiert bis $t=\\frac{r(0)^2}2=\\frac{\\pi r(0)^2}{2\\pi}=\\frac{A(0)}{2\\pi}$."
+   },
+   {
+    "id": "d",
+    "frage": "Leite aus $\\int\\kappa^2\\,ds\\ge\\frac{4\\pi^2}L$ eine zweite Schranke für $t_*$ her, die nur $L(0)$ benutzt. Ist sie besser als $\\frac{A(0)}{2\\pi}$?",
+    "tipp": "Betrachte $\\frac d{dt}L^2$.",
+    "ergebnis": "$t_*\\le\\frac{L(0)^2}{8\\pi^2}$. Die Schranke mit der Fläche ist immer mindestens so gut.",
+    "loesung": "Mit (a) ist\n$$\\frac d{dt}L^2=-2L\\int\\kappa^2\\,ds\\le-8\\pi^2,$$\nalso $0<L(t)^2\\le L(0)^2-8\\pi^2t$ für $t<t_*$. Das gibt die Schranke.\n\nDie isoperimetrische Ungleichung gibt\n$$\\frac{A(0)}{2\\pi}\\le\\frac{L(0)^2}{4\\pi\\cdot2\\pi}=\\frac{L(0)^2}{8\\pi^2}.$$\nGleich sind beide nur, wenn die Kurve am Anfang ein Kreis ist."
+   },
+   {
+    "id": "e",
+    "frage": "Sei $\\gamma(\\cdot,t)$ konvex für alle $t$. Zeige, dass $\\frac{L^2}A$ monoton fällt.",
+    "tipp": "Setze $\\frac{dL}{dt}=-\\int\\kappa^2\\,ds$ und $\\frac{dA}{dt}=-2\\pi$ ein und klammere aus.",
+    "loesung": "Mit (a) und (b) ist\n$$\\begin{aligned}\n\\frac d{dt}\\frac{L^2}A&=-\\frac{2L}A\\int\\kappa^2\\,ds+\\frac{2\\pi L^2}{A^2}\\\\[4pt]\n&=-\\frac{2L}A\\Big(\\int\\kappa^2\\,ds-\\frac{\\pi L}A\\Big).\n\\end{aligned}$$\nDie Klammer ist nach der Ungleichung von Gage $\\ge0$.\n\nDer kleinste mögliche Wert von $\\frac{L^2}A$ ist $4\\pi$, und nur Kreise haben ihn. In diesem Sinn werden konvexe Kurven unter dem Fluss nie weniger rund."
+   }
+  ]
+ },
+ {
+  "id": "isoperimetrie-5",
+  "titel": "Die Ungleichung von Gage",
+  "reihe": "Isoperimetrie",
+  "nummer": 5,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Geometrische Flüsse",
+  "umfang": "lang",
+  "einleitung": "$\\gamma:\\mathbb R/L\\mathbb Z\\to\\mathbb R^2$ ist eine glatte, einfach geschlossene Kurve mit Länge $L$, nach Bogenlänge parametrisiert und gegen den Uhrzeigersinn durchlaufen. Sie umschließt die Fläche $A$. $N$ ist die Drehung von $\\gamma'$ um $90^\\circ$ nach links, und $\\gamma''=\\kappa N$.\n\nDie Kurve ist konvex ($\\kappa\\ge0$) und punktsymmetrisch zum Ursprung, also $\\gamma(s+\\frac L2)=-\\gamma(s)$. Setze\n$$h=-\\gamma\\cdot N.$$\nDas ist der Abstand der Tangente in $\\gamma(s)$ vom Ursprung.\n\nBenutzen darfst du die Ungleichung von Bonnesen: Ist $r_-$ der Radius des größten einbeschriebenen und $r_+$ der Radius des kleinsten umschreibenden Kreises, dann gilt\n$$rL\\ge A+\\pi r^2\\qquad\\text{für alle }r\\in[r_-,r_+].$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Schreibe $A$ und $L$ als Integrale über $h$ und $\\kappa h$.",
+    "tipp": "Satz von Gauß für $x\\mapsto x$, und $\\kappa N=\\gamma''$.",
+    "ergebnis": "$$A=\\frac12\\int_0^Lh\\,ds,\\qquad L=\\int_0^L\\kappa h\\,ds.$$",
+    "loesung": "Die äußere Normale ist $-N$, und $x\\mapsto x$ hat Divergenz 2. Der Satz von Gauß gibt $2A=\\int_0^L\\gamma\\cdot(-N)\\,ds=\\int_0^Lh\\,ds$.\n\nPartielle Integration ohne Randterme gibt\n$$\\begin{aligned}\n\\int_0^L\\kappa h\\,ds&=-\\int_0^L\\gamma\\cdot\\gamma''\\,ds\\\\[4pt]\n&=\\int_0^L|\\gamma'|^2\\,ds=L.\n\\end{aligned}$$"
+   },
+   {
+    "id": "b",
+    "frage": "Zeige $r_-\\le h(s)\\le r_+$ für alle $s$. Wo geht die Punktsymmetrie ein?",
+    "tipp": "Liegt ein Kreis um $p$ in der Figur, dann auch der Kreis um $-p$ mit demselben Radius.",
+    "ergebnis": "Die Punktsymmetrie sorgt dafür, dass man beide Kreise um den Ursprung legen kann.",
+    "loesung": "Sei $K$ die abgeschlossene Figur, die $\\gamma$ umrandet. Sie ist konvex, und $K=-K$.\n\n**Untere Schranke.** Sei $p$ der Mittelpunkt eines einbeschriebenen Kreises mit Radius $r_-$. Für $|v|\\le1$ liegen $p+r_-v$ und wegen der Symmetrie auch $-p+r_-v$ in $K$, also auch ihr Mittelpunkt $r_-v$. Der Kreis um $0$ mit Radius $r_-$ liegt also ganz in $K$.\n\nWeil $K$ konvex ist, liegt $K$ auf einer Seite der Tangente:\n$$(x-\\gamma(s))\\cdot N(s)\\ge0\\quad\\text{für alle }x\\in K.$$\nFür $x=-r_-N(s)$ ist das $-r_-+h(s)\\ge0$.\n\n**Obere Schranke.** Sei $q$ der Mittelpunkt des umschreibenden Kreises mit Radius $r_+$. Für $x\\in K$ ist auch $-x\\in K$, also $|x-q|\\le r_+$ und $|x+q|\\le r_+$. Damit ist\n$$|x|^2+|q|^2=\\frac{|x-q|^2+|x+q|^2}2\\le r_+^2,$$\nalso $|x|\\le r_+$. Es folgt $h=-\\gamma\\cdot N\\le|\\gamma|\\le r_+$."
+   },
+   {
+    "id": "c",
+    "frage": "Folgere\n$$\\int_0^Lh^2\\,ds\\le\\frac{LA}\\pi.$$",
+    "tipp": "Nach (b) darf man in der Ungleichung von Bonnesen $r=h(s)$ setzen.",
+    "loesung": "Für jedes $s$ gibt Bonnesen mit $r=h(s)$\n$$L\\,h(s)\\ge A+\\pi\\,h(s)^2.$$\nIntegriere über $s$ und benutze $\\int_0^Lh\\,ds=2A$ aus (a):\n$$2AL\\ge AL+\\pi\\int_0^Lh^2\\,ds.$$\nUmstellen gibt die Behauptung."
+   },
+   {
+    "id": "d",
+    "frage": "Folgere die Ungleichung von Gage:\n$$\\int_0^L\\kappa^2\\,ds\\ge\\frac{\\pi L}A.$$",
+    "tipp": "Cauchy–Schwarz für $L=\\int_0^L\\kappa h\\,ds$.",
+    "loesung": "Mit (a), Cauchy–Schwarz und (c) ist\n$$\\begin{aligned}\nL^2&=\\Big(\\int_0^L\\kappa h\\,ds\\Big)^2\\\\[4pt]\n&\\le\\int_0^L\\kappa^2\\,ds\\int_0^Lh^2\\,ds\\\\[4pt]\n&\\le\\frac{LA}\\pi\\int_0^L\\kappa^2\\,ds.\n\\end{aligned}$$\nTeilen durch $\\frac{LA}\\pi$ gibt die Behauptung."
+   },
+   {
+    "id": "e",
+    "frage": "Zeige an einem Beispiel, dass $\\int_0^L\\kappa^2\\,ds\\ge\\frac{\\pi L}A$ ohne Konvexität falsch ist.",
+    "tipp": "Womit kannst du $L$ groß machen, ohne $A$ und $\\int\\kappa^2\\,ds$ groß zu machen?",
+    "ergebnis": "Eine Hantel: zwei Kreise, verbunden durch einen langen, sehr dünnen Hals.",
+    "loesung": "Gerade Stücke tragen nichts zu $\\int\\kappa^2\\,ds$ bei, und ein dünner Hals hat fast keine Fläche. Ein langer Hals macht also nur $L$ groß.\n\n**Die Kurve.** Nimm zwei Kreise mit Radius 1, verbunden durch zwei parallele Strecken der Länge $\\ell$ mit Abstand $\\delta$. Die vier Übergänge sind Kreisbögen mit Radius 1, die beide Teile tangential verbinden.\n\n**Die Werte für $\\delta\\to0$.** Jeder der beiden großen Bögen hat dann den Winkel $\\frac{5\\pi}3$, jeder der vier Übergänge den Winkel $\\frac\\pi3$. Überall dort ist $|\\kappa|=1$, also\n$$\\begin{aligned}\n\\int\\kappa^2\\,ds&\\to2\\cdot\\frac{5\\pi}3+4\\cdot\\frac\\pi3\\\\[4pt]\n&=\\frac{14\\pi}3\\approx14{,}7,\\\\[4pt]\nL&\\to\\frac{14\\pi}3+2\\ell,\\\\[4pt]\nA&\\to\\pi+2\\sqrt3\\approx6{,}6.\n\\end{aligned}$$\nFür $\\ell=20$ ist $\\frac{\\pi L}A\\to\\frac{\\pi\\cdot54{,}7}{6{,}6}\\approx26$, und das ist größer als $14{,}7$. Für kleines $\\delta$ ist die Ungleichung also verletzt.\n\n**Glätten.** An den Übergängen springt $\\kappa$. Glättet man dort auf sehr kurzen Stücken, dann ändern sich alle drei Größen beliebig wenig, und das Beispiel bleibt bestehen."
+   }
+  ]
  }
 ]
