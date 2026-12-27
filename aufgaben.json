@@ -430,5 +430,231 @@
     "loesung": "Gerade Stücke tragen nichts zu $\\int\\kappa^2\\,ds$ bei, und ein dünner Hals hat fast keine Fläche. Ein langer Hals macht also nur $L$ groß.\n\n**Die Kurve.** Nimm zwei Kreise mit Radius 1, verbunden durch zwei parallele Strecken der Länge $\\ell$ mit Abstand $\\delta$. Die vier Übergänge sind Kreisbögen mit Radius 1, die beide Teile tangential verbinden.\n\n**Die Werte für $\\delta\\to0$.** Jeder der beiden großen Bögen hat dann den Winkel $\\frac{5\\pi}3$, jeder der vier Übergänge den Winkel $\\frac\\pi3$. Überall dort ist $|\\kappa|=1$, also\n$$\\begin{aligned}\n\\int\\kappa^2\\,ds&\\to2\\cdot\\frac{5\\pi}3+4\\cdot\\frac\\pi3\\\\[4pt]\n&=\\frac{14\\pi}3\\approx14{,}7,\\\\[4pt]\nL&\\to\\frac{14\\pi}3+2\\ell,\\\\[4pt]\nA&\\to\\pi+2\\sqrt3\\approx6{,}6.\n\\end{aligned}$$\nFür $\\ell=20$ ist $\\frac{\\pi L}A\\to\\frac{\\pi\\cdot54{,}7}{6{,}6}\\approx26$, und das ist größer als $14{,}7$. Für kleines $\\delta$ ist die Ungleichung also verletzt.\n\n**Glätten.** An den Übergängen springt $\\kappa$. Glättet man dort auf sehr kurzen Stücken, dann ändern sich alle drei Größen beliebig wenig, und das Beispiel bleibt bestehen."
    }
   ]
+ },
+ {
+  "id": "kompakt-1",
+  "titel": "Diagonaloperatoren und ein Shift",
+  "reihe": "Kompakte Operatoren",
+  "nummer": 1,
+  "studium": "Bachelor",
+  "gebiet": "Analysis",
+  "thema": "Funktionalanalysis",
+  "umfang": "kurz",
+  "einleitung": "Sei $(e_k)_{k\\ge1}$ die Standardbasis von $\\ell^2$, $(\\mu_k)_{k\\ge1}$ eine beschränkte Folge und\n$$D:\\ell^2\\to\\ell^2,\\qquad(Dx)_k=\\mu_kx_k.$$\n\nDas Spektrum zerfällt in $\\sigma_p$ (nicht injektiv), $\\sigma_c$ (injektiv, Bild dicht, aber nicht alles) und $\\sigma_r$ (injektiv, Bild nicht dicht).\n\nBenutzen darfst du:\n\n- Operatoren mit endlichdimensionalem Bild sind kompakt, ebenso Grenzwerte kompakter Operatoren in der Operatornorm.\n- Riesz–Schauder: Bei kompakten Operatoren ist jedes $\\lambda\\neq0$ im Spektrum ein Eigenwert.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige $\\|D\\|=\\sup_k|\\mu_k|$. Wann wird die Norm angenommen, also $\\|Dx\\|=\\|D\\|$ für ein $x$ mit $\\|x\\|=1$?",
+    "tipp": "Was ist $\\|De_k\\|$?",
+    "ergebnis": "Die Norm wird genau dann angenommen, wenn $|\\mu_k|=\\sup_j|\\mu_j|$ für ein $k$ ist.",
+    "loesung": "Es ist\n$$\\begin{aligned}\n\\|Dx\\|^2&=\\sum_k|\\mu_k|^2|x_k|^2\\\\[4pt]\n&\\le\\big(\\sup_j|\\mu_j|\\big)^2\\|x\\|^2,\n\\end{aligned}$$\nund $\\|De_k\\|=|\\mu_k|$. Zusammen gibt das $\\|D\\|=\\sup_k|\\mu_k|$.\n\nIst $|\\mu_k|=\\|D\\|$ für ein $k$, dann wird die Norm bei $e_k$ angenommen. Ist $|\\mu_k|<\\|D\\|$ für alle $k$, dann ist die Abschätzung oben für jedes $x\\neq0$ strikt, weil mindestens ein $x_k\\neq0$ ist."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige: $D$ ist genau dann kompakt, wenn $\\mu_k\\to0$.",
+    "tipp": "Für „kompakt $\\Rightarrow\\mu_k\\to0$“: Was macht $D$ mit den $e_k$, für die $|\\mu_k|\\ge\\varepsilon$ ist?",
+    "loesung": "**Ist $\\mu_k\\to0$:** Sei $D_n$ der Operator, der nur die ersten $n$ Einträge von $Dx$ behält. Er hat endlichdimensionales Bild, und nach (a) ist\n$$\\|D-D_n\\|=\\sup_{k>n}|\\mu_k|\\to0.$$\nAlso ist $D$ kompakt.\n\n**Ist $\\mu_k\\not\\to0$:** Dann gibt es ein $\\varepsilon>0$ und unendlich viele $k$ mit $|\\mu_k|\\ge\\varepsilon$. Für zwei verschiedene davon ist\n$$\\|De_k-De_j\\|^2=|\\mu_k|^2+|\\mu_j|^2\\ge2\\varepsilon^2.$$\nDiese $e_k$ sind beschränkt, aber die $De_k$ haben keine konvergente Teilfolge. Also ist $D$ nicht kompakt."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $D$ kompakt. In welchem Teil des Spektrums liegt die $0$, abhängig von den $\\mu_k$?",
+    "tipp": "Wann ist $D$ injektiv? Welche Folgen liegen dann sicher im Bild?",
+    "ergebnis": "In $\\sigma_p$, falls ein $\\mu_k=0$ ist, sonst in $\\sigma_c$. Nie in $\\sigma_r$.",
+    "loesung": "Ist $\\mu_k=0$ für ein $k$, dann ist $De_k=0$, also $0\\in\\sigma_p$.\n\nSind alle $\\mu_k\\neq0$, dann ist $D$ injektiv. Das Bild enthält jedes $e_k=D\\big(\\tfrac1{\\mu_k}e_k\\big)$, also alle endlichen Folgen, und die sind dicht. Alles ist es nicht: Sonst wäre $D^{-1}$ beschränkt, aber\n$$\\|D^{-1}e_k\\|=\\frac1{|\\mu_k|}\\to\\infty,$$\nweil nach (b) $\\mu_k\\to0$ gilt. Also ist $0\\in\\sigma_c$."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $D$ kompakt. Zeige: Das Bild von $D$ ist genau dann abgeschlossen, wenn nur endlich viele $\\mu_k\\neq0$ sind.",
+    "tipp": "Satz von der stetigen Inversen, auf $(\\ker D)^\\perp$.",
+    "loesung": "Sind nur endlich viele $\\mu_k\\neq0$, dann ist das Bild endlichdimensional, also abgeschlossen.\n\nUmgekehrt sei das Bild abgeschlossen. Dann ist\n$$D:(\\ker D)^\\perp\\to\\operatorname{Bild}D$$\neine beschränkte Bijektion zwischen Hilberträumen. Nach dem Satz von der stetigen Inversen gibt es ein $c>0$ mit $\\|Dx\\|\\ge c\\|x\\|$ für alle $x\\perp\\ker D$. Ist $\\mu_k\\neq0$, dann steht $e_k$ senkrecht auf $\\ker D$, also $|\\mu_k|=\\|De_k\\|\\ge c$. Wegen $\\mu_k\\to0$ geht das nur für endlich viele $k$."
+   },
+   {
+    "id": "e",
+    "frage": "Sei $S:\\ell^2\\to\\ell^2$ mit $Se_k=\\frac1k\\,e_{k+1}$ für $k\\ge1$. Zeige, dass $S$ kompakt ist, und bestimme $\\sigma(S)$ mit allen drei Teilen.",
+    "tipp": "Schreibe $S$ als Verkettung. Für die Eigenwerte: Vergleiche die Einträge von $Sx=\\lambda x$ der Reihe nach.",
+    "ergebnis": "$\\sigma(S)=\\sigma_r(S)=\\{0\\}$, und $\\sigma_p(S)=\\sigma_c(S)=\\emptyset$.",
+    "loesung": "**Kompakt.** $S$ ist erst der Diagonaloperator mit $\\mu_k=\\frac1k$ und dann der Shift $e_k\\mapsto e_{k+1}$. Der erste ist nach (b) kompakt, der zweite beschränkt, also ist $S$ kompakt.\n\n**Keine Eigenwerte.** $Sx=\\lambda x$ heißt\n$$0=\\lambda x_1,\\qquad\\frac{x_k}k=\\lambda x_{k+1}\\quad(k\\ge1).$$\nFür $\\lambda=0$ folgt sofort $x=0$. Für $\\lambda\\neq0$ ist $x_1=0$, dann $x_2=0$ und so weiter, also auch $x=0$.\n\n**Spektrum.** Nach Riesz–Schauder ist damit $\\sigma(S)\\subset\\{0\\}$. $S$ ist injektiv, aber das Bild steht senkrecht auf $e_1$ und ist deshalb nicht dicht. Also ist $0\\in\\sigma_r(S)$."
+   }
+  ]
+ },
+ {
+  "id": "kompakt-2",
+  "titel": "Schwach wird stark",
+  "reihe": "Kompakte Operatoren",
+  "nummer": 2,
+  "studium": "Bachelor",
+  "gebiet": "Analysis",
+  "thema": "Funktionalanalysis",
+  "umfang": "mittel",
+  "einleitung": "Sei $H$ ein separabler, unendlichdimensionaler Hilbertraum und $T:H\\to H$ linear und beschränkt. $T$ heißt kompakt, wenn $T$ beschränkte Mengen auf relativ kompakte Mengen abbildet. $x_n\\rightharpoonup x$ heißt $\\langle x_n,y\\rangle\\to\\langle x,y\\rangle$ für alle $y\\in H$.\n\nBenutzen darfst du: Jede beschränkte Folge in $H$ hat eine schwach konvergente Teilfolge, und schwach konvergente Folgen sind beschränkt.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $T$ kompakt und $x_n\\rightharpoonup x$. Zeige $Tx_n\\to Tx$ in Norm.",
+    "tipp": "Jede Teilfolge von $(Tx_n)$ hat eine konvergente Teilfolge. Welchen Grenzwert kann sie nur haben?",
+    "loesung": "Es ist $\\langle Tx_n,y\\rangle=\\langle x_n,T^*y\\rangle\\to\\langle x,T^*y\\rangle=\\langle Tx,y\\rangle$, also $Tx_n\\rightharpoonup Tx$.\n\nAngenommen, $Tx_n\\not\\to Tx$. Dann gibt es ein $\\varepsilon>0$ und eine Teilfolge mit $\\|Tx_n-Tx\\|\\ge\\varepsilon$. Die $x_n$ sind beschränkt und $T$ ist kompakt, also konvergiert eine weitere Teilfolge der $Tx_n$ in Norm. Ihr Grenzwert ist auch ihr schwacher Grenzwert, also $Tx$. Das widerspricht $\\|Tx_n-Tx\\|\\ge\\varepsilon$."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige die Umkehrung: Folgt aus $x_n\\rightharpoonup x$ immer $Tx_n\\to Tx$ in Norm, dann ist $T$ kompakt.",
+    "tipp": "Relativ kompakt heißt: Jede Folge in der Menge hat eine konvergente Teilfolge.",
+    "loesung": "Sei $(x_n)$ eine beschränkte Folge. Eine Teilfolge konvergiert schwach gegen ein $x\\in H$. Nach Voraussetzung konvergiert $Tx_n$ entlang dieser Teilfolge in Norm.\n\nJede Folge im Bild einer beschränkten Menge hat also eine konvergente Teilfolge. Das ist die Kompaktheit von $T$."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $T$ kompakt. Zeige, dass $T$ seine Norm annimmt: Es gibt ein $x$ mit $\\|x\\|=1$ und $\\|Tx\\|=\\|T\\|$.",
+    "tipp": "Nimm eine Folge mit $\\|x_n\\|=1$ und $\\|Tx_n\\|\\to\\|T\\|$.",
+    "loesung": "Für $T=0$ ist nichts zu tun. Sei also $\\|T\\|>0$ und $\\|x_n\\|=1$ mit $\\|Tx_n\\|\\to\\|T\\|$. Eine Teilfolge konvergiert schwach gegen ein $x$, und es ist $\\|x\\|\\le1$, weil\n$$\\|x\\|^2=\\lim_n\\langle x_n,x\\rangle\\le\\|x\\|.$$\nNach (a) ist $\\|Tx\\|=\\lim_n\\|Tx_n\\|=\\|T\\|$. Aus\n$$\\|T\\|=\\|Tx\\|\\le\\|T\\|\\,\\|x\\|$$\nfolgt $\\|x\\|\\ge1$, also $\\|x\\|=1$.\n\nOhne Kompaktheit ist das falsch, zum Beispiel für $(Dx)_k=(1-\\frac1k)\\,x_k$ auf $\\ell^2$."
+   },
+   {
+    "id": "d",
+    "frage": "Zeige: $T$ ist genau dann kompakt, wenn $T^*$ kompakt ist.",
+    "tipp": "$\\|T^*x\\|^2=\\langle TT^*x,x\\rangle$.",
+    "loesung": "Sei $T$ kompakt und $x_n\\rightharpoonup x$. Ersetzt man $x_n$ durch $x_n-x$, darf man $x=0$ annehmen. Dann ist auch $TT^*$ kompakt, und nach (a) gilt $TT^*x_n\\to0$. Weil $(x_n)$ beschränkt ist, folgt\n$$\\begin{aligned}\n\\|T^*x_n\\|^2&=\\langle TT^*x_n,x_n\\rangle\\\\[4pt]\n&\\le\\|TT^*x_n\\|\\,\\|x_n\\|\\to0.\n\\end{aligned}$$\nNach (b) ist $T^*$ kompakt. Die Umkehrung ist dieselbe Aussage für $T^*$, denn $(T^*)^*=T$."
+   },
+   {
+    "id": "e",
+    "frage": "Sei $T$ kompakt. Zeige $\\|Te_k\\|\\to0$ für jede Orthonormalbasis $(e_k)$. Reicht es umgekehrt, wenn $\\|Te_k\\|\\to0$ für **eine** Orthonormalbasis gilt?",
+    "tipp": "Für die Umkehrung: Teile die Basis in Blöcke der Länge $1,2,3,\\dots$ und suche eine Projektion.",
+    "ergebnis": "Nein, eine Orthonormalbasis reicht nicht.",
+    "loesung": "Für jedes $y\\in H$ ist $\\sum_k|\\langle e_k,y\\rangle|^2=\\|y\\|^2<\\infty$, also $\\langle e_k,y\\rangle\\to0$. Das heißt $e_k\\rightharpoonup0$, und (a) gibt $Te_k\\to0$.\n\n**Gegenbeispiel.** Teile die Basis in aufeinanderfolgende Blöcke, der $m$-te mit $m$ Vektoren, und setze\n$$v_m=\\frac1{\\sqrt m}\\sum_{e_k\\text{ in Block }m}e_k.$$\nDie $v_m$ sind ein Orthonormalsystem. Sei $P$ die orthogonale Projektion auf den Abschluss ihres Spanns. Liegt $e_k$ in Block $m$, dann ist\n$$Pe_k=\\langle e_k,v_m\\rangle\\,v_m=\\frac1{\\sqrt m}\\,v_m.$$\nAlso ist $\\|Pe_k\\|=\\frac1{\\sqrt m}\\to0$ für $k\\to\\infty$. Trotzdem ist $P$ nicht kompakt: Es ist $Pv_m=v_m$, und die orthonormalen $v_m$ haben keine konvergente Teilfolge."
+   }
+  ]
+ },
+ {
+  "id": "kompakt-3",
+  "titel": "Integralkerne",
+  "reihe": "Kompakte Operatoren",
+  "nummer": 3,
+  "studium": "Bachelor",
+  "gebiet": "Analysis",
+  "thema": "Funktionalanalysis",
+  "umfang": "mittel",
+  "einleitung": "Sei $k\\in L^2((0,1)^2)$ und für $f\\in L^2(0,1)$\n$$(Kf)(x)=\\int_0^1k(x,y)\\,f(y)\\,dy.$$\n\nBenutzen darfst du:\n\n- Ist $(e_n)$ eine Orthonormalbasis von $L^2(0,1)$, dann sind die Funktionen $e_n(x)\\,e_m(y)$ eine Orthonormalbasis von $L^2((0,1)^2)$.\n- Operatoren mit endlichdimensionalem Bild sind kompakt, ebenso Grenzwerte kompakter Operatoren in der Operatornorm.\n- Den Spektralsatz für kompakte selbstadjungierte Operatoren.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige $\\|K\\|\\le\\|k\\|_{L^2((0,1)^2)}$.",
+    "tipp": "Cauchy–Schwarz in $y$ für festes $x$.",
+    "loesung": "Nach Fubini ist $k(x,\\cdot)\\in L^2(0,1)$ für fast alle $x$. Cauchy–Schwarz gibt\n$$|(Kf)(x)|^2\\le\\int_0^1|k(x,y)|^2\\,dy\\;\\|f\\|^2.$$\nIntegrieren über $x$ gibt $\\|Kf\\|^2\\le\\|k\\|_{L^2((0,1)^2)}^2\\,\\|f\\|^2$."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige, dass $K$ kompakt ist.",
+    "tipp": "Nähere $k$ in $L^2$ durch endliche Summen von Produkten an und benutze $\\|K\\|\\le\\|k\\|_{L^2((0,1)^2)}$.",
+    "loesung": "Entwickle $k$ in der Orthonormalbasis $e_n(x)\\,e_m(y)$ und schneide ab:\n$$k_N(x,y)=\\sum_{n,m\\le N}c_{nm}\\,e_n(x)\\,e_m(y).$$\nDann geht $k_N\\to k$ in $L^2((0,1)^2)$. Der Operator $K_N$ mit Kern $k_N$ hat sein Bild im Spann von $e_1,\\dots,e_N$, ist also kompakt. $K-K_N$ hat den Kern $k-k_N$, und (a) gibt\n$$\\|K-K_N\\|\\le\\|k-k_N\\|_{L^2((0,1)^2)}\\to0.$$\nAlso ist $K$ als Grenzwert kompakter Operatoren kompakt."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige für jede Orthonormalbasis $(e_n)$ von $L^2(0,1)$:\n$$\\sum_n\\|Ke_n\\|^2=\\|k\\|_{L^2((0,1)^2)}^2.$$",
+    "tipp": "Halte $x$ fest. Was ist $(Ke_n)(x)$ für die Funktion $y\\mapsto k(x,y)$?",
+    "loesung": "Für fast alle $x$ ist\n$$\\begin{aligned}\n(Ke_n)(x)&=\\int_0^1k(x,y)\\,e_n(y)\\,dy\\\\[4pt]\n&=\\langle k(x,\\cdot),\\overline{e_n}\\rangle.\n\\end{aligned}$$\nMit $(e_n)$ ist auch $(\\overline{e_n})$ eine Orthonormalbasis, also gibt Parseval\n$$\\sum_n|(Ke_n)(x)|^2=\\int_0^1|k(x,y)|^2\\,dy.$$\nIntegriere über $x$. Alle Summanden sind $\\ge0$, deshalb darf man Summe und Integral vertauschen."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $k$ reell und symmetrisch, $k(x,y)=k(y,x)$, und seien $\\mu_n$ die Eigenwerte von $K$ mit Vielfachheit. Zeige\n$$\\sum_n\\mu_n^2=\\|k\\|_{L^2((0,1)^2)}^2$$\nund berechne die Summe für $k(x,y)=\\min(x,y)$.",
+    "tipp": "Welche Orthonormalbasis setzt man in $\\sum_n\\|Ke_n\\|^2=\\|k\\|_{L^2((0,1)^2)}^2$ ein?",
+    "ergebnis": "Für $k(x,y)=\\min(x,y)$ ist $\\sum_n\\mu_n^2=\\frac16$.",
+    "loesung": "$K$ ist kompakt, und wegen $k(x,y)=k(y,x)$ nach Fubini selbstadjungiert. Der Spektralsatz, ergänzt um eine Orthonormalbasis von $\\ker K$, gibt eine Orthonormalbasis aus Eigenfunktionen $e_n$. Damit ist $\\|Ke_n\\|^2=\\mu_n^2$, und (c) gibt die Formel.\n\nFür $\\min(x,y)$ sind die Hälften $y<x$ und $y>x$ gleich groß:\n$$\\begin{aligned}\n&\\int_0^1\\!\\!\\int_0^1\\min(x,y)^2\\,dy\\,dx\\\\[4pt]\n&\\quad=2\\int_0^1\\!\\!\\int_0^xy^2\\,dy\\,dx\\\\[4pt]\n&\\quad=\\frac23\\int_0^1x^3\\,dx=\\frac16.\n\\end{aligned}$$"
+   },
+   {
+    "id": "e",
+    "frage": "Hat jeder kompakte Operator auf $L^2(0,1)$ einen Kern in $L^2((0,1)^2)$?",
+    "tipp": "Ein Operator, der in einer Orthonormalbasis diagonal ist, ist kompakt, sobald die Einträge gegen 0 gehen.",
+    "ergebnis": "Nein.",
+    "loesung": "Nimm eine Orthonormalbasis $(e_n)$ von $L^2(0,1)$ und den Operator mit\n$$Te_n=\\frac1{\\sqrt n}\\,e_n.$$\nEr ist kompakt, weil $\\frac1{\\sqrt n}\\to0$. Hätte er einen Kern in $L^2((0,1)^2)$, dann wäre nach (c)\n$$\\sum_n\\|Te_n\\|^2=\\sum_n\\frac1n<\\infty,$$\nund das ist falsch.\n\nOperatoren mit Kern in $L^2$ heißen Hilbert–Schmidt-Operatoren. Sie sind eine echte Teilmenge der kompakten."
+   }
+  ]
+ },
+ {
+  "id": "kompakt-4",
+  "titel": "Der Volterra-Operator",
+  "reihe": "Kompakte Operatoren",
+  "nummer": 4,
+  "studium": "Master",
+  "gebiet": "Analysis",
+  "thema": "Funktionalanalysis",
+  "umfang": "lang",
+  "einleitung": "Auf $L^2(0,1)$ sei\n$$(Vf)(x)=\\int_0^xf(y)\\,dy.$$\n\nDas Spektrum zerfällt in $\\sigma_p$ (nicht injektiv), $\\sigma_c$ (injektiv, Bild dicht, aber nicht alles) und $\\sigma_r$ (injektiv, Bild nicht dicht).\n\nBenutzen darfst du für Operatoren $K$ mit Kern $k\\in L^2((0,1)^2)$, also $(Kf)(x)=\\int_0^1k(x,y)f(y)\\,dy$:\n\n- $K$ ist kompakt, und für jede Orthonormalbasis $(e_n)$ ist $\\sum_n\\|Ke_n\\|^2=\\|k\\|_{L^2((0,1)^2)}^2$.\n- Ist $k$ reell und symmetrisch, dann ist $\\sum_n\\mu_n^2=\\|k\\|_{L^2((0,1)^2)}^2$ für die Eigenwerte $\\mu_n$ mit Vielfachheit.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige, dass $V$ kompakt und injektiv ist und dichtes Bild hat.",
+    "tipp": "Welche glatten Funktionen sind von der Form $Vf$?",
+    "loesung": "**Kompakt:** $V$ hat den Kern $\\mathbf 1_{\\{y<x\\}}\\in L^2((0,1)^2)$.\n\n**Injektiv:** $Vf$ ist fast überall differenzierbar mit $(Vf)'=f$. Aus $Vf=0$ folgt also $f=0$.\n\n**Dichtes Bild:** Für $u\\in C_c^\\infty(0,1)$ ist $u=V(u')$. Das Bild enthält also $C_c^\\infty(0,1)$, und das ist dicht in $L^2(0,1)$."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $\\lambda\\neq0$ und $g\\in L^2(0,1)$. Löse $\\lambda f-Vf=g$ explizit nach $f$ auf. Bestimme damit $\\sigma(V)$ mit allen drei Teilen.",
+    "tipp": "Schreib die Gleichung als Differentialgleichung für $u=Vf$.",
+    "ergebnis": "$$f(x)=\\frac{g(x)}\\lambda+\\frac1{\\lambda^2}\\int_0^xe^{(x-y)/\\lambda}\\,g(y)\\,dy.$$\n$\\sigma(V)=\\sigma_c(V)=\\{0\\}$, und $\\sigma_p(V)=\\sigma_r(V)=\\emptyset$.",
+    "loesung": "Für $u=Vf$ ist $u'=f$ und $u(0)=0$. Die Gleichung wird zu\n$$\\lambda u'-u=g,\\qquad u(0)=0.$$\nDas hat genau eine Lösung,\n$$u(x)=\\frac1\\lambda\\int_0^xe^{(x-y)/\\lambda}\\,g(y)\\,dy,$$\nund $f=u'=\\frac{g+u}\\lambda$ ist die Formel oben.\n\nFür jedes $\\lambda\\neq0$ ist $\\lambda-V$ also bijektiv, und $\\lambda$ liegt nicht im Spektrum. Das Spektrum ist nicht leer, also ist $\\sigma(V)=\\{0\\}$. Nach (a) ist $V$ injektiv mit dichtem Bild. Alles ist das Bild nicht, denn jedes $Vf$ ist stetig. Also ist $0\\in\\sigma_c(V)$.\n\n$V$ ist damit ein kompakter Operator ohne einen einzigen Eigenwert. Selbstadjungiert ginge das nicht."
+   },
+   {
+    "id": "c",
+    "frage": "Berechne $V^*$. Welcher einfache Operator ist $V+V^*$?",
+    "tipp": "Fubini auf dem Dreieck $y<x$.",
+    "ergebnis": "$(V^*g)(x)=\\int_x^1g(y)\\,dy$, und $V+V^*$ ist die orthogonale Projektion auf die konstanten Funktionen.",
+    "loesung": "Fubini gibt\n$$\\begin{aligned}\n\\langle Vf,g\\rangle&=\\int_0^1\\!\\!\\int_0^xf(y)\\,dy\\;\\overline{g(x)}\\,dx\\\\[4pt]\n&=\\int_0^1f(y)\\,\\overline{\\int_y^1g(x)\\,dx}\\;dy,\n\\end{aligned}$$\nalso $(V^*g)(y)=\\int_y^1g(x)\\,dx$. Damit ist\n$$(V+V^*)f=\\int_0^1f(y)\\,dy,$$\neine konstante Funktion. Das ist $\\langle f,1\\rangle\\,1$, und $1$ hat Norm 1 in $L^2(0,1)$."
+   },
+   {
+    "id": "d",
+    "frage": "Bestimme alle Eigenwerte von $V^*V$ und daraus $\\|V\\|$.",
+    "tipp": "Mach aus $V^*Vu=\\mu u$ eine Differentialgleichung zweiter Ordnung. Welche Randwerte bekommst du geschenkt?",
+    "ergebnis": "$$\\mu_n=\\frac4{(2n-1)^2\\pi^2}\\ \\ (n\\ge1)$$\nund $\\|V\\|=\\frac2\\pi$.",
+    "loesung": "Es ist $\\langle V^*Vu,u\\rangle=\\|Vu\\|^2>0$ für $u\\neq0$, also sind alle Eigenwerte positiv. Die Gleichung $V^*Vu=\\mu u$ lautet\n$$\\mu\\,u(x)=\\int_x^1(Vu)(y)\\,dy.$$\nDie rechte Seite ist stetig differenzierbar, also auch $u$. Man liest ab:\n\n- $u(1)=0$\n- $\\mu u'=-Vu$, also $u'(0)=0$\n- $\\mu u''=-u$\n\nAus $u'(0)=0$ und $u''=-\\frac u\\mu$ folgt $u(x)=c\\cos\\frac x{\\sqrt\\mu}$. Dann heißt $u(1)=0$, dass $\\frac1{\\sqrt\\mu}=\\frac{(2n-1)\\pi}2$ für ein $n\\ge1$ ist. Umgekehrt führt zweimaliges Integrieren von diesen $u$ zurück zu $V^*Vu=\\mu u$.\n\n**Norm.** $V^*V$ ist kompakt und selbstadjungiert, seine Norm ist also der größte Eigenwert. Damit ist\n$$\\|V\\|^2=\\|V^*V\\|=\\mu_1=\\frac4{\\pi^2}.$$"
+   },
+   {
+    "id": "e",
+    "frage": "$VV^*$ hat dieselben Eigenwerte wie $V^*V$ (warum?). Berechne den Kern von $VV^*$ und folgere den Wert von\n$$\\sum_{n\\ge1}\\frac1{(2n-1)^2}\\quad\\text{und}\\quad\\sum_{n\\ge1}\\frac1{(2n-1)^4}.$$",
+    "tipp": "Die erste Summe kommt aus $\\sum_n\\|Ve_n\\|^2$, die zweite aus den Eigenwerten von $VV^*$.",
+    "ergebnis": "Der Kern ist $\\min(x,y)$, und die Summen sind $\\frac{\\pi^2}8$ und $\\frac{\\pi^4}{96}$.",
+    "loesung": "**Gleiche Eigenwerte.** Aus $V^*Vu=\\mu u$ folgt $VV^*(Vu)=\\mu\\,Vu$, und $Vu\\neq0$. $V$ bildet also jeden Eigenraum von $V^*V$ injektiv in den von $VV^*$ ab. Genauso geht es mit $V^*$ zurück, das ebenfalls injektiv ist. Also stimmen auch die Vielfachheiten.\n\n**Kern.** Es ist\n$$\\begin{aligned}\n(VV^*f)(x)&=\\int_0^x\\!\\!\\int_z^1f(y)\\,dy\\,dz\\\\[4pt]\n&=\\int_0^1\\min(x,y)\\,f(y)\\,dy,\n\\end{aligned}$$\ndenn bei festem $y$ läuft $z$ von $0$ bis $\\min(x,y)$.\n\n**Erste Summe.** Nimm die Orthonormalbasis $(e_n)$ aus Eigenfunktionen von $V^*V$. Dann ist $\\|Ve_n\\|^2=\\langle V^*Ve_n,e_n\\rangle=\\mu_n$, also\n$$\\sum_n\\mu_n=\\int_0^1\\!\\!\\int_0^1\\mathbf 1_{\\{y<x\\}}\\,dy\\,dx=\\frac12.$$\nMit $\\mu_n=\\frac4{(2n-1)^2\\pi^2}$ gibt das $\\sum_n\\frac1{(2n-1)^2}=\\frac{\\pi^2}8$.\n\n**Zweite Summe.** Für den symmetrischen Kern $\\min(x,y)$ ist\n$$\\begin{aligned}\n\\sum_n\\mu_n^2&=\\int_0^1\\!\\!\\int_0^1\\min(x,y)^2\\,dy\\,dx\\\\[4pt]\n&=2\\int_0^1\\!\\!\\int_0^xy^2\\,dy\\,dx=\\frac16.\n\\end{aligned}$$\nMit $\\mu_n^2=\\frac{16}{(2n-1)^4\\pi^4}$ gibt das $\\sum_n\\frac1{(2n-1)^4}=\\frac{\\pi^4}{96}$."
+   }
+  ]
+ },
+ {
+  "id": "kompakt-5",
+  "titel": "Fredholm-Alternative",
+  "reihe": "Kompakte Operatoren",
+  "nummer": 5,
+  "studium": "Master",
+  "gebiet": "Analysis",
+  "thema": "Funktionalanalysis",
+  "umfang": "lang",
+  "einleitung": "Sei $H$ ein unendlichdimensionaler Hilbertraum und $T:H\\to H$ kompakt. Riesz–Schauder darfst du hier **nicht** benutzen, denn (c) ist gerade der Kern davon.\n\nBenutzen darfst du: Der Lösungsoperator $S:f\\mapsto u$ von $-u''=f$ in $(0,1)$ mit $u(0)=u(1)=0$ ist auf $L^2(0,1)$ kompakt und selbstadjungiert, und $Sf\\in H^1_0(0,1)$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige, dass $\\ker(1-T)$ endlichdimensional ist.",
+    "tipp": "Was macht $T$ auf diesem Raum?",
+    "loesung": "Auf $\\ker(1-T)$ ist $Tx=x$. Wäre der Raum unendlichdimensional, dann gäbe es darin eine unendliche orthonormale Folge $(e_n)$. Sie ist beschränkt, und\n$$\\|Te_n-Te_m\\|=\\|e_n-e_m\\|=\\sqrt2$$\nfür $n\\neq m$. $(Te_n)$ hätte also keine konvergente Teilfolge. Das widerspricht der Kompaktheit."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige: Es gibt ein $c>0$ mit\n$$\\|x-Tx\\|\\ge c\\,\\|x\\|$$\nfür alle $x\\perp\\ker(1-T)$. Folgere, dass das Bild von $1-T$ abgeschlossen ist.",
+    "tipp": "Widerspruch: Nimm $\\|x_n\\|=1$, $x_n\\perp\\ker(1-T)$ und $x_n-Tx_n\\to0$.",
+    "loesung": "**Abschätzung.** Angenommen, es gibt kein solches $c$. Dann gibt es $x_n\\perp\\ker(1-T)$ mit $\\|x_n\\|=1$ und $x_n-Tx_n\\to0$. Weil $T$ kompakt ist, konvergiert $Tx_n$ entlang einer Teilfolge gegen ein $x$, und damit auch\n$$x_n=(x_n-Tx_n)+Tx_n\\to x.$$\nDann ist $\\|x\\|=1$ und $x\\perp\\ker(1-T)$, aber auch $x-Tx=0$, also $x\\in\\ker(1-T)$. Das geht nur für $x=0$, ein Widerspruch.\n\n**Abgeschlossenes Bild.** Sei $x_n-Tx_n\\to y$. Zieht man von $x_n$ den Anteil in $\\ker(1-T)$ ab, ändert sich $x_n-Tx_n$ nicht. Man darf also $x_n\\perp\\ker(1-T)$ annehmen. Die Abschätzung für $x_n-x_m$ zeigt, dass $(x_n)$ eine Cauchyfolge ist. Für den Grenzwert $x$ gilt $x-Tx=y$."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige: Ist $1-T$ injektiv, dann ist $1-T$ surjektiv.",
+    "tipp": "Angenommen, nicht. Dann sind die Bilder von $(1-T)^n$ eine echt absteigende Kette abgeschlossener Räume. Wähle in jedem einen Einheitsvektor senkrecht auf dem nächsten.",
+    "loesung": "Angenommen, $1-T$ ist injektiv, aber nicht surjektiv. Sei $H_n$ das Bild von $(1-T)^n$, mit $H_0=H$.\n\n**$H_n$ ist abgeschlossen.** Ausmultiplizieren gibt $(1-T)^n=1-\\text{(kompakt)}$, also gilt (b).\n\n**Die Kette fällt echt.** Es ist $H_{n+1}\\subset H_n$. Wäre $H_{n+1}=H_n$, dann gäbe es zu jedem $x\\in H$ ein $y$ mit $(1-T)^nx=(1-T)^{n+1}y$. Weil $1-T$ injektiv ist, folgt $x=(1-T)y$, also wäre $1-T$ surjektiv.\n\n**Widerspruch.** Wähle $x_n\\in H_n$ mit $\\|x_n\\|=1$ und $x_n\\perp H_{n+1}$. Für $m>n$ ist\n$$\\begin{aligned}\nTx_n-Tx_m=x_n-\\big[&(1-T)x_n+x_m\\\\\n&-(1-T)x_m\\big].\n\\end{aligned}$$\nDie eckige Klammer liegt in $H_{n+1}$, und $x_n$ steht senkrecht darauf. Nach Pythagoras ist $\\|Tx_n-Tx_m\\|\\ge1$. Also hat $(Tx_n)$ keine konvergente Teilfolge, obwohl $(x_n)$ beschränkt ist."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $q\\in L^\\infty(0,1)$ reell. Zeige: Das Randwertproblem\n$$\\begin{aligned}\n&-u''+q\\,u=f\\ \\text{ in }(0,1),\\\\\n&u(0)=u(1)=0\n\\end{aligned}$$\nhat genau dann für jedes $f\\in L^2(0,1)$ genau eine schwache Lösung $u\\in H^1_0(0,1)$, wenn es für $f=0$ nur die Lösung $u=0$ gibt.",
+    "tipp": "Bring $q\\,u$ auf die rechte Seite und wende $S$ an.",
+    "loesung": "Eine Richtung ist klar: Gibt es für jedes $f$ genau eine Lösung, dann für $f=0$ nur $u=0$.\n\n**Umformen.** $u\\in H^1_0(0,1)$ ist genau dann schwache Lösung, wenn $u=S(f-qu)$ ist, also\n$$u-Tu=Sf\\qquad\\text{mit }Tu=-S(qu).$$\nUmgekehrt liegt jedes $u\\in L^2(0,1)$, das diese Gleichung erfüllt, automatisch in $H^1_0(0,1)$, weil $S$ dorthin abbildet. $T$ ist kompakt auf $L^2(0,1)$, denn $u\\mapsto qu$ ist beschränkt und $S$ kompakt.\n\n**Alternative.** Gibt es für $f=0$ nur $u=0$, dann ist $1-T$ injektiv. Nach (c) ist $1-T$ auch surjektiv, also hat $u-Tu=Sf$ für jedes $f$ genau eine Lösung.\n\nAus der Eindeutigkeit folgt hier also die Existenz."
+   },
+   {
+    "id": "e",
+    "frage": "Finde eine Konstante $q$, für die\n$$\\begin{aligned}\n&-u''+q\\,u=f\\ \\text{ in }(0,1),\\\\\n&u(0)=u(1)=0\n\\end{aligned}$$\nnicht für jedes $f\\in L^2(0,1)$ lösbar ist. Für genau welche $f$ gibt es trotzdem eine Lösung?",
+    "tipp": "Für welches $q$ hat die Gleichung mit $f=0$ eine Lösung $u\\neq0$? Danach: Das Bild von $1-T$ ist abgeschlossen, und $T$ ist für konstantes $q$ selbstadjungiert.",
+    "ergebnis": "Zum Beispiel $q=-\\pi^2$. Lösbar ist die Gleichung dann genau für\n$$\\int_0^1f(x)\\sin(\\pi x)\\,dx=0.$$",
+    "loesung": "Für $q=-\\pi^2$ löst $\\sin(\\pi x)$ die Gleichung mit $f=0$, und alle Lösungen davon sind Vielfache. Mit $T=\\pi^2S$ ist also $\\ker(1-T)$ der Spann von $\\sin(\\pi x)$.\n\n$T$ ist selbstadjungiert, und nach (b) ist das Bild von $1-T$ abgeschlossen. Also ist\n$$\\operatorname{Bild}(1-T)=\\ker(1-T)^\\perp.$$\nDie Gleichung $u-Tu=Sf$ ist genau dann lösbar, wenn $Sf$ senkrecht auf $\\sin(\\pi x)$ steht. Wegen $S\\sin(\\pi x)=\\frac1{\\pi^2}\\sin(\\pi x)$ ist\n$$\\begin{aligned}\n\\langle Sf,\\sin(\\pi x)\\rangle&=\\langle f,S\\sin(\\pi x)\\rangle\\\\[4pt]\n&=\\frac1{\\pi^2}\\int_0^1f(x)\\sin(\\pi x)\\,dx.\n\\end{aligned}$$\n\nGenauso geht es für $q=-n^2\\pi^2$ mit $\\sin(n\\pi x)$, und für andere Konstanten ist die Gleichung immer eindeutig lösbar."
+   }
+  ]
  }
 ]
