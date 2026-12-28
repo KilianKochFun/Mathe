@@ -217,6 +217,224 @@
   ]
  },
  {
+  "id": "hardy-1",
+  "titel": "Hardy auf der Halbachse",
+  "reihe": "Hardy-Ungleichung",
+  "nummer": 1,
+  "studium": "Bachelor",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "kurz",
+  "einleitung": "Alle Funktionen sind reellwertig. In (a) bis (c) ist $u\\in C_c^\\infty((0,\\infty))$, der Träger hält also Abstand zur $0$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige\n$$\\int_0^\\infty\\frac{u^2}{x^2}\\,dx\\le4\\int_0^\\infty(u')^2\\,dx.$$",
+    "tipp": "$\\frac1{x^2}=-\\big(\\frac1x\\big)'$.",
+    "loesung": "Partiell integrieren, Randterme gibt es nicht, und dann Cauchy–Schwarz:\n$$\\begin{aligned}\n&\\int_0^\\infty\\frac{u^2}{x^2}\\,dx=2\\int_0^\\infty\\frac ux\\,u'\\,dx\\\\[4pt]\n&\\ \\le2\\Big(\\int_0^\\infty\\frac{u^2}{x^2}\\,dx\\Big)^{\\frac12}\\Big(\\int_0^\\infty(u')^2dx\\Big)^{\\frac12}.\n\\end{aligned}$$\nDas linke Integral ist endlich. Für $u\\neq0$ darf man durch seine Wurzel teilen und quadrieren."
+   },
+   {
+    "id": "b",
+    "frage": "Schreibe $u=\\sqrt x\\,v$ und zeige\n$$\\begin{aligned}\n&\\int_0^\\infty(u')^2\\,dx-\\frac14\\int_0^\\infty\\frac{u^2}{x^2}\\,dx\\\\[4pt]\n&\\qquad=\\int_0^\\infty x\\,(v')^2\\,dx.\n\\end{aligned}$$",
+    "tipp": "Quadriere $u'=\\frac{v}{2\\sqrt x}+\\sqrt x\\,v'$ und sieh dir den gemischten Term an.",
+    "loesung": "Es ist\n$$\\begin{aligned}\n(u')^2&=\\frac{v^2}{4x}+vv'+x(v')^2\\\\[4pt]\n&=\\frac{u^2}{4x^2}+\\frac12(v^2)'+x(v')^2.\n\\end{aligned}$$\nBeim Integrieren fällt der mittlere Term weg, weil $v$ kompakten Träger in $(0,\\infty)$ hat.\n\nDamit ist (a) noch einmal bewiesen, jetzt mit einer Formel für das, was in (a) verloren geht."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige, dass die Konstante $4$ in\n$$\\int_0^\\infty\\frac{u^2}{x^2}\\,dx\\le4\\int_0^\\infty(u')^2\\,dx$$\ndie beste ist.",
+    "tipp": "Nimm $u=\\sqrt x\\,v$ mit $v(x)=\\varphi(\\varepsilon\\log x)$ und lass $\\varepsilon\\to0$ gehen.",
+    "loesung": "Sei $\\varphi\\in C_c^\\infty(\\mathbb R)$, $\\varphi\\neq0$, und $u(x)=\\sqrt x\\,\\varphi(\\varepsilon\\log x)$. Mit $s=\\log x$ ist\n$$\\begin{aligned}\n\\int_0^\\infty\\frac{u^2}{x^2}\\,dx&=\\int_{\\mathbb R}\\varphi(\\varepsilon s)^2\\,ds\\\\[2pt]\n&=\\frac1\\varepsilon\\int_{\\mathbb R}\\varphi^2,\\\\[6pt]\n\\int_0^\\infty x(v')^2\\,dx&=\\int_{\\mathbb R}\\varepsilon^2\\varphi'(\\varepsilon s)^2\\,ds\\\\[2pt]\n&=\\varepsilon\\int_{\\mathbb R}(\\varphi')^2.\n\\end{aligned}$$\nNach (b) folgt\n$$\\frac{\\int(u')^2dx}{\\int\\frac{u^2}{x^2}dx}=\\frac14+\\varepsilon^2\\,\\frac{\\int(\\varphi')^2}{\\int\\varphi^2}\\;\\longrightarrow\\;\\frac14.$$\nMit einer kleineren Konstante als $4$ ist die Ungleichung also für kleines $\\varepsilon$ falsch."
+   },
+   {
+    "id": "d",
+    "frage": "Folgere: Für $f\\in L^2(0,\\infty)$ gilt\n$$\\begin{aligned}\n&\\int_0^\\infty\\Big(\\frac1x\\int_0^xf(y)\\,dy\\Big)^2dx\\\\[4pt]\n&\\qquad\\le4\\int_0^\\infty f^2\\,dx.\n\\end{aligned}$$",
+    "tipp": "Zuerst $f\\in C_c^\\infty((0,\\infty))$ und $u(x)=\\int_0^xf\\,dy$. Vorsicht: $u$ hat keinen kompakten Träger mehr.",
+    "loesung": "**Für $f\\in C_c^\\infty((0,\\infty))$.** Sei $u(x)=\\int_0^xf\\,dy$. Dann ist $u=0$ nahe $0$, $u$ ist konstant für große $x$, und $u'=f$. Partielle Integration bis $T$ gibt\n$$\\begin{aligned}\n\\int_0^T\\frac{u^2}{x^2}\\,dx&=-\\frac{u(T)^2}T+2\\int_0^T\\frac ux\\,f\\,dx\\\\[4pt]\n&\\le2\\int_0^T\\frac ux\\,f\\,dx.\n\\end{aligned}$$\nDer Randterm hat das richtige Vorzeichen, und es geht weiter wie in (a). Dann $T\\to\\infty$.\n\n**Für $f\\in L^2$.** Wähle $f_k\\in C_c^\\infty((0,\\infty))$ mit $f_k\\to f$ in $L^2$. Für jedes feste $x$ gilt nach Cauchy–Schwarz\n$$\\Big|\\int_0^x(f_k-f)\\,dy\\Big|\\le\\sqrt x\\,\\|f_k-f\\|_{L^2}\\to0.$$\nDie Mittelwerte konvergieren also punktweise, und Fatou überträgt die Ungleichung auf $f$."
+   }
+  ]
+ },
+ {
+  "id": "hardy-2",
+  "titel": "Hardy im ℝⁿ",
+  "reihe": "Hardy-Ungleichung",
+  "nummer": 2,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "mittel",
+  "einleitung": "Alle Funktionen sind reellwertig, und es ist $n\\ge3$, wenn nichts anderes dasteht. Es geht um die Hardy-Ungleichung\n$$\\frac{(n-2)^2}{4}\\int_{\\mathbb R^n}\\frac{u^2}{|x|^2}\\,dx\\le\\int_{\\mathbb R^n}|\\nabla u|^2\\,dx.$$\n\nBenutzen darfst du: $C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$ liegt für $n\\ge2$ dicht in $H^1(\\mathbb R^n)$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Berechne $\\operatorname{div}\\frac{x}{|x|^2}$ für $x\\neq0$ und folgere die Hardy-Ungleichung für alle $u\\in H^1(\\mathbb R^n)$.",
+    "tipp": "Partiell integrieren und Cauchy–Schwarz, zuerst für $u\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$.",
+    "ergebnis": "$$\\operatorname{div}\\frac{x}{|x|^2}=\\frac{n-2}{|x|^2}.$$",
+    "loesung": "Es ist\n$$\\operatorname{div}\\frac x{|x|^2}=\\frac n{|x|^2}-\\frac{2\\,x\\cdot x}{|x|^4}=\\frac{n-2}{|x|^2}.$$\nFür $u\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$ folgt\n$$\\begin{aligned}\n&(n-2)\\int\\frac{u^2}{|x|^2}\\,dx\\\\[2pt]\n&\\quad=-2\\int u\\,\\nabla u\\cdot\\frac x{|x|^2}\\,dx\\\\[4pt]\n&\\quad\\le2\\Big(\\int\\frac{u^2}{|x|^2}\\,dx\\Big)^{\\frac12}\\|\\nabla u\\|_{L^2}.\n\\end{aligned}$$\nTeilen und quadrieren gibt die Behauptung.\n\nFür $u\\in H^1(\\mathbb R^n)$ nimmt man $u_k\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$ mit $u_k\\to u$ in $H^1$. Eine Teilfolge konvergiert fast überall, und Fatou auf der linken Seite genügt."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $u\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$ und $u=|x|^{-\\frac{n-2}2}v$. Zeige\n$$\\begin{aligned}\n&\\int|\\nabla u|^2\\,dx-\\frac{(n-2)^2}{4}\\int\\frac{u^2}{|x|^2}\\,dx\\\\[4pt]\n&\\qquad=\\int|x|^{2-n}\\,|\\nabla v|^2\\,dx.\n\\end{aligned}$$",
+    "tipp": "Der gemischte Term enthält $\\nabla(v^2)$. Was ist die Divergenz von $|x|^{-n}x$?",
+    "loesung": "Es ist\n$$\\nabla u=|x|^{-\\frac{n-2}2}\\Big(\\nabla v-\\frac{n-2}2\\,v\\,\\frac{x}{|x|^2}\\Big),$$\nalso\n$$\\begin{aligned}\n|\\nabla u|^2={}&|x|^{2-n}|\\nabla v|^2+\\frac{(n-2)^2}4\\,\\frac{u^2}{|x|^2}\\\\[4pt]\n&-\\frac{n-2}2\\,|x|^{-n}x\\cdot\\nabla(v^2).\n\\end{aligned}$$\nDer letzte Term fällt beim Integrieren weg, denn für $x\\neq0$ ist\n$$\\operatorname{div}\\big(|x|^{-n}x\\big)=n|x|^{-n}-n|x|^{-n}=0,$$\nund $v$ hat kompakten Träger in $\\mathbb R^n\\setminus\\{0\\}$."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige, dass in der Hardy-Ungleichung für $u\\in H^1(\\mathbb R^n)$, $u\\neq0$, nie Gleichheit gilt.",
+    "tipp": "Mit $v=|x|^{\\frac{n-2}2}u$ macht Fatou aus der Formel in (b) eine Ungleichung für alle $u\\in H^1(\\mathbb R^n)$.",
+    "loesung": "Sei $u\\in H^1(\\mathbb R^n)$ und $v=|x|^{\\frac{n-2}2}u$. Wähle $u_k\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$ mit $u_k\\to u$ in $H^1$ und $v_k=|x|^{\\frac{n-2}2}u_k$. Außerhalb jeder Kugel um $0$ konvergiert $\\nabla v_k\\to\\nabla v$ lokal in $L^2$, also für eine Teilfolge fast überall. Fatou und (b) geben\n$$\\begin{aligned}\n&\\int|x|^{2-n}|\\nabla v|^2\\,dx\\\\[2pt]\n&\\quad\\le\\liminf_{k\\to\\infty}\\int|x|^{2-n}|\\nabla v_k|^2\\,dx\\\\[4pt]\n&\\quad=\\int|\\nabla u|^2\\,dx-\\frac{(n-2)^2}4\\int\\frac{u^2}{|x|^2}\\,dx.\n\\end{aligned}$$\nDer Hardy-Term konvergiert dabei, weil man (a) auf $u_k-u$ anwenden kann.\n\nBei Gleichheit ist die rechte Seite $0$, also $\\nabla v=0$. Da $\\mathbb R^n\\setminus\\{0\\}$ zusammenhängend ist, ist $v$ konstant und $u$ ein Vielfaches von $|x|^{-\\frac{n-2}2}$. Dann ist aber\n$$\\int\\frac{u^2}{|x|^2}\\,dx=v^2\\int|x|^{-n}\\,dx=\\infty,$$\naußer für $v=0$. Das widerspricht (a)."
+   },
+   {
+    "id": "d",
+    "frage": "Sei jetzt $n=2$. Zeige, dass es kein $C$ gibt mit\n$$\\int\\frac{u^2}{|x|^2}\\,dx\\le C\\int|\\nabla u|^2\\,dx$$\nfür alle $u\\in C_c^\\infty(\\mathbb R^2\\setminus\\{0\\})$. Zeige außerdem: Hat $u$ auf jedem Kreis um $0$ Mittelwert null, dann gilt die Ungleichung mit $C=1$.",
+    "tipp": "Für den ersten Teil: radiale Funktionen und $s=\\log r$. Für den zweiten: Wirtinger auf jedem Kreis.",
+    "loesung": "**Kein $C$.** Sei $\\varphi\\in C_c^\\infty(\\mathbb R)$, $\\varphi\\neq0$, und $u(x)=\\varphi(\\varepsilon\\log|x|)$. Mit $s=\\log r$ ist\n$$\\begin{aligned}\n\\int\\frac{u^2}{|x|^2}\\,dx&=2\\pi\\int_{\\mathbb R}\\varphi(\\varepsilon s)^2\\,ds\\\\[2pt]\n&=\\frac{2\\pi}\\varepsilon\\int_{\\mathbb R}\\varphi^2,\\\\[6pt]\n\\int|\\nabla u|^2\\,dx&=2\\pi\\int_{\\mathbb R}\\varepsilon^2\\varphi'(\\varepsilon s)^2\\,ds\\\\[2pt]\n&=2\\pi\\varepsilon\\int_{\\mathbb R}(\\varphi')^2.\n\\end{aligned}$$\nDer Quotient geht für $\\varepsilon\\to0$ gegen $\\infty$.\n\n**Mittelwert null.** In Polarkoordinaten ist $|\\nabla u|^2\\ge\\frac1{r^2}(\\partial_\\theta u)^2$, und Wirtinger gibt für jedes $r$\n$$\\int_0^{2\\pi}u^2\\,d\\theta\\le\\int_0^{2\\pi}(\\partial_\\theta u)^2\\,d\\theta.$$\nMit $\\frac1{r^2}\\,r\\,dr$ integriert folgt\n$$\\int\\frac{u^2}{|x|^2}dx\\le\\int\\frac{(\\partial_\\theta u)^2}{|x|^2}dx\\le\\int|\\nabla u|^2dx.$$\nIn $\\mathbb R^2$ scheitert Hardy also nur am radialen Anteil."
+   },
+   {
+    "id": "e",
+    "frage": "Folgere aus der Hardy-Ungleichung für $u\\in C_c^\\infty(\\mathbb R^n)$ eine Unschärferelation\n$$\\|u\\|_{L^2}^2\\le C\\,\\|\\nabla u\\|_{L^2}\\,\\big\\||x|\\,u\\big\\|_{L^2}.$$\nIst deine Konstante die beste?",
+    "tipp": "Vergleiche mit partieller Integration in $n\\int u^2\\,dx$.",
+    "ergebnis": "Hardy gibt $C=\\frac2{n-2}$. Die beste Konstante ist $\\frac2n$.",
+    "loesung": "Mit Cauchy–Schwarz und Hardy ist\n$$\\begin{aligned}\n\\|u\\|_{L^2}^2&=\\int\\frac{|u|}{|x|}\\,|x||u|\\,dx\\\\[4pt]\n&\\le\\frac2{n-2}\\,\\|\\nabla u\\|_{L^2}\\,\\big\\||x|u\\big\\|_{L^2}.\n\\end{aligned}$$\nDirekt geht es besser: Wegen $\\operatorname{div}x=n$ ist\n$$\\begin{aligned}\nn\\int u^2\\,dx&=-2\\int u\\,x\\cdot\\nabla u\\,dx\\\\[4pt]\n&\\le2\\,\\|\\nabla u\\|_{L^2}\\,\\big\\||x|u\\big\\|_{L^2},\n\\end{aligned}$$\nalso $C=\\frac2n<\\frac2{n-2}$. Das ist die beste Konstante: Für $u=e^{-|x|^2/2}$ ist $\\nabla u=-x\\,u$, und in jeder Zeile steht Gleichheit. Abschneiden im Unendlichen macht daraus Funktionen in $C_c^\\infty(\\mathbb R^n)$, für die man beliebig nah herankommt."
+   }
+  ]
+ },
+ {
+  "id": "hardy-3",
+  "titel": "Die kritische Konstante",
+  "reihe": "Hardy-Ungleichung",
+  "nummer": 3,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "mittel",
+  "einleitung": "Alle Funktionen sind reellwertig, und es ist $n\\ge3$. Sei $c\\in\\mathbb R$ und für $u\\in H^1(\\mathbb R^n)$\n$$Q_c(u)=\\int_{\\mathbb R^n}|\\nabla u|^2\\,dx-c\\int_{\\mathbb R^n}\\frac{u^2}{|x|^2}\\,dx.$$\n\nBenutzen darfst du die Hardy-Ungleichung, also $Q_c\\ge0$ für $c=\\frac{(n-2)^2}4$, und für $u=|x|^{-\\frac{n-2}2}v$ mit $v\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$ die Formel\n$$\\begin{aligned}\n&\\int|\\nabla u|^2\\,dx-\\frac{(n-2)^2}4\\int\\frac{u^2}{|x|^2}\\,dx\\\\[4pt]\n&\\qquad=\\int|x|^{2-n}|\\nabla v|^2\\,dx.\n\\end{aligned}$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige mit einer Skalierung: $\\inf\\{Q_c(u):\\|u\\|_{L^2}=1\\}$ ist entweder $0$ oder $-\\infty$.",
+    "tipp": "$u_\\lambda(x)=\\lambda^{\\frac n2}u(\\lambda x)$.",
+    "loesung": "Für $u_\\lambda(x)=\\lambda^{\\frac n2}u(\\lambda x)$ ist $\\|u_\\lambda\\|_{L^2}=\\|u\\|_{L^2}$ und\n$$Q_c(u_\\lambda)=\\lambda^2\\,Q_c(u),$$\ndenn der Gradient bringt quadriert den Faktor $\\lambda^2$, und $|x|^{-2}$ ebenso.\n\nIst $Q_c(u)<0$ für ein $u$ mit $\\|u\\|_{L^2}=1$, dann gibt $\\lambda\\to\\infty$ das Infimum $-\\infty$. Ist $Q_c\\ge0$, dann gibt $\\lambda\\to0$ das Infimum $0$."
+   },
+   {
+    "id": "b",
+    "frage": "Für welche $\\alpha\\in\\mathbb C$ löst $|x|^{-\\alpha}$ auf $\\mathbb R^n\\setminus\\{0\\}$ die Gleichung\n$$-\\Delta u=\\frac{c}{|x|^2}\\,u\\ ?$$\nFür welche $c$ sind die Lösungen $\\alpha$ reell?",
+    "tipp": "Für radiale Funktionen ist $\\Delta u=u''+\\frac{n-1}r\\,u'$.",
+    "ergebnis": "$$\\alpha=\\frac{n-2}2\\pm\\sqrt{\\frac{(n-2)^2}4-c},$$\nreell genau für $c\\le\\frac{(n-2)^2}4$.",
+    "loesung": "Es ist\n$$\\begin{aligned}\n&-\\Delta|x|^{-\\alpha}\\\\[2pt]\n&\\quad=-\\big(\\alpha(\\alpha+1)-(n-1)\\alpha\\big)|x|^{-\\alpha-2}\\\\[4pt]\n&\\quad=\\alpha(n-2-\\alpha)\\,\\frac{|x|^{-\\alpha}}{|x|^2}.\n\\end{aligned}$$\nDie Gleichung heißt also $\\alpha(n-2-\\alpha)=c$, und das ist quadratisch in $\\alpha$."
+   },
+   {
+    "id": "c",
+    "frage": "Angenommen, es gibt eine glatte Funktion $\\varphi>0$ auf $\\mathbb R^n\\setminus\\{0\\}$ mit $-\\Delta\\varphi=\\frac{c}{|x|^2}\\varphi$. Zeige mit $u=\\varphi w$ für alle $u\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$:\n$$Q_c(u)=\\int_{\\mathbb R^n}\\varphi^2|\\nabla w|^2\\,dx.$$",
+    "tipp": "Teste die Gleichung mit $\\varphi w^2$.",
+    "loesung": "Es ist\n$$\\begin{aligned}\n&|\\nabla u|^2\\\\[2pt]\n&=w^2|\\nabla\\varphi|^2+2\\varphi w\\nabla\\varphi\\cdot\\nabla w+\\varphi^2|\\nabla w|^2\\\\[4pt]\n&=\\nabla\\varphi\\cdot\\nabla(\\varphi w^2)+\\varphi^2|\\nabla w|^2.\n\\end{aligned}$$\nDie Gleichung für $\\varphi$, getestet mit $\\varphi w^2\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$, gibt\n$$\\begin{aligned}\n\\int\\nabla\\varphi\\cdot\\nabla(\\varphi w^2)\\,dx&=c\\int\\frac{\\varphi^2w^2}{|x|^2}\\,dx\\\\[4pt]\n&=c\\int\\frac{u^2}{|x|^2}\\,dx.\n\\end{aligned}$$\nZusammen ist das die Behauptung. Insbesondere ist $Q_c(u)\\ge0$ auf $C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$."
+   },
+   {
+    "id": "d",
+    "frage": "Zeige, dass für $c>\\frac{(n-2)^2}4$ das Infimum von $Q_c(u)$ über $\\|u\\|_{L^2}=1$ gleich $-\\infty$ ist. Gib außerdem eine reelle radiale Lösung von $-\\Delta u=\\frac c{|x|^2}u$ auf $\\mathbb R^n\\setminus\\{0\\}$ an und beschreibe ihre Nullstellen.",
+    "tipp": "$u=|x|^{-\\frac{n-2}2}\\,\\eta(\\varepsilon\\log|x|)$ mit $\\eta\\in C_c^\\infty(\\mathbb R)$.",
+    "ergebnis": "Zum Beispiel\n$$|x|^{-\\frac{n-2}2}\\cos\\Big(\\sqrt{c-\\tfrac{(n-2)^2}4}\\,\\log|x|\\Big).$$\nDie Nullstellen sind Sphären, deren Radien eine geometrische Folge bilden und sich bei $0$ und $\\infty$ häufen.",
+    "loesung": "**Infimum.** Setze $u=|x|^{-\\frac{n-2}2}\\,\\eta(\\varepsilon\\log|x|)$ mit $\\eta\\in C_c^\\infty(\\mathbb R)$, $\\eta\\neq0$. Mit der Formel aus der Einleitung und $s=\\log|x|$ ist\n$$\\begin{aligned}\n\\frac{Q_c(u)}{|S^{n-1}|}={}&\\varepsilon\\int_{\\mathbb R}(\\eta')^2\\,ds\\\\[4pt]\n&-\\frac1\\varepsilon\\Big(c-\\frac{(n-2)^2}4\\Big)\\int_{\\mathbb R}\\eta^2\\,ds.\n\\end{aligned}$$\nFür kleines $\\varepsilon$ ist das negativ, und nach (a) ist das Infimum $-\\infty$.\n\n**Lösung mit Nullstellen.** Nach (b) ist jetzt $\\alpha=\\frac{n-2}2\\pm i\\sqrt{c-\\frac{(n-2)^2}4}$. Der Realteil von $|x|^{-\\alpha}$ ist die angegebene Funktion. Sie ist null für\n$$\\log|x|=\\frac{\\frac\\pi2+k\\pi}{\\sqrt{c-\\frac{(n-2)^2}4}},\\qquad k\\in\\mathbb Z.$$"
+   },
+   {
+    "id": "e",
+    "frage": "Folgere: Eine glatte Funktion $\\varphi>0$ auf $\\mathbb R^n\\setminus\\{0\\}$ mit $-\\Delta\\varphi=\\frac c{|x|^2}\\varphi$ gibt es genau dann, wenn $c\\le\\frac{(n-2)^2}4$ ist.",
+    "tipp": "(b) für die eine Richtung, (c) und (d) für die andere.",
+    "loesung": "Ist $c\\le\\frac{(n-2)^2}4$, dann ist $\\alpha$ in (b) reell, und $\\varphi=|x|^{-\\alpha}$ ist positiv.\n\nIst $c>\\frac{(n-2)^2}4$ und gäbe es ein solches $\\varphi$, dann wäre nach (c) $Q_c(u)\\ge0$ für alle $u\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$. Die Testfunktionen aus (d) liegen aber in diesem Raum und haben $Q_c(u)<0$."
+   }
+  ]
+ },
+ {
+  "id": "hardy-4",
+  "titel": "Der Rest auf der Kugel",
+  "reihe": "Hardy-Ungleichung",
+  "nummer": 4,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "lang",
+  "einleitung": "Alle Funktionen sind reellwertig, und es ist $n\\ge3$. $B_R\\subset\\mathbb R^n$ ist die offene Kugel mit Radius $R$ um $0$. Sei $\\lambda_1$ der erste Dirichlet-Eigenwert von $-\\Delta$ auf der Einheitskreisscheibe in $\\mathbb R^2$ (nicht in $\\mathbb R^n$!). Ziel ist für $u\\in H^1_0(B_R)$\n$$\\begin{aligned}\n\\int_{B_R}|\\nabla u|^2\\,dx\\ge{}&\\frac{(n-2)^2}4\\int_{B_R}\\frac{u^2}{|x|^2}\\,dx\\\\[4pt]\n&+\\frac{\\lambda_1}{R^2}\\int_{B_R}u^2\\,dx.\n\\end{aligned}\\tag{*}$$\n\nBenutzen darfst du:\n\n- $C_c^\\infty(B_R\\setminus\\{0\\})$ liegt dicht in $H^1_0(B_R)$, auch in Dimension 2.\n- Die Hardy-Ungleichung, und dass ihre Konstante $\\frac{(n-2)^2}4$ auf $C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$ die beste ist.\n\nAußerdem gilt für $u=|x|^{-\\frac{n-2}2}v$ mit $v\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$\n$$\\begin{aligned}\n&\\int|\\nabla u|^2\\,dx-\\frac{(n-2)^2}4\\int\\frac{u^2}{|x|^2}\\,dx\\\\[4pt]\n&\\qquad=\\int|x|^{2-n}|\\nabla v|^2\\,dx.\n\\end{aligned}$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $u\\in C_c^\\infty(B_R\\setminus\\{0\\})$ und $u=|x|^{-\\frac{n-2}2}v$. Schreibe\n$$\\int_{B_R}|\\nabla u|^2\\,dx-\\frac{(n-2)^2}4\\int_{B_R}\\frac{u^2}{|x|^2}\\,dx$$\nund $\\int_{B_R}u^2\\,dx$ in Polarkoordinaten als Integrale über $v$. Welche Dimension siehst du in den Gewichten?",
+    "tipp": "$dx=r^{n-1}\\,dr\\,d\\theta$ mit $\\theta\\in S^{n-1}$.",
+    "ergebnis": "$$\\int_{S^{n-1}}\\int_0^R|\\nabla v|^2\\,r\\,dr\\,d\\theta$$\nund\n$$\\int_{S^{n-1}}\\int_0^Rv^2\\,r\\,dr\\,d\\theta.$$\nDas Gewicht $r\\,dr$ gehört zu Dimension 2.",
+    "loesung": "Das erste Integral ist nach der Formel aus der Einleitung $\\int|x|^{2-n}|\\nabla v|^2\\,dx$, und $r^{2-n}\\,r^{n-1}=r$. Beim zweiten ist $u^2=r^{2-n}v^2$, also bleibt wieder $r$ übrig.\n\nDabei ist $|\\nabla v|^2=(\\partial_rv)^2+\\frac1{r^2}|\\nabla_{S^{n-1}}v|^2$."
+   },
+   {
+    "id": "b",
+    "frage": "Folgere $(*)$ für alle $u\\in H^1_0(B_R)$.",
+    "tipp": "Halte die Richtung $\\theta=\\frac x{|x|}$ fest und fasse $v$ als radiale Funktion auf einer Kreisscheibe auf.",
+    "loesung": "Sei zuerst $u\\in C_c^\\infty(B_R\\setminus\\{0\\})$. Für festes $\\theta$ ist $y\\mapsto v(|y|\\theta)$ eine glatte radiale Funktion auf der Kreisscheibe in $\\mathbb R^2$ mit Radius $R$, die am Rand verschwindet. Deren erster Eigenwert ist $\\frac{\\lambda_1}{R^2}$, also\n$$\\int_0^R(\\partial_rv)^2\\,r\\,dr\\ge\\frac{\\lambda_1}{R^2}\\int_0^Rv^2\\,r\\,dr.$$\nWegen $|\\nabla v|\\ge|\\partial_rv|$ folgt $(*)$ aus (a), wenn man über $\\theta$ integriert.\n\nFür $u\\in H^1_0(B_R)$ nimmt man die Dichtheit. Alle drei Terme sind stetig in $H^1$, der mittlere wegen der Hardy-Ungleichung."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige ohne Besselfunktionen $4\\le\\lambda_1\\le6$.",
+    "tipp": "Beide Schranken kommen aus $1-|x|^2$. Für die untere: Schreibe $u=(1-|x|^2)\\,w$ und teste $-\\Delta(1-|x|^2)=4$ mit $(1-|x|^2)\\,w^2$.",
+    "loesung": "**Nach oben.** Die Testfunktion $1-|x|^2$ gibt\n$$\\lambda_1\\le\\frac{2\\pi\\int_0^14r^2\\,r\\,dr}{2\\pi\\int_0^1(1-r^2)^2\\,r\\,dr}=\\frac{1}{1/6}=6.$$\n\n**Nach unten.** Sei $u$ glatt mit kompaktem Träger in der Einheitskreisscheibe und $u=(1-|x|^2)\\,w$. Wie immer beim Einsetzen eines Produkts ist\n$$\\begin{aligned}\n|\\nabla u|^2={}&\\nabla(1-|x|^2)\\cdot\\nabla\\big((1-|x|^2)w^2\\big)\\\\[4pt]\n&+(1-|x|^2)^2|\\nabla w|^2.\n\\end{aligned}$$\nDer zweite Term ist $\\ge0$. Den ersten integriert man partiell mit $-\\Delta(1-|x|^2)=4$:\n$$\\begin{aligned}\n\\int|\\nabla u|^2\\,dx&\\ge4\\int(1-|x|^2)\\,w^2\\,dx\\\\[4pt]\n&\\ge4\\int(1-|x|^2)^2w^2\\,dx\\\\[4pt]\n&=4\\int u^2\\,dx.\n\\end{aligned}$$\nZum Vergleich: Der genaue Wert ist $\\lambda_1\\approx5{,}783$."
+   },
+   {
+    "id": "d",
+    "frage": "Zeige, dass $\\frac{\\lambda_1}{R^2}$ in $(*)$ nicht durch eine größere Konstante ersetzt werden kann.",
+    "tipp": "Fang mit der ersten Eigenfunktion der Kreisscheibe an. Punkte sind in $\\mathbb R^2$ für $H^1$ unsichtbar.",
+    "loesung": "Die erste Eigenfunktion der Kreisscheibe mit Radius $R$ in $\\mathbb R^2$ ist radial. Man kann sie in $H^1$ durch glatte Funktionen $v_k$ approximieren, deren Träger kompakt ist und die $0$ nicht enthält. Nach Mitteln über alle Drehungen sind auch die $v_k$ radial. Also gilt\n$$\\frac{\\int_0^R(v_k')^2\\,r\\,dr}{\\int_0^Rv_k^2\\,r\\,dr}\\to\\frac{\\lambda_1}{R^2}.$$\nSetze jetzt $u_k(x)=|x|^{-\\frac{n-2}2}\\,v_k(|x|)$ auf $B_R\\subset\\mathbb R^n$. Das liegt in $C_c^\\infty(B_R\\setminus\\{0\\})$, und nach (a) ist\n$$\\frac{\\int|\\nabla u_k|^2dx-\\frac{(n-2)^2}4\\int\\frac{u_k^2}{|x|^2}dx}{\\int u_k^2\\,dx}\\to\\frac{\\lambda_1}{R^2}.$$"
+   },
+   {
+    "id": "e",
+    "frage": "Kann man in $(*)$ statt $\\int u^2\\,dx$ auch $\\varepsilon\\int|\\nabla u|^2\\,dx$ mit einem $\\varepsilon>0$ hinzugewinnen?",
+    "tipp": "Wie verhalten sich $\\int|\\nabla u|^2dx$ und $\\int\\frac{u^2}{|x|^2}dx$ beim Skalieren?",
+    "ergebnis": "Nein, für kein $\\varepsilon>0$.",
+    "loesung": "Sonst wäre für alle $u\\in C_c^\\infty(B_R\\setminus\\{0\\})$\n$$\\begin{aligned}\n&(1-\\varepsilon)\\int|\\nabla u|^2\\,dx\\\\[4pt]\n&\\qquad\\ge\\frac{(n-2)^2}4\\int\\frac{u^2}{|x|^2}\\,dx.\n\\end{aligned}$$\nBeide Seiten skalieren unter $u\\mapsto u(\\lambda\\,\\cdot)$ mit demselben Faktor, und jedes $u\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$ passt für großes $\\lambda$ in $B_R$. Die Ungleichung würde also auf ganz $\\mathbb R^n\\setminus\\{0\\}$ gelten, mit einer besseren Konstante als $\\frac{(n-2)^2}4$. Die gibt es nicht."
+   }
+  ]
+ },
+ {
+  "id": "hardy-5",
+  "titel": "Wärmeleitung mit singulärem Potential",
+  "reihe": "Hardy-Ungleichung",
+  "nummer": 5,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "lang",
+  "einleitung": "Alle Funktionen sind reellwertig, und es ist $n\\ge3$. $B_R\\subset\\mathbb R^n$ ist die offene Kugel mit Radius $R$ um $0$. Wir betrachten\n$$\\partial_tu=\\Delta u+\\frac{c}{|x|^2}\\,u.$$\n\nBenutzen darfst du drei Dinge. Mit dem ersten Dirichlet-Eigenwert $\\lambda_1$ der Einheitskreisscheibe in $\\mathbb R^2$ gilt für $u\\in H^1_0(B_R)$\n$$\\begin{aligned}\n\\int_{B_R}|\\nabla u|^2\\,dx\\ge{}&\\frac{(n-2)^2}4\\int_{B_R}\\frac{u^2}{|x|^2}\\,dx\\\\[4pt]\n&+\\frac{\\lambda_1}{R^2}\\int_{B_R}u^2\\,dx.\n\\end{aligned}$$\n\nDie Funktion $|x|^{-\\alpha}$ löst $-\\Delta u=\\frac c{|x|^2}u$ auf $\\mathbb R^n\\setminus\\{0\\}$ genau für $\\alpha(n-2-\\alpha)=c$.\n\nIst $c>\\frac{(n-2)^2}4$, dann gibt es ein $u\\in C_c^\\infty(\\mathbb R^n\\setminus\\{0\\})$ mit\n$$\\int|\\nabla u|^2\\,dx<c\\int\\frac{u^2}{|x|^2}\\,dx.$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $c\\le\\frac{(n-2)^2}4$ und $u$ eine Lösung auf $B_R$ mit $u(t)\\in H^1_0(B_R)$, die so regulär ist, dass du mit $u$ testen darfst. Zeige\n$$\\|u(t)\\|_{L^2}\\le e^{-\\lambda_1t/R^2}\\,\\|u(0)\\|_{L^2}.$$",
+    "tipp": "Leite $\\|u(t)\\|_{L^2}^2$ ab.",
+    "loesung": "Testen mit $u$ und die Ungleichung aus der Einleitung geben\n$$\\begin{aligned}\n&\\frac12\\frac{d}{dt}\\|u\\|_{L^2}^2\\\\[2pt]\n&\\quad=-\\int|\\nabla u|^2\\,dx+c\\int\\frac{u^2}{|x|^2}\\,dx\\\\[4pt]\n&\\quad\\le-\\frac{\\lambda_1}{R^2}\\,\\|u\\|_{L^2}^2.\n\\end{aligned}$$\nGronwall ist die Behauptung."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $0\\le c\\le\\frac{(n-2)^2}4$ und $\\alpha$ die kleinere Lösung von $\\alpha(n-2-\\alpha)=c$. Bestimme $\\beta$ so, dass\n$$u(x,t)=t^{-\\beta}\\,|x|^{-\\alpha}\\,e^{-\\frac{|x|^2}{4t}}$$\ndie Gleichung auf $(\\mathbb R^n\\setminus\\{0\\})\\times(0,\\infty)$ löst.",
+    "tipp": "$\\Delta(gh)=g\\Delta h+2\\nabla g\\cdot\\nabla h+h\\Delta g$ mit $g=|x|^{-\\alpha}$.",
+    "ergebnis": "$$\\beta=\\frac n2-\\alpha.$$",
+    "loesung": "Für $g=|x|^{-\\alpha}$ und $h=e^{-\\frac{|x|^2}{4t}}$ ist\n$$\\begin{aligned}\n\\Delta g&=-\\frac c{|x|^2}\\,g,\\\\[4pt]\n2\\nabla g\\cdot\\nabla h&=\\frac\\alpha t\\,gh,\\\\[4pt]\n\\Delta h&=\\Big(\\frac{|x|^2}{4t^2}-\\frac n{2t}\\Big)h.\n\\end{aligned}$$\nAlso ist\n$$\\begin{aligned}\n\\Delta u+\\frac c{|x|^2}\\,u&=\\Big(\\frac{|x|^2}{4t^2}-\\frac n{2t}+\\frac\\alpha t\\Big)u,\\\\[4pt]\n\\partial_tu&=\\Big(\\frac{|x|^2}{4t^2}-\\frac\\beta t\\Big)u.\n\\end{aligned}$$\nDas stimmt genau für $\\beta=\\frac n2-\\alpha$ überein."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $0\\le c\\le\\frac{(n-2)^2}4$, $\\alpha$ die kleinere Lösung von $\\alpha(n-2-\\alpha)=c$ und\n$$u(x,t)=t^{\\alpha-\\frac n2}\\,|x|^{-\\alpha}\\,e^{-\\frac{|x|^2}{4t}}.$$\nMit welcher Potenz von $t$ fällt $\\|u(t)\\|_{L^2(\\mathbb R^n)}$? Vergleiche $c=0$ mit $c=\\frac{(n-2)^2}4$.",
+    "tipp": "Substituiere $x=\\sqrt t\\,y$.",
+    "ergebnis": "Wie $t^{\\frac\\alpha2-\\frac n4}$. Für $c=0$ ist das $t^{-\\frac n4}$, für $c=\\frac{(n-2)^2}4$ ist es $t^{-\\frac12}$ in jeder Dimension.",
+    "loesung": "Mit $x=\\sqrt t\\,y$ ist\n$$\\begin{aligned}\n&\\|u(t)\\|_{L^2}^2=t^{2\\alpha-n}\\int|x|^{-2\\alpha}e^{-\\frac{|x|^2}{2t}}\\,dx\\\\[4pt]\n&\\quad=t^{2\\alpha-n}\\;t^{\\frac n2-\\alpha}\\int|y|^{-2\\alpha}e^{-\\frac{|y|^2}2}\\,dy.\n\\end{aligned}$$\nDas letzte Integral ist endlich, weil $2\\alpha\\le n-2<n$ ist. Die Wurzel gibt $t^{\\frac\\alpha2-\\frac n4}$.\n\nFür $c=0$ ist $\\alpha=0$, für $c=\\frac{(n-2)^2}4$ ist $\\alpha=\\frac{n-2}2$."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $c=\\frac{(n-2)^2}4$ und $u$ eine radiale Lösung. Welche Gleichung löst $v=|x|^{\\frac{n-2}2}u$? Erkläre damit, warum Lösungen für dieses $c$ in $L^2(\\mathbb R^n)$ wie $t^{-\\frac12}$ abfallen können, egal wie groß $n$ ist.",
+    "tipp": "Setze $u=r^{-\\frac{n-2}2}v$ in $u''+\\frac{n-1}r\\,u'$ ein.",
+    "ergebnis": "Die radiale Wärmeleitungsgleichung in Dimension 2:\n$$\\partial_tv=v''+\\frac1r\\,v'.$$",
+    "loesung": "Einsetzen gibt\n$$\\begin{aligned}\n&u''+\\frac{n-1}r\\,u'\\\\[4pt]\n&\\quad=r^{-\\frac{n-2}2}\\Big(v''+\\frac1r\\,v'-\\frac{(n-2)^2}{4r^2}\\,v\\Big),\n\\end{aligned}$$\nund der letzte Term hebt sich gegen das Potential weg. Außerdem ist\n$$\\|u(t)\\|_{L^2(\\mathbb R^n)}^2=|S^{n-1}|\\int_0^\\infty v^2\\,r\\,dr,$$\nalso bis auf einen festen Faktor die $L^2$-Norm von $v$ auf $\\mathbb R^2$. Der Wärmeleitungskern in Dimension $d$ fällt in $L^2$ wie $t^{-\\frac d4}$, und für $d=2$ ist das $t^{-\\frac12}$."
+   },
+   {
+    "id": "e",
+    "frage": "Sei $c>\\frac{(n-2)^2}4$ und $k\\in\\mathbb N$. Ersetze das Potential durch das beschränkte Potential $\\min\\big(\\frac{c}{|x|^2},k\\big)$ und löse auf $B_1$ mit Dirichlet-Randwerten. Zeige, dass der kleinste Eigenwert von $-\\Delta-\\min\\big(\\frac{c}{|x|^2},k\\big)$ für $k\\to\\infty$ gegen $-\\infty$ geht. Folgere: Es gibt kein $\\omega\\in\\mathbb R$, sodass für alle $k$, alle $t\\ge0$ und alle Lösungen\n$$\\|u(t)\\|_{L^2}\\le e^{\\omega t}\\,\\|u(0)\\|_{L^2}$$\ngilt.",
+    "tipp": "Skaliere das $u$ aus der Einleitung so, dass sein Träger in $B_1\\setminus\\{0\\}$ liegt.",
+    "loesung": "**Eigenwert.** Sei $u$ die Funktion aus der Einleitung mit $\\|u\\|_{L^2}=1$ und $u_\\lambda(x)=\\lambda^{\\frac n2}u(\\lambda x)$. Für großes $\\lambda$ liegt der Träger von $u_\\lambda$ in $B_1\\setminus\\{0\\}$, es ist $\\|u_\\lambda\\|_{L^2}=1$ und\n$$\\begin{aligned}\n&\\int|\\nabla u_\\lambda|^2\\,dx-c\\int\\frac{u_\\lambda^2}{|x|^2}\\,dx\\\\[4pt]\n&\\qquad=\\lambda^2\\Big(\\int|\\nabla u|^2\\,dx-c\\int\\frac{u^2}{|x|^2}\\,dx\\Big).\n\\end{aligned}$$\nDie Klammer ist negativ, also wird das für großes $\\lambda$ kleiner als jede vorgegebene Zahl. Bei festem $\\lambda$ ist $\\frac c{|x|^2}$ auf dem Träger von $u_\\lambda$ beschränkt. Für große $k$ ist das Minimum dort also gleich $\\frac c{|x|^2}$, und der kleinste Eigenwert ist höchstens so groß wie dieser Ausdruck.\n\n**Kein $\\omega$.** Startet man mit einer Eigenfunktion zum kleinsten Eigenwert, dann ist die Lösung diese Eigenfunktion mal $e^{-t\\cdot\\text{Eigenwert}}$. Ein $\\omega$ müsste also mindestens so groß sein wie minus der Eigenwert, und das für alle $k$."
+   }
+  ]
+ },
+ {
   "id": "isoperimetrie-1",
   "titel": "Wirtinger-Ungleichung",
   "reihe": "Isoperimetrie",
