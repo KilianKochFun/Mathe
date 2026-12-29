@@ -1,5 +1,221 @@
 [
  {
+  "id": "antisymmetrisch-1",
+  "titel": "Warum antisymmetrisch?",
+  "reihe": "Antisymmetrische Potentiale",
+  "nummer": 1,
+  "studium": "Forschung",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "kurz",
+  "einleitung": "Diese Reihe handelt von elliptischen Systemen, deren rechte Seite nur in $L^1$ liegt. Rivière zeigte 2007: Ist das Potential $\\Omega$ unten antisymmetrisch, dann sind Lösungen in Dimension $2$ trotzdem stetig. Aufgabe 3 und 4 folgen dem kurzen Beweis von Schikorra ([arXiv:0906.1972](https://arxiv.org/abs/0906.1972)). Aufgabe 5 zeigt, dass Antisymmetrie beim $n$-Laplace-Operator nicht mehr reicht (Martino und Schikorra 2026, [arXiv:2608.23105](https://arxiv.org/abs/2608.23105)).\n\n$B\\subset\\mathbb R^2$ ist die offene Einheitskreisscheibe. Gegeben sind $u\\in W^{1,2}(B;\\mathbb R^N)$ und $\\Omega_{ij}\\in L^2(B;\\mathbb R^2)$ für $1\\le i,j\\le N$ mit\n$$-\\Delta u_i=\\sum_{j=1}^N\\Omega_{ij}\\cdot\\nabla u_j,\\qquad1\\le i\\le N,$$\nim Distributionssinn, kurz $-\\Delta u=\\Omega\\cdot\\nabla u$. Antisymmetrisch heißt $\\Omega_{ij}=-\\Omega_{ji}$. Weiter ist $|\\Omega|^2=\\sum_{i,j}|\\Omega_{ij}|^2$ und $|\\nabla u|^2=\\sum_i|\\nabla u_i|^2$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $u:B\\to\\mathbb R^N$ glatt mit $|u|=1$ und\n$$-\\Delta u=|\\nabla u|^2u.$$\nSolche $u$ heißen harmonische Abbildungen in die Sphäre. Zeige $-\\Delta u=\\Omega\\cdot\\nabla u$ mit\n$$\\Omega_{ij}=u_i\\nabla u_j-u_j\\nabla u_i$$\nund $|\\Omega|^2=2|\\nabla u|^2$.",
+    "tipp": "Was folgt aus $|u|^2=1$ durch Ableiten?",
+    "loesung": "Aus $|u|^2=1$ folgt $\\sum_ju_j\\nabla u_j=0$. Also ist\n$$\\begin{aligned}\n\\sum_j\\Omega_{ij}\\cdot\\nabla u_j={}&u_i|\\nabla u|^2\\\\[2pt]\n&-\\nabla u_i\\cdot\\sum_ju_j\\nabla u_j\\\\[2pt]\n={}&u_i|\\nabla u|^2.\n\\end{aligned}$$\nGenauso fällt beim Ausmultiplizieren von $|\\Omega|^2$ der gemischte Term weg, und es bleibt $2|u|^2|\\nabla u|^2=2|\\nabla u|^2$.\n\nMan kann hier auch $\\Omega_{ij}=u_i\\nabla u_j$ nehmen. Dann stimmt die Gleichung auch, aber die Antisymmetrie ist verloren."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $-\\Delta u=\\Omega\\cdot\\nabla u$ in $B$ und $0<r<1$. Setze $u_r(x)=u(rx)$ und $\\Omega_r(x)=r\\,\\Omega(rx)$. Zeige $-\\Delta u_r=\\Omega_r\\cdot\\nabla u_r$ in $B$ und\n$$\\int_B|\\Omega_r|^2dx=\\int_{B_r(0)}|\\Omega|^2dx.$$\nWas würde sich ändern, wenn $\\Omega\\in L^p$ mit $p>2$ wäre?",
+    "ergebnis": "Für $p>2$ ist $\\|\\Omega_r\\|_{L^p(B)}\\le r^{1-\\frac2p}\\|\\Omega\\|_{L^p(B)}$.",
+    "loesung": "Es ist $\\nabla u_r(x)=r(\\nabla u)(rx)$ und $\\Delta u_r(x)=r^2(\\Delta u)(rx)$. Einsetzen gibt die Gleichung. Die Substitution $y=rx$ mit $dy=r^2dx$ gibt\n$$\\int_B|\\Omega_r|^pdx=r^{p-2}\\int_{B_r(0)}|\\Omega|^pdy.$$\nFür $p=2$ ist das die Behauptung. Für $p>2$ wird das Potential beim Hineinzoomen mit einer festen Potenz von $r$ klein, die Gleichung sieht also immer mehr wie $\\Delta u=0$ aus. Für $p=2$ wird es auch klein, aber ohne Rate. Deshalb heißt $L^2$ hier kritisch."
+   },
+   {
+    "id": "c",
+    "frage": "Ohne Antisymmetrie ist der Satz falsch, schon für $N=1$. Sei\n$$u(x)=\\log\\log\\frac e{|x|},\\qquad x\\in B\\setminus\\{0\\}.$$\nZeige $u\\in W^{1,2}(B)$ und\n$$-\\Delta u=|\\nabla u|^2\\quad\\text{in }B\\setminus\\{0\\}.$$",
+    "tipp": "Rechne mit $t=\\log\\frac e{|x|}$, dann ist $u=\\log t$. Für radiale Funktionen ist $\\Delta u=\\frac1r(ru')'$.",
+    "loesung": "Mit $r=|x|$ und $t=\\log\\frac er$ ist $t'=-\\frac1r$, also $u'=-\\frac1{rt}$. Damit ist\n$$\\begin{aligned}\n\\Delta u&=\\frac1r\\Big(-\\frac1t\\Big)'=\\frac1r\\cdot\\frac{t'}{t^2}\\\\[2pt]\n&=-\\frac1{r^2t^2}=-|\\nabla u|^2.\n\\end{aligned}$$\nDas Integral ist endlich:\n$$\\begin{aligned}\n\\int_B|\\nabla u|^2dx&=2\\pi\\int_0^1\\frac{dr}{r\\,t^2}\\\\[2pt]\n&=2\\pi\\int_1^\\infty\\frac{dt}{t^2}=2\\pi.\n\\end{aligned}$$\nAuch $u\\in L^2(B)$, weil $u$ langsamer als jede negative Potenz von $|x|$ wächst. Der Punkt $0$ hat in $\\mathbb R^2$ Kapazität null, also ist der klassische Gradient auch der schwache."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $u(x)=\\log\\log\\frac e{|x|}$. In $B\\setminus\\{0\\}$ ist $-\\Delta u=|\\nabla u|^2$ mit $|\\nabla u|=\\frac1{|x|\\log(e/|x|)}\\in L^2(B)$. Zeige, dass die Gleichung auf ganz $B$ gilt:\n$$\\int_B\\nabla u\\cdot\\nabla\\varphi\\,dx=\\int_B|\\nabla u|^2\\varphi\\,dx$$\nfür alle $\\varphi\\in C_c^\\infty(B)$. Welches $\\Omega$ gehört dazu?",
+    "tipp": "Integriere partiell auf $B\\setminus B_\\varepsilon(0)$.",
+    "ergebnis": "$\\Omega=\\nabla u\\in L^2(B;\\mathbb R^2)$, und $u$ ist unbeschränkt.",
+    "loesung": "Auf $B\\setminus B_\\varepsilon(0)$ bleibt nur ein Randterm übrig, und der ist klein:\n$$\\Big|\\int_{\\partial B_\\varepsilon}\\varphi\\,\\partial_\\nu u\\Big|\\le\\frac{2\\pi\\varepsilon\\,\\|\\varphi\\|_\\infty}{\\varepsilon\\log(e/\\varepsilon)}\\to0.$$\nDie beiden anderen Integrale konvergieren, weil $\\nabla u\\in L^2(B)$ ist.\n\nAlso löst $u$ das System mit $N=1$ und $\\Omega=\\nabla u\\in L^2$. Antisymmetrisch wäre für $N=1$ nur $\\Omega=0$."
+   },
+   {
+    "id": "e",
+    "frage": "Sei wieder $u:B\\to\\mathbb R^N$ glatt mit $|u|=1$ und $-\\Delta u=|\\nabla u|^2u$. Zeige\n$$\\operatorname{div}\\big(u_i\\nabla u_j-u_j\\nabla u_i\\big)=0.$$",
+    "loesung": "Die Terme $\\nabla u_i\\cdot\\nabla u_j$ heben sich weg, also ist die Divergenz\n$$\\begin{aligned}\n&u_i\\Delta u_j-u_j\\Delta u_i\\\\[2pt]\n&\\ =-|\\nabla u|^2(u_iu_j-u_ju_i)=0.\n\\end{aligned}$$\n\nDas ist der entscheidende Zusatz bei der Sphäre: $\\Omega$ ist nicht nur antisymmetrisch, sondern auch divergenzfrei. Aufgabe 2 zeigt, was das bringt, und Aufgabe 3, wie man es bei jedem antisymmetrischen $\\Omega$ durch eine Drehung erreicht."
+   }
+  ]
+ },
+ {
+  "id": "antisymmetrisch-2",
+  "titel": "Die Ungleichung von Wente",
+  "reihe": "Antisymmetrische Potentiale",
+  "nummer": 2,
+  "studium": "Forschung",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "mittel",
+  "einleitung": "Für Funktionen auf $\\mathbb R^2$ sei $\\nabla^\\perp=(-\\partial_2,\\partial_1)$. Ist ein Vektorfeld $\\Omega$ auf einer Kreisscheibe divergenzfrei, dann ist $\\Omega=\\nabla^\\perp a$ für eine Funktion $a$, und $\\Omega\\cdot\\nabla b$ ist eine Determinante:\n$$\\nabla^\\perp a\\cdot\\nabla b=\\partial_1a\\,\\partial_2b-\\partial_2a\\,\\partial_1b.$$\n\nFür $a,b\\in C_c^\\infty(\\mathbb R^2)$ sei\n$$\\varphi(x)=-\\frac1{2\\pi}\\int_{\\mathbb R^2}\\log|x-y|\\,(\\nabla^\\perp a\\cdot\\nabla b)(y)\\,dy.$$\nDas ist eine Lösung von $-\\Delta\\varphi=\\nabla^\\perp a\\cdot\\nabla b$. Norm ohne Index ist die Norm in $L^2(\\mathbb R^2)$, und $(r,\\theta)$ sind Polarkoordinaten um $0$. Der Beweis geht auf Wente (1969) und Brezis und Coron (1984) zurück.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige\n$$\\varphi(0)=\\frac1{2\\pi}\\int_0^\\infty\\frac1r\\int_0^{2\\pi}a\\,\\partial_\\theta b\\,d\\theta\\,dr.$$",
+    "tipp": "In Polarkoordinaten ist\n$$\\nabla^\\perp a\\cdot\\nabla b=\\frac1r\\big(\\partial_r(a\\,\\partial_\\theta b)-\\partial_\\theta(a\\,\\partial_rb)\\big).$$",
+    "loesung": "Die Determinante ist $\\frac1r(\\partial_ra\\,\\partial_\\theta b-\\partial_\\theta a\\,\\partial_rb)$, und das ist der Ausdruck im Tipp, weil sich $a\\,\\partial_r\\partial_\\theta b$ weghebt. Beim Integrieren über $\\theta$ verschwindet der zweite Term. Also ist\n$$\\begin{aligned}\n&\\varphi(0)=\\\\[2pt]\n&\\ -\\frac1{2\\pi}\\int_0^\\infty\\log r\\;\\partial_r\\!\\int_0^{2\\pi}a\\,\\partial_\\theta b\\,d\\theta\\,dr.\n\\end{aligned}$$\nPartielle Integration in $r$ gibt die Formel. Der Randterm bei $r=0$ verschwindet, weil $|\\partial_\\theta b|\\le r|\\nabla b|$ ist und $r\\log r\\to0$, der bei $\\infty$ wegen des kompakten Trägers."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige die Ungleichung von Wente:\n$$\\|\\varphi\\|_{L^\\infty(\\mathbb R^2)}\\le\\frac1{2\\pi}\\,\\|\\nabla a\\|\\,\\|\\nabla b\\|.$$\nBenutzen darfst du\n$$\\varphi(0)=\\frac1{2\\pi}\\int_0^\\infty\\frac1r\\int_0^{2\\pi}a\\,\\partial_\\theta b\\,d\\theta\\,dr.$$",
+    "tipp": "Auf jedem Kreis darfst du von $a$ den Mittelwert abziehen. Dann hilft die Wirtinger-Ungleichung auf dem Kreis.",
+    "loesung": "Das Problem ist verschiebungsinvariant, also reicht $|\\varphi(0)|$. Auf jedem Kreis ist $\\int_0^{2\\pi}\\partial_\\theta b\\,d\\theta=0$. Man darf von $a$ also den Mittelwert über den Kreis abziehen. Cauchy-Schwarz und Wirtinger (Konstante $1$) geben\n$$\\begin{aligned}\n&\\Big|\\int_0^{2\\pi}a\\,\\partial_\\theta b\\,d\\theta\\Big|\\\\[2pt]\n&\\ \\le\\|\\partial_\\theta a\\|_{L^2(0,2\\pi)}\\|\\partial_\\theta b\\|_{L^2(0,2\\pi)}.\n\\end{aligned}$$\nWegen $\\frac1r|\\partial_\\theta a|\\le|\\nabla a|$ ist\n$$\\int_0^\\infty\\frac1r\\|\\partial_\\theta a\\|_{L^2(0,2\\pi)}^2dr\\le\\|\\nabla a\\|^2,$$\ngenauso für $b$. Cauchy-Schwarz in $r$ mit dem Gewicht $\\frac1r$ gibt die Behauptung.\n\nDie rechte Seite $\\nabla^\\perp a\\cdot\\nabla b$ ist nur in $L^1$. Für allgemeine rechte Seiten in $L^1$ ist $\\varphi$ nicht beschränkt."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige, dass $\\frac1{2\\pi}$ in\n$$\\|\\varphi\\|_{L^\\infty(\\mathbb R^2)}\\le\\frac1{2\\pi}\\,\\|\\nabla a\\|\\,\\|\\nabla b\\|$$\noptimal ist. Benutzen darfst du\n$$\\varphi(0)=\\frac1{2\\pi}\\int_0^\\infty\\frac1r\\int_0^{2\\pi}a\\,\\partial_\\theta b\\,d\\theta\\,dr.$$",
+    "tipp": "Wirtinger ist scharf für $\\cos\\theta$ und $\\sin\\theta$. Der radiale Teil der Ableitung soll wenig kosten: Nimm eine Funktion, die sich in $\\log r$ langsam ändert.",
+    "loesung": "Sei $\\eta\\in C_c^\\infty(\\mathbb R)$ nicht null, $k\\ge1$ und\n$$\\begin{aligned}\na&=\\eta\\Big(\\frac{\\log r}k\\Big)\\cos\\theta,\\\\[2pt]\nb&=\\eta\\Big(\\frac{\\log r}k\\Big)\\sin\\theta.\n\\end{aligned}$$\nBeide liegen in $C_c^\\infty(\\mathbb R^2)$, weil sie nahe $0$ verschwinden. Mit $s=\\log r$ ist\n$$\\varphi(0)=\\frac12\\int_{\\mathbb R}\\eta\\Big(\\frac sk\\Big)^2ds=\\frac k2\\int\\eta^2$$\nund\n$$\\begin{aligned}\n\\|\\nabla a\\|^2&=\\|\\nabla b\\|^2\\\\[2pt]\n&=\\pi\\Big(k\\int\\eta^2+\\frac1k\\int(\\eta')^2\\Big).\n\\end{aligned}$$\nDer Quotient $\\frac{\\varphi(0)}{\\|\\nabla a\\|\\|\\nabla b\\|}$ geht für $k\\to\\infty$ gegen $\\frac1{2\\pi}$."
+   },
+   {
+    "id": "d",
+    "frage": "Zeige mit\n$$\\|\\varphi\\|_{L^\\infty(\\mathbb R^2)}\\le\\frac1{2\\pi}\\,\\|\\nabla a\\|\\,\\|\\nabla b\\|$$\nauch\n$$\\|\\nabla\\varphi\\|\\le\\frac1{\\sqrt{2\\pi}}\\,\\|\\nabla a\\|\\,\\|\\nabla b\\|.$$",
+    "tipp": "Teste die Gleichung mit $\\varphi$. Wie schnell fällt $\\varphi$ im Unendlichen?",
+    "loesung": "Es ist $\\int_{\\mathbb R^2}\\nabla^\\perp a\\cdot\\nabla b=0$, denn $\\nabla^\\perp a\\cdot\\nabla b=\\operatorname{div}(b\\,\\nabla^\\perp a)$. Deshalb ist $\\varphi=O(|x|^{-1})$ und $\\nabla\\varphi=O(|x|^{-2})$, und beim partiellen Integrieren bleibt kein Randterm:\n$$\\begin{aligned}\n\\|\\nabla\\varphi\\|^2&=\\int_{\\mathbb R^2}\\varphi\\,\\nabla^\\perp a\\cdot\\nabla b\\,dx\\\\[2pt]\n&\\le\\|\\varphi\\|_\\infty\\|\\nabla a\\|\\,\\|\\nabla b\\|.\n\\end{aligned}$$"
+   },
+   {
+    "id": "e",
+    "frage": "Seien $a,b\\in W^{1,2}(\\mathbb R^2)$. Zeige: Es gibt eine stetige beschränkte Funktion $\\varphi$ mit\n$$-\\Delta\\varphi=\\nabla^\\perp a\\cdot\\nabla b$$\nim Distributionssinn. Für glatte $a,b$ mit kompaktem Träger darfst du $\\|\\varphi\\|_\\infty\\le\\frac1{2\\pi}\\|\\nabla a\\|\\|\\nabla b\\|$ benutzen.",
+    "tipp": "Approximiere. Die rechte Seite ist bilinear in $a$ und $b$.",
+    "loesung": "Wähle $a_k\\to a$ und $b_k\\to b$ in $W^{1,2}(\\mathbb R^2)$ mit $a_k,b_k\\in C_c^\\infty(\\mathbb R^2)$, und seien $\\varphi_k$ die zugehörigen Lösungen. Wegen\n$$\\begin{aligned}\n&\\nabla^\\perp a_k\\cdot\\nabla b_k-\\nabla^\\perp a_l\\cdot\\nabla b_l\\\\[2pt]\n&\\ =\\nabla^\\perp(a_k-a_l)\\cdot\\nabla b_k\\\\[2pt]\n&\\quad\\ +\\nabla^\\perp a_l\\cdot\\nabla(b_k-b_l)\n\\end{aligned}$$\nist\n$$\\begin{aligned}\n&2\\pi\\,\\|\\varphi_k-\\varphi_l\\|_\\infty\\\\[2pt]\n&\\ \\le\\|\\nabla(a_k-a_l)\\|\\,\\|\\nabla b_k\\|\\\\[2pt]\n&\\quad\\ +\\|\\nabla a_l\\|\\,\\|\\nabla(b_k-b_l)\\|.\n\\end{aligned}$$\nDie $\\varphi_k$ sind stetig und konvergieren also gleichmäßig. Der Grenzwert ist stetig und beschränkt, und die rechten Seiten konvergieren in $L^1$.\n\nVergleiche das mit $-\\Delta u=|\\nabla u|^2$ aus Aufgabe 1: Dort ist die rechte Seite auch ein Produkt zweier Gradienten in $L^2$, aber $u=\\log\\log\\frac e{|x|}$ ist unbeschränkt. Es kommt auf die Struktur an, nicht auf die Größe."
+   }
+  ]
+ },
+ {
+  "id": "antisymmetrisch-3",
+  "titel": "Die beste Drehung",
+  "reihe": "Antisymmetrische Potentiale",
+  "nummer": 3,
+  "studium": "Forschung",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "mittel",
+  "einleitung": "$B\\subset\\mathbb R^2$ ist die offene Einheitskreisscheibe, und $\\Omega_{ij}=-\\Omega_{ji}\\in L^2(B;\\mathbb R^2)$ für $1\\le i,j\\le N$. Gesucht ist eine punktweise Drehung, nach der $\\Omega$ divergenzfrei ist. Eine solche Drehung heißt Eichtransformation, das Ergebnis Coulomb-Eichung.\n\n$W^{1,2}(B;SO(N))$ besteht aus allen $Q\\in W^{1,2}(B;\\mathbb R^{N\\times N})$ mit $Q(x)\\in SO(N)$ für fast alle $x$. Für solche $Q$ sei\n$$\\Omega^Q=Q^T\\nabla Q+Q^T\\Omega\\,Q.$$\nDas ist wieder eine Matrix mit Einträgen in $\\mathbb R^2$, etwa $(\\Omega\\,Q)_{ij}=\\sum_k\\Omega_{ik}Q_{kj}$. Für solche Matrizen ist $|A|^2=\\sum_{i,j}|A_{ij}|^2$, und $\\|\\cdot\\|$ ist die Norm in $L^2(B)$. $so(N)$ sind die antisymmetrischen Matrizen in $\\mathbb R^{N\\times N}$. Die Aufgabe folgt Abschnitt 2 von [arXiv:0906.1972](https://arxiv.org/abs/0906.1972). Dort hat $\\Omega$ das andere Vorzeichen.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $Q\\in W^{1,2}(B;SO(N))$. Zeige, dass $\\Omega^Q=Q^T\\nabla Q+Q^T\\Omega\\,Q$ antisymmetrisch ist. Sei außerdem $u\\in W^{1,2}(B;\\mathbb R^N)$ mit $-\\Delta u=\\Omega\\cdot\\nabla u$. Zeige\n$$-\\operatorname{div}(Q^T\\nabla u)=\\Omega^Q\\cdot Q^T\\nabla u.$$",
+    "tipp": "Leite $Q^TQ=I$ ab.",
+    "loesung": "Aus $Q^TQ=I$ folgt $(\\nabla Q^T)Q=-Q^T\\nabla Q$. Also ist $Q^T\\nabla Q$ antisymmetrisch, und $Q^T\\Omega\\,Q$ ist es, weil $\\Omega$ es ist. Die Produktregel gibt\n$$\\begin{aligned}\n-\\operatorname{div}(Q^T\\nabla u)={}&-\\nabla Q^T\\cdot\\nabla u-Q^T\\Delta u\\\\[2pt]\n={}&-(\\nabla Q^T)Q\\cdot Q^T\\nabla u\\\\[2pt]\n&+Q^T\\Omega\\,Q\\cdot Q^T\\nabla u\\\\[2pt]\n={}&\\Omega^Q\\cdot Q^T\\nabla u.\n\\end{aligned}$$\nSchwach formuliert heißt das: Man testet $-\\Delta u=\\Omega\\cdot\\nabla u$ mit $Q\\varphi$ für $\\varphi\\in C_c^\\infty(B;\\mathbb R^N)$. Das ist erlaubt, weil $Q\\varphi$ in $W_0^{1,2}\\cap L^\\infty$ liegt."
+   },
+   {
+    "id": "b",
+    "frage": "Seien $P,Q\\in W^{1,2}(B;SO(N))$ und $\\Omega^Q=Q^T\\nabla Q+Q^T\\Omega\\,Q$. Zeige\n$$\\Omega^{PQ}=Q^T\\nabla Q+Q^T\\,\\Omega^P\\,Q.$$",
+    "loesung": "Es ist $\\nabla(PQ)=(\\nabla P)Q+P\\nabla Q$, also\n$$\\begin{aligned}\n(PQ)^T\\nabla(PQ)={}&Q^TP^T(\\nabla P)Q\\\\[2pt]\n&+Q^T\\nabla Q.\n\\end{aligned}$$\nDazu kommt $(PQ)^T\\Omega\\,PQ=Q^T(P^T\\Omega P)Q$.\n\nIn Worten: Erst mit $P$ und dann mit $Q$ zu drehen ist dasselbe, wie einmal mit $PQ$ zu drehen."
+   },
+   {
+    "id": "c",
+    "frage": "Sei\n$$E(Q)=\\int_B|Q^T\\nabla Q+Q^T\\Omega\\,Q|^2dx.$$\nZeige, dass $E$ auf $W^{1,2}(B;SO(N))$ ein Minimum annimmt, und dass jeder Minimierer $P$\n$$\\|\\Omega^P\\|\\le\\|\\Omega\\|,\\qquad\\|\\nabla P\\|\\le2\\|\\Omega\\|$$\nerfüllt.",
+    "tipp": "$|Q^TA|=|A|$ für $Q\\in SO(N)$. Wie sieht $E$ dann aus?",
+    "loesung": "Eine Drehung ändert die Norm nicht, also ist\n$$E(Q)=\\int_B|\\nabla Q+\\Omega\\,Q|^2dx.$$\nDas ist konvex in $Q$. Mit $|\\Omega\\,Q|=|\\Omega|$ folgt $\\|\\nabla Q\\|\\le E(Q)^{1/2}+\\|\\Omega\\|$.\n\nSei $Q_k$ eine Minimalfolge. Wegen $\\inf E\\le E(I)=\\|\\Omega\\|^2$ ist $Q_k$ in $W^{1,2}$ beschränkt. Eine Teilfolge konvergiert schwach in $W^{1,2}$ und fast überall gegen ein $P$. Weil $SO(N)$ abgeschlossen ist, liegt $P$ wieder in $W^{1,2}(B;SO(N))$. Mit dominierter Konvergenz geht $\\Omega\\,Q_k\\to\\Omega P$ in $L^2$, also $\\nabla Q_k+\\Omega\\,Q_k\\rightharpoonup\\nabla P+\\Omega P$ schwach in $L^2$. Die Norm ist schwach unterhalbstetig, daher ist $E(P)=\\inf E$.\n\nDie Schranken folgen aus $E(P)\\le E(I)=\\|\\Omega\\|^2$ und $\\|\\nabla P\\|\\le E(P)^{1/2}+\\|\\Omega\\|$.\n\nIm Paper wird statt der Konvexität starke Konvergenz der Minimalfolge gezeigt."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $P$ ein Minimierer von $E(Q)=\\int_B|\\Omega^Q|^2dx$ auf $W^{1,2}(B;SO(N))$. Zeige $\\operatorname{div}\\Omega^P=0$ im Distributionssinn. Benutzen darfst du, dass $\\Omega^P$ antisymmetrisch ist und\n$$\\Omega^{PQ}=Q^T\\nabla Q+Q^T\\,\\Omega^P\\,Q.$$",
+    "tipp": "Variiere mit $Q=e^{\\varepsilon\\varphi\\alpha}$ für $\\varphi\\in C^\\infty(\\overline B)$ und eine feste Matrix $\\alpha\\in so(N)$.",
+    "loesung": "Sei $\\langle A,A'\\rangle=\\sum_{i,j}A_{ij}A'_{ij}$ und $Q=e^{\\varepsilon\\varphi\\alpha}$. Dann ist $Q\\in SO(N)$ und $Q^T\\nabla Q=\\varepsilon\\nabla\\varphi\\,\\alpha$. Weil $\\alpha$ mit $Q$ vertauscht, ist $\\langle\\alpha,Q^T\\Omega^PQ\\rangle=\\langle\\alpha,\\Omega^P\\rangle$. Also ist exakt\n$$\\begin{aligned}\nE(PQ)={}&E(P)\\\\[2pt]\n&+2\\varepsilon\\int_B\\nabla\\varphi\\cdot\\langle\\alpha,\\Omega^P\\rangle\\,dx\\\\[2pt]\n&+\\varepsilon^2|\\alpha|^2\\int_B|\\nabla\\varphi|^2dx.\n\\end{aligned}$$\nIm Minimum verschwindet der lineare Term. Für die Matrix $\\alpha$ mit $\\alpha_{ij}=1$, $\\alpha_{ji}=-1$ und sonst Nullen ist $\\langle\\alpha,\\Omega^P\\rangle=2\\,\\Omega^P_{ij}$, also\n$$\\int_B\\nabla\\varphi\\cdot\\Omega^P_{ij}\\,dx=0$$\nfür alle $\\varphi\\in C^\\infty(\\overline B)$.\n\nKleinheit von $\\Omega$ wird nirgends gebraucht. Das ist der Vorteil gegenüber der Konstruktion von $P$ mit dem Satz über implizite Funktionen."
+   },
+   {
+    "id": "e",
+    "frage": "Sei $N=2$ und $\\Omega=\\omega J$ mit $\\omega\\in L^2(B;\\mathbb R^2)$ und $J=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$. Benutzen darfst du, dass jedes $Q\\in W^{1,2}(B;SO(2))$ die Form $Q=e^{\\theta J}$ mit $\\theta\\in W^{1,2}(B)$ hat. Bestimme $\\Omega^P$ für den Minimierer $P$ von $E(Q)=\\int_B|Q^T\\nabla Q+Q^T\\Omega\\,Q|^2dx$.",
+    "tipp": "$SO(2)$ ist kommutativ.",
+    "ergebnis": "$\\Omega^P=\\omega_0J$. Dabei ist $\\omega_0$ die Orthogonalprojektion von $\\omega$ in $L^2(B;\\mathbb R^2)$ auf das orthogonale Komplement der Gradienten $\\{\\nabla\\theta:\\theta\\in W^{1,2}(B)\\}$.",
+    "loesung": "Für $Q=e^{\\theta J}$ ist $Q^T\\nabla Q=\\nabla\\theta\\,J$, und $Q^TJQ=J$. Also ist\n$$\\begin{aligned}\n\\Omega^Q&=(\\omega+\\nabla\\theta)J,\\\\[2pt]\nE(Q)&=2\\int_B|\\omega+\\nabla\\theta|^2dx.\n\\end{aligned}$$\nDie Gradienten bilden nach der Poincaré-Ungleichung einen abgeschlossenen Unterraum. Das Minimum liegt also dort, wo $-\\nabla\\theta$ die Projektion von $\\omega$ auf diesen Unterraum ist, und übrig bleibt $\\omega_0$. Das ist die Hodge-Zerlegung von $\\omega$.\n\nFür $N\\ge3$ ist $SO(N)$ nicht mehr kommutativ, und die Minimierung von $E$ ersetzt die lineare Projektion. Für $N=1$ ist $SO(1)=\\{1\\}$, es gibt also nichts zu drehen. Das passt zum Gegenbeispiel aus Aufgabe 1."
+   }
+  ]
+ },
+ {
+  "id": "antisymmetrisch-4",
+  "titel": "Regularität",
+  "reihe": "Antisymmetrische Potentiale",
+  "nummer": 4,
+  "studium": "Forschung",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "lang",
+  "einleitung": "$B\\subset\\mathbb R^2$ ist die offene Einheitskreisscheibe, $u\\in W^{1,2}(B;\\mathbb R^N)$ und $\\Omega_{ij}=-\\Omega_{ji}\\in L^2(B;\\mathbb R^2)$ mit\n$$-\\Delta u=\\Omega\\cdot\\nabla u,\\qquad\\|\\Omega\\|_{L^2(B)}\\le\\varepsilon\\le1.$$\nZiel: Für kleines $\\varepsilon$ ist $u$ in $B$ lokal Hölder-stetig. Das ist der Beweis von Rivière und Struwe (2008) in der Fassung aus dem Anhang von [arXiv:0906.1972](https://arxiv.org/abs/0906.1972), hier in Dimension $2$.\n\nFest ist ein $p\\in(1,2)$ und $q=\\frac p{p-1}>2$. Gemessen wird $u$ mit\n$$M(y,\\rho)=\\sup_{B_r(x)\\subset B_\\rho(y)}r^{p-2}\\int_{B_r(x)}|\\nabla u|^p\\,dx.$$\nNach Hölder ist $M(y,\\rho)\\le C\\,\\|\\nabla u\\|_{L^2(B)}^p$. $C$ hängt immer nur von $p$ und $N$ ab und darf sich von Zeile zu Zeile ändern. Es ist $\\nabla^\\perp=(-\\partial_2,\\partial_1)$.\n\n**Eichung (Aufgabe 3).** Sei $B_{2R}(z)\\subset B$. Auf $B_R=B_R(z)$ gibt es $P\\in W^{1,2}(B_R;SO(N))$ und ein antisymmetrisches $\\Omega^P\\in L^2$ mit $\\operatorname{div}\\Omega^P=0$,\n$$\\begin{aligned}\n&-\\operatorname{div}(P^T\\nabla u)=\\Omega^P\\cdot P^T\\nabla u,\\\\[2pt]\n&\\|\\nabla P\\|_{L^2(B_R)}\\le2\\varepsilon,\\quad\\|\\Omega^P\\|_{L^2(B_R)}\\le\\varepsilon.\n\\end{aligned}$$\n\n**Hardy-BMO-Ungleichung.** Für $\\Gamma\\in L^2(B_R;\\mathbb R^2)$ mit $\\operatorname{div}\\Gamma=0$ und $c\\in W^{1,2}_0\\cap L^\\infty(B_R)$ ist für jede Komponente $u_k$\n$$\\begin{aligned}\n&\\Big|\\int_{B_R}(\\Gamma\\cdot\\nabla u_k)\\,c\\,dx\\Big|\\\\[2pt]\n&\\ \\le C\\,\\|\\Gamma\\|_{L^2}\\|\\nabla c\\|_{L^2}\\,M(z,2R)^{1/p}.\n\\end{aligned}$$\nSie folgt aus der Arbeit von Coifman, Lions, Meyer und Semmes (1993) und der Dualität von Hardy-Raum und BMO. Sie darf benutzt werden.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige: Auf $B_R$ gibt es $f,g\\in W_0^{1,2}(B_R;\\mathbb R^N)$ und ein $h$ mit harmonischen Komponenten, sodass\n$$P^T\\nabla u=\\nabla f+\\nabla^\\perp g+h.$$\nZeige außerdem für $\\varphi\\in C_c^\\infty(B_R)$ und jedes $i$\n$$\\begin{aligned}\n\\int_{B_R}\\nabla f_i\\cdot\\nabla\\varphi&=\\int_{B_R}(\\Omega^P\\cdot P^T\\nabla u)_i\\,\\varphi,\\\\[2pt]\n\\int_{B_R}\\nabla g_i\\cdot\\nabla\\varphi&=-\\sum_k\\int_{B_R}\\varphi\\,\\nabla^\\perp P_{ki}\\cdot\\nabla u_k.\n\\end{aligned}$$",
+    "tipp": "Definiere $f$ und $g$ durch zwei Dirichlet-Probleme, deren rechte Seiten aus $P^T\\nabla u\\in L^2$ kommen. Was gilt dann für die Divergenz und die Rotation des Rests?",
+    "loesung": "Weil $P^T\\nabla u\\in L^2(B_R)$ ist, gibt es nach Lax-Milgram $f,g\\in W_0^{1,2}(B_R;\\mathbb R^N)$ mit\n$$\\begin{aligned}\n\\int\\nabla f_i\\cdot\\nabla\\varphi&=\\int(P^T\\nabla u)_i\\cdot\\nabla\\varphi,\\\\[2pt]\n\\int\\nabla g_i\\cdot\\nabla\\varphi&=\\int(P^T\\nabla u)_i\\cdot\\nabla^\\perp\\varphi\n\\end{aligned}$$\nfür alle $\\varphi\\in C_c^\\infty(B_R)$. Es ist $\\int\\nabla f_i\\cdot\\nabla^\\perp\\varphi=0$, $\\int\\nabla^\\perp g_i\\cdot\\nabla\\varphi=0$ und $\\int\\nabla^\\perp g_i\\cdot\\nabla^\\perp\\varphi=\\int\\nabla g_i\\cdot\\nabla\\varphi$. Der Rest $h=P^T\\nabla u-\\nabla f-\\nabla^\\perp g$ erfüllt also\n$$\\int h_i\\cdot\\nabla\\varphi=\\int h_i\\cdot\\nabla^\\perp\\varphi=0.$$\nEr ist divergenz- und rotationsfrei, damit $\\Delta h=0$ im Distributionssinn, und nach dem Weylschen Lemma glatt.\n\nDie Formel für $f$ ist die Gleichung für $P^T\\nabla u$. Für $g$ schreibt man\n$$P_{ki}\\nabla^\\perp\\varphi=\\nabla^\\perp(P_{ki}\\varphi)-\\varphi\\,\\nabla^\\perp P_{ki}.$$\nWeil $P_{ki}\\varphi\\in W_0^{1,2}(B_R)$ ist, gilt $\\int\\nabla u_k\\cdot\\nabla^\\perp(P_{ki}\\varphi)=0$. Nur der zweite Term bleibt."
+   },
+   {
+    "id": "b",
+    "frage": "Seien $f,g\\in W_0^{1,2}(B_R;\\mathbb R^N)$ mit\n$$\\begin{aligned}\n\\int_{B_R}\\nabla f_i\\cdot\\nabla\\varphi&=\\int_{B_R}(\\Omega^P\\cdot P^T\\nabla u)_i\\,\\varphi,\\\\[2pt]\n\\int_{B_R}\\nabla g_i\\cdot\\nabla\\varphi&=-\\sum_k\\int_{B_R}\\varphi\\,\\nabla^\\perp P_{ki}\\cdot\\nabla u_k\n\\end{aligned}$$\nfür alle $\\varphi\\in C_c^\\infty(B_R)$. Zeige\n$$\\begin{aligned}\n&\\|\\nabla f\\|_{L^p(B_R)}+\\|\\nabla g\\|_{L^p(B_R)}\\\\[2pt]\n&\\ \\le C\\,\\varepsilon\\,R^{\\frac2p-1}M(z,2R)^{1/p}.\n\\end{aligned}$$\nBenutzen darfst du: Für $v\\in W_0^{1,2}(B_R)$ ist $\\|\\nabla v\\|_{L^p}\\le C\\sup\\int\\nabla v\\cdot\\nabla\\varphi$ über alle $\\varphi\\in C_c^\\infty(B_R)$ mit $\\|\\nabla\\varphi\\|_{L^q}\\le1$.",
+    "tipp": "Für solche $\\varphi$ sind $\\|\\varphi\\|_\\infty$ und $\\|\\nabla\\varphi\\|_{L^2}$ höchstens $CR^{1-\\frac2q}$. Welche Größe ist jeweils $\\Gamma$, welche $c$?",
+    "loesung": "Weil $q>2$ ist, geben Sobolev und Hölder für $\\|\\nabla\\varphi\\|_{L^q}\\le1$\n$$\\|\\varphi\\|_\\infty+\\|\\nabla\\varphi\\|_{L^2}\\le CR^{1-\\frac2q}=CR^{\\frac2p-1}.$$\n\nFür $f$ ist die rechte Seite eine Summe über $j,k$ von\n$$\\int_{B_R}(\\Omega^P_{ij}\\cdot\\nabla u_k)\\,P_{kj}\\varphi\\,dx.$$\nHier passt $\\Gamma=\\Omega^P_{ij}$ und $c=P_{kj}\\varphi$. Wegen $|P_{kj}|\\le1$ und $\\varepsilon\\le1$ ist\n$$\\begin{aligned}\n\\|\\nabla c\\|_{L^2}&\\le\\|\\nabla P\\|_{L^2}\\|\\varphi\\|_\\infty+\\|\\nabla\\varphi\\|_{L^2}\\\\[2pt]\n&\\le CR^{\\frac2p-1}.\n\\end{aligned}$$\nMit $\\|\\Gamma\\|_{L^2}\\le\\varepsilon$ folgt die Schranke für $f$.\n\nFür $g$ passt $\\Gamma=\\nabla^\\perp P_{ki}$ mit $\\|\\Gamma\\|_{L^2}\\le2\\varepsilon$ und $c=\\varphi$.\n\nHier braucht man die Eichung: Ohne sie wäre $\\Gamma=\\Omega_{ij}$ nicht divergenzfrei, und die Hardy-BMO-Ungleichung gälte nicht."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $P^T\\nabla u=\\nabla f+\\nabla^\\perp g+h$ auf $B_R$ mit harmonischen Komponenten von $h$ und\n$$\\begin{aligned}\n&\\|\\nabla f\\|_{L^p(B_R)}+\\|\\nabla g\\|_{L^p(B_R)}\\\\[2pt]\n&\\ \\le C\\,\\varepsilon\\,R^{\\frac2p-1}M(z,2R)^{1/p}.\n\\end{aligned}$$\nZeige für $0<r<R$\n$$\\begin{aligned}\n&r^{p-2}\\int_{B_r(z)}|\\nabla u|^p\\,dx\\\\[2pt]\n&\\ \\le C\\Big(\\Big(\\frac rR\\Big)^p+\\varepsilon^p\\Big(\\frac Rr\\Big)^{2-p}\\Big)M(z,2R).\n\\end{aligned}$$",
+    "tipp": "$|h|^p$ ist subharmonisch. Was folgt für die Mittelwerte über $B_r$ und $B_R$?",
+    "loesung": "$|h|$ ist als Norm eines harmonischen Vektors subharmonisch, und $|h|^p$ auch, weil $s\\mapsto s^p$ auf $[0,\\infty)$ konvex und wachsend ist. Mittelwerte über konzentrische Kreisscheiben wachsen dann mit dem Radius:\n$$\\int_{B_r}|h|^p\\le\\Big(\\frac rR\\Big)^2\\int_{B_R}|h|^p.$$\nWeil $P$ eine Drehung ist, gilt $|\\nabla u|=|P^T\\nabla u|$. Zweimal die Dreiecksungleichung gibt\n$$\\begin{aligned}\n\\int_{B_r}|\\nabla u|^p\\le{}&C\\Big(\\frac rR\\Big)^2\\int_{B_R}|\\nabla u|^p\\\\[2pt]\n&+C\\int_{B_R}\\big(|\\nabla f|^p+|\\nabla g|^p\\big).\n\\end{aligned}$$\nDas erste Integral rechts ist höchstens $R^{2-p}M(z,2R)$, das zweite höchstens $C\\varepsilon^pR^{2-p}M(z,2R)$. Multipliziere mit $r^{p-2}$."
+   },
+   {
+    "id": "d",
+    "frage": "Für alle $B_{2R}(z)\\subset B$ und $0<r<R$ gelte\n$$\\begin{aligned}\n&r^{p-2}\\int_{B_r(z)}|\\nabla u|^p\\,dx\\\\[2pt]\n&\\ \\le C\\Big(\\Big(\\frac rR\\Big)^p+\\varepsilon^p\\Big(\\frac Rr\\Big)^{2-p}\\Big)M(z,2R).\n\\end{aligned}$$\nZeige: Ist $\\varepsilon$ klein genug, abhängig nur von $p$ und $N$, dann gibt es $\\sigma\\in(0,1)$ mit\n$$M(y,\\sigma\\rho)\\le\\frac12M(y,\\rho)$$\nfür alle $B_\\rho(y)\\subset B$.",
+    "tipp": "Wähle zuerst $\\gamma=\\frac rR$, dann $\\varepsilon$. Versuche $\\sigma=\\frac\\gamma2$.",
+    "loesung": "Wähle $\\gamma\\in(0,1)$ mit $C\\gamma^p\\le\\frac14$ und danach $\\varepsilon$ mit $C\\varepsilon^p\\gamma^{p-2}\\le\\frac14$. Für $r=\\gamma R$ ist dann\n$$r^{p-2}\\int_{B_r(z)}|\\nabla u|^p\\le\\frac12M(z,2R).$$\nSei $\\sigma=\\frac\\gamma2$ und $B_r(z)\\subset B_{\\sigma\\rho}(y)$. Dann ist $|z-y|+r\\le\\frac{\\gamma\\rho}2$, und mit $R=\\frac r\\gamma$ folgt\n$$\\begin{aligned}\n|z-y|+2R&\\le|z-y|+\\rho-\\frac2\\gamma|z-y|\\\\[2pt]\n&\\le\\rho.\n\\end{aligned}$$\nAlso ist $B_{2R}(z)\\subset B_\\rho(y)$ und $M(z,2R)\\le M(y,\\rho)$. Nimm das Supremum über alle solchen $B_r(z)$."
+   },
+   {
+    "id": "e",
+    "frage": "Für $\\|\\Omega\\|_{L^2(B)}\\le\\varepsilon$ mit passendem $\\varepsilon>0$ und ein $\\sigma\\in(0,1)$ gelte $M(y,\\sigma\\rho)\\le\\frac12M(y,\\rho)$ für alle $B_\\rho(y)\\subset B$. Zeige, dass jede Lösung $u\\in W^{1,2}(B;\\mathbb R^N)$ von $-\\Delta u=\\Omega\\cdot\\nabla u$ mit antisymmetrischem $\\Omega\\in L^2$ in $B$ lokal Hölder-stetig ist, auch wenn $\\|\\Omega\\|_{L^2(B)}$ groß ist. Benutzen darfst du das Kriterium von Morrey: Gilt\n$$\\int_{B_r(x)}|\\nabla u|^p\\le Cr^{2-p+\\alpha p}$$\nfür alle kleinen Kreisscheiben in einer offenen Menge und ein $\\alpha>0$, dann ist $u$ dort lokal $C^{0,\\alpha}$.",
+    "tipp": "Die Gleichung und $\\|\\Omega\\|_{L^2}$ sind skalierungsinvariant.",
+    "loesung": "Sei zuerst $\\|\\Omega\\|_{L^2(B)}\\le\\varepsilon$ und $|y|<\\frac12$. Iterieren gibt $M(y,\\frac{\\sigma^k}2)\\le2^{-k}M(y,\\frac12)$, also\n$$M(y,\\rho)\\le C\\rho^{\\alpha p}\\,\\|\\nabla u\\|_{L^2(B)}^p$$\nmit $\\alpha p=\\frac{\\log2}{\\log(1/\\sigma)}$ und $C$ jetzt auch abhängig von $\\sigma$.\nDas ist die Voraussetzung von Morrey.\n\nFür beliebiges $\\Omega\\in L^2(B)$ und $x_0\\in B$ gibt es $r>0$ mit $\\int_{B_r(x_0)}|\\Omega|^2\\le\\varepsilon^2$. Dann erfüllt $u(x_0+rx)$ die Gleichung mit dem Potential $r\\,\\Omega(x_0+rx)$, dessen Norm in $L^2(B)$ höchstens $\\varepsilon$ ist.\n\nInsbesondere sind schwache harmonische Abbildungen $B\\to\\mathbb S^{N-1}$ mit endlicher Energie Hölder-stetig (Hélein 1990), denn sie lösen das System mit $\\Omega_{ij}=u_i\\nabla u_j-u_j\\nabla u_i$."
+   }
+  ]
+ },
+ {
+  "id": "antisymmetrisch-5",
+  "titel": "Wenn Antisymmetrie nicht reicht",
+  "reihe": "Antisymmetrische Potentiale",
+  "nummer": 5,
+  "studium": "Forschung",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "lang",
+  "einleitung": "Kritische Punkte der Energie $\\int|\\nabla u|^n$ für Abbildungen $u:\\mathbb R^n\\supset B\\to\\mathcal N\\subset\\mathbb R^N$ in eine Mannigfaltigkeit lösen ein System der Form\n$$-\\operatorname{div}\\big(|\\nabla u|^{n-2}\\nabla u_i\\big)=\\sum_{j=1}^N\\Omega_{ij}\\cdot|\\nabla u|^{n-2}\\nabla u_j$$\nmit $\\Omega_{ij}=-\\Omega_{ji}\\in L^n(B;\\mathbb R^n)$. Für $n=2$ sind Lösungen immer stetig. Rivière fragte, ob das auch für $n\\ge3$ stimmt. Martino und Schikorra zeigten 2026: nein ([arXiv:2608.23105](https://arxiv.org/abs/2608.23105), Theorem 1.2). Die Abbildung $u$ unten ist aus dem Paper. Das Potential $\\Omega$ wird hier anders gebaut als dort, nämlich mit dem Lemma aus (a).\n\nSei $n\\ge3$, $B\\subset\\mathbb R^n$ die offene Einheitskugel und $x\\in B\\setminus\\{0\\}$. Schreibe\n$$r=|x|,\\qquad\\theta=\\frac x{|x|},\\qquad t=\\log\\frac er\\ge1.$$\nDas Gegenbeispiel ist $u:B\\setminus\\{0\\}\\to\\mathbb R^{n+2}$,\n$$u(x)=\\Big(\\cos(2\\sqrt t),\\ \\sin(2\\sqrt t),\\ \\frac1t\\,\\theta\\Big).$$\n$\\partial_tu$ ist die Ableitung nach $t$ bei festem $\\theta$, und $\\nabla'$ ist der Anteil des Gradienten senkrecht zu $\\theta$. Weil $\\partial_rt=-\\frac1r$ ist, gilt\n$$\\nabla u_i=-\\frac1r\\,\\partial_tu_i\\,\\theta+\\nabla'u_i.$$\nBenutzen darfst du $\\sum_{k=1}^n|\\nabla'\\theta_k|^2=\\frac{n-1}{r^2}$. $C$ hängt nur von $n$ ab.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Seien $F\\in\\mathbb R^N$ und $X_i,Y_i\\in\\mathbb R^n$ für $1\\le i\\le N$ mit\n$$\\begin{aligned}\n\\sum_jX_j\\cdot Y_j&=1,\\\\[2pt]\nY_i\\cdot\\sum_jF_jX_j&=0\\quad\\text{für alle }i.\n\\end{aligned}$$\nZeige: $\\Omega_{ij}=F_iY_j-F_jY_i$ ist antisymmetrisch, und es ist\n$$\\sum_j\\Omega_{ij}\\cdot X_j=F_i,\\qquad|\\Omega|\\le\\sqrt2\\,|F|\\,|Y|.$$",
+    "loesung": "Die Antisymmetrie sieht man direkt. Einsetzen gibt\n$$\\begin{aligned}\n\\sum_j\\Omega_{ij}\\cdot X_j={}&F_i\\sum_jY_j\\cdot X_j\\\\[2pt]\n&-Y_i\\cdot\\sum_jF_jX_j=F_i.\n\\end{aligned}$$\nAußerdem ist\n$$\\begin{aligned}\n|\\Omega|^2&=2|F|^2|Y|^2-2\\,\\Big|\\sum_iF_iY_i\\Big|^2\\\\[2pt]\n&\\le2|F|^2|Y|^2.\n\\end{aligned}$$\n\nBeispiel: Für $|u|=1$, $F=|\\nabla u|^2u$, $X_i=\\nabla u_i$ und $Y_i=\\frac{\\nabla u_i}{|\\nabla u|^2}$ ist das die Formel $\\Omega_{ij}=u_i\\nabla u_j-u_j\\nabla u_i$ aus Aufgabe 1."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige: $u$ ist beschränkt, lässt sich nicht stetig in $0$ fortsetzen, und es ist\n$$|\\nabla u|^2=\\frac1{r^2}\\Big(\\frac1t+\\frac{n-1}{t^2}+\\frac1{t^4}\\Big).$$\nZeige weiter $u\\in W^{1,n}(B)$. Was passiert für $n=2$?",
+    "tipp": "Mit $dx=r^{n-1}\\,dr\\,d\\theta$ und $dt=-\\frac{dr}r$ wird aus $\\int_Br^{-n}(\\dots)\\,dx$ ein Integral über $t\\in(1,\\infty)$.",
+    "ergebnis": "Für $n=2$ ist $\\int_B|\\nabla u|^2=\\infty$.",
+    "loesung": "Es ist $|u|^2=1+\\frac1{t^2}\\le2$. Für $x\\to0$ geht $2\\sqrt t\\to\\infty$, also läuft $(u_1,u_2)$ unendlich oft um den Einheitskreis und hat keinen Grenzwert.\n\nAus\n$$\\partial_tu=\\Big(-\\frac{\\sin(2\\sqrt t)}{\\sqrt t},\\ \\frac{\\cos(2\\sqrt t)}{\\sqrt t},\\ -\\frac\\theta{t^2}\\Big)$$\nfolgt $|\\partial_tu|^2=\\frac1t+\\frac1{t^4}$. Der Anteil senkrecht zu $\\theta$ kommt nur von $\\frac1t\\theta$ und gibt $\\frac{n-1}{r^2t^2}$. Damit ist\n$$\\int_B|\\nabla u|^n\\le C\\int_1^\\infty t^{-\\frac n2}\\,dt,$$\nund das ist für $n\\ge3$ endlich. Der Punkt $0$ hat $n$-Kapazität null, also ist der klassische Gradient auch der schwache. Für $n=2$ divergiert das Integral, weil $|\\nabla u|^2\\ge\\frac1{r^2t}$ ist."
+   },
+   {
+    "id": "c",
+    "frage": "Auf $B\\setminus\\{0\\}$ sei $F$ definiert durch\n$$-\\operatorname{div}\\big(|\\nabla u|^{n-2}\\nabla u\\big)=|\\nabla u|^{n-2}F.$$\nSetze $G(t)=\\frac1t+\\frac{n-1}{t^2}+\\frac1{t^4}$, also $|\\nabla u|^2=\\frac{G(t)}{r^2}$. Zeige\n$$\\begin{aligned}\nF=-\\frac1{r^2}\\Big(&\\partial_t^2u+\\frac{n-2}2\\,\\frac{G'}G\\,\\partial_tu\\\\[2pt]\n&-(n-1)\\Big(0,0,\\frac\\theta t\\Big)\\Big).\n\\end{aligned}$$",
+    "tipp": "Die Funktionen $\\theta_k$ sind Kugelflächenfunktionen: $\\Delta\\theta_k=-\\frac{n-1}{r^2}\\theta_k$. Der Fluss in Richtung $\\theta$ ist $-r^{1-n}G^{\\frac{n-2}2}\\,\\partial_tu$.",
+    "loesung": "Es ist $|\\nabla u|^{n-2}=r^{2-n}G^{\\frac{n-2}2}$. In Richtung $\\theta$ hat $|\\nabla u|^{n-2}\\nabla u$ die Komponente $-r^{1-n}G^{\\frac{n-2}2}\\partial_tu$. Mit $\\partial_r=-\\frac1r\\partial_t$ trägt sie zur Divergenz bei:\n$$\\begin{aligned}\n&\\frac1{r^{n-1}}\\,\\partial_r\\Big(-G^{\\frac{n-2}2}\\,\\partial_tu\\Big)\\\\[2pt]\n&\\ =r^{-n}\\,\\partial_t\\Big(G^{\\frac{n-2}2}\\,\\partial_tu\\Big)\\\\[2pt]\n&\\ =\\frac{|\\nabla u|^{n-2}}{r^2}\\Big(\\partial_t^2u+\\frac{n-2}2\\frac{G'}G\\,\\partial_tu\\Big).\n\\end{aligned}$$\nDer Anteil senkrecht zu $\\theta$ gibt $|\\nabla u|^{n-2}\\cdot\\frac1t\\Delta\\theta_k$ in den letzten $n$ Komponenten, weil der Vorfaktor nur von $r$ abhängt. Das Minus vor der Divergenz macht daraus die Formel für $F$."
+   },
+   {
+    "id": "d",
+    "frage": "Es sei\n$$\\begin{aligned}\nF=-\\frac1{r^2}\\Big(&\\partial_t^2u+\\frac{n-2}2\\,\\frac{G'}G\\,\\partial_tu\\\\[2pt]\n&-(n-1)\\Big(0,0,\\frac\\theta t\\Big)\\Big)\n\\end{aligned}$$\nmit $G(t)=\\frac1t+\\frac{n-1}{t^2}+\\frac1{t^4}$, und $e=\\frac{\\partial_tu}{|\\partial_tu|}$. Zeige\n$$|F|\\le\\frac C{r^2\\,t},\\qquad|F\\cdot e|\\le\\frac C{r^2\\,t^{3/2}}.$$",
+    "tipp": "$\\partial_t^2u\\cdot e=\\partial_t|\\partial_tu|$. Für eine Summe von Termen $t^{-k}$ mit $k\\le4$ und positiven Koeffizienten ist die Ableitung höchstens $\\frac4t$ mal die Summe.",
+    "loesung": "Nach dem Tipp ist $|\\frac{G'}G|\\le\\frac4t$, und wegen $|\\partial_tu|^2=\\frac1t+\\frac1{t^4}$ genauso\n$$\\big|\\partial_t|\\partial_tu|\\big|\\le\\frac2t\\,|\\partial_tu|\\le\\frac C{t^{3/2}}.$$\n\nZu $|F|$: Beim zweiten Ableiten von $(\\cos(2\\sqrt t),\\sin(2\\sqrt t))$ entsteht $-\\frac1t(\\cos(2\\sqrt t),\\sin(2\\sqrt t))$ und ein Term der Größe $t^{-3/2}$. Alle übrigen Terme sind höchstens $\\frac Ct$.\n\nZu $F\\cdot e$: Der große Term $-\\frac1t(\\cos,\\sin)$ steht senkrecht auf $e$. Es bleiben\n$$\\partial_t|\\partial_tu|\\quad\\text{und}\\quad\\frac{n-2}2\\frac{G'}G\\,|\\partial_tu|,$$\nbeide höchstens $Ct^{-3/2}$, und\n$$\\Big(0,0,\\frac\\theta t\\Big)\\cdot e=-\\frac1{t^3\\,|\\partial_tu|},$$\nwas höchstens $t^{-5/2}$ ist."
+   },
+   {
+    "id": "e",
+    "frage": "Es sei $-\\operatorname{div}(|\\nabla u|^{n-2}\\nabla u)=|\\nabla u|^{n-2}F$ auf $B\\setminus\\{0\\}$ mit\n$$|F|\\le\\frac C{r^2\\,t},\\qquad|F\\cdot e|\\le\\frac C{r^2\\,t^{3/2}}$$\nund $e=\\frac{\\partial_tu}{|\\partial_tu|}$.\nDie letzten $n$ Komponenten von $F$ und $e$ sind Vielfache von $\\theta$. Konstruiere ein antisymmetrisches $\\Omega\\in L^n(B)$ mit\n$$\\begin{aligned}\n&-\\operatorname{div}\\big(|\\nabla u|^{n-2}\\nabla u_i\\big)\\\\[2pt]\n&\\ =\\sum_j\\Omega_{ij}\\cdot|\\nabla u|^{n-2}\\nabla u_j\n\\end{aligned}$$\nauf ganz $B$ im Distributionssinn. Benutzen darfst du das Lemma aus (a): Ist $\\sum_jX_j\\cdot Y_j=1$ und $Y_i\\cdot\\sum_jF_jX_j=0$, dann löst $\\Omega_{ij}=F_iY_j-F_jY_i$ die Gleichung $\\sum_j\\Omega_{ij}\\cdot X_j=F_i$, und $|\\Omega|\\le\\sqrt2|F||Y|$.",
+    "tipp": "Zerlege $F$ in $(F\\cdot e)e$ und den Rest. Nimm für den Rest $Y=\\frac{\\nabla u}{|\\nabla u|^2}$ und für $(F\\cdot e)e$ ein $Y$, das nur $\\nabla'u$ enthält.",
+    "ergebnis": "$|\\Omega|\\le\\frac C{|x|\\sqrt{\\log(e/|x|)}}$. Das liegt in $L^n(B)$ genau für $n\\ge3$.",
+    "loesung": "Setze $X_i=\\nabla u_i=-\\frac1r\\partial_tu_i\\,\\theta+\\nabla'u_i$. Sind die letzten $n$ Komponenten eines Vektors $V\\in\\mathbb R^{n+2}$ ein Vielfaches von $\\theta$, dann ist $\\sum_iV_i\\nabla'u_i=0$, denn $\\sum_k\\theta_k\\nabla'\\theta_k=\\frac12\\nabla'|\\theta|^2=0$.\n\n**Rest** $F-(F\\cdot e)e$. Er steht senkrecht auf $\\partial_tu$, also ist hier sogar $\\sum_jF_jX_j=0$. Mit $Y_i=\\frac{\\nabla u_i}{|\\nabla u|^2}$ ist $|Y|=\\frac1{|\\nabla u|}\\le r\\sqrt t$.\n\n**Anteil** $(F\\cdot e)e$. Hier ist $\\sum_jF_jX_j$ ein Vielfaches von $\\theta$. Mit $Y_i=\\frac{\\nabla'u_i}{|\\nabla'u|^2}$ steht jedes $Y_i$ senkrecht darauf, und $|Y|=\\frac1{|\\nabla'u|}=\\frac{r\\,t}{\\sqrt{n-1}}$.\n\nDie Summe $\\Omega$ der beiden Potentiale ist antisymmetrisch und löst die Gleichung in $B\\setminus\\{0\\}$. Nach dem Lemma ist\n$$|\\Omega|\\le\\frac C{r^2t}\\,r\\sqrt t+\\frac C{r^2t^{3/2}}\\,r\\,t\\le\\frac C{r\\sqrt t},$$\nund wie in (b) ist $\\int_B(r\\sqrt t)^{-n}dx=C\\int_1^\\infty t^{-\\frac n2}dt<\\infty$.\n\n**Die Gleichung über $0$ hinweg.** Beim partiellen Integrieren auf $B\\setminus B_\\delta(0)$ bleibt ein Randterm, der höchstens\n$$C\\,\\|\\varphi\\|_\\infty\\,\\delta^{n-1}\\big(\\delta\\sqrt{\\log(e/\\delta)}\\,\\big)^{1-n}\\to0$$\nist. Beide Seiten der Gleichung sind integrierbar, weil $\\nabla u,\\Omega\\in L^n(B)$ sind.\n\nDamit ist $u\\in W^{1,n}\\cap L^\\infty$ eine unstetige Lösung mit antisymmetrischem $\\Omega\\in L^n$. Für $n=2$ liegen $\\nabla u$ und $\\Omega$ gerade nicht mehr in $L^2$, wie es nach Aufgabe 4 sein muss."
+   }
+  ]
+ },
+ {
   "id": "benford-1",
   "titel": "Von $U$ zu den Ziffern",
   "reihe": "Benford",
