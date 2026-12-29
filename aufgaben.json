@@ -1860,5 +1860,220 @@
     "loesung": "Es ist\n$$\\begin{aligned}\nP'&=\\int_{\\mathbb R}\\partial_t^2\\theta\\,\\partial_x\\theta\\,dx+\\frac12\\int_{\\mathbb R}\\partial_x(\\partial_t\\theta)^2\\,dx\\\\[2pt]\n&=\\int_{\\mathbb R}\\partial_t^2\\theta\\,\\partial_x\\theta\\,dx.\n\\end{aligned}$$\n$E(\\theta(\\cdot+h,t))$ hängt nicht von $h$ ab, also ist $\\langle\\nabla E(\\theta),\\partial_x\\theta\\rangle=0$. Die Wandgleichung, getestet mit $\\partial_x\\theta$, gibt\n$$\\begin{aligned}\nP'+\\nu P&=\\varepsilon H\\int_{\\mathbb R}\\cos\\theta\\,\\partial_x\\theta\\,dx\\\\[2pt]\n&=2\\varepsilon H.\n\\end{aligned}$$\n\nFür $\\theta=\\varphi(x-ct)$ ist $\\partial_t\\theta=-c\\varphi'$, also $P=-c\\|\\varphi'\\|^2$ konstant. Damit ist $-\\nu c\\,\\|\\varphi'\\|^2=2\\varepsilon H$."
    }
   ]
+ },
+ {
+  "id": "vierte-ordnung-1",
+  "titel": "Was verloren geht",
+  "reihe": "Vierte Ordnung ohne Maximumprinzip",
+  "nummer": 1,
+  "studium": "Forschung",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "kurz",
+  "einleitung": "Für $-\\Delta u=f$ mit Nullrandwerten folgt aus $f\\ge0$ immer $u\\ge0$. Diese Reihe untersucht dieselbe Frage für $\\Delta^2u=f$. Die Antwort hängt dort vom Gebiet ab. Ein Überblick steht im Buch von Gazzola, Grunau und Sweers, *Polyharmonic Boundary Value Problems* (2010). Aufgabe 4 führt zu einem Ergebnis von Müller vom Dezember 2026 ([arXiv:2612.05636](https://arxiv.org/abs/2612.05636)).\n\n$\\Omega\\subset\\mathbb R^n$ ist ein beschränktes glattes Gebiet mit äußerer Normale $\\nu$, und alle Funktionen sind reellwertig. Bei vierter Ordnung braucht man zwei Randbedingungen:\n\n- **Dirichlet:** $u=\\partial_\\nu u=0$ auf $\\partial\\Omega$.\n- **Navier:** $u=\\Delta u=0$ auf $\\partial\\Omega$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $B$ die offene Einheitskugel. Finde $u\\in C^\\infty(\\overline B)$ mit $\\Delta^2u=0$ in $B$, $u=0$ auf $\\partial B$ und $u>0$ in $B$. Warum gibt es das bei $\\Delta u=0$ nicht?",
+    "ergebnis": "$u(x)=1-|x|^2$.",
+    "loesung": "$\\Delta u=-2n$ ist konstant, also ist $\\Delta^2u=0$. Die Funktion hat ein striktes Maximum im Inneren. Eine harmonische Funktion mit Nullrandwerten ist nach dem Maximumprinzip null."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $u\\in C^4(\\overline\\Omega)$ mit $\\Delta^2u\\ge0$ in $\\Omega$. Zeige: Mit Navier-Randbedingungen $u=\\Delta u=0$ ist $u\\ge0$. Zeige weiter: Mit Dirichlet-Randbedingungen $u=\\partial_\\nu u=0$ ist $\\int_\\Omega\\Delta u\\,dx=0$. Warum lässt sich der erste Beweis dann nicht übertragen?",
+    "tipp": "Schreibe die Gleichung als zwei Gleichungen zweiter Ordnung.",
+    "loesung": "Navier: Sei $w=-\\Delta u$. Dann ist $-\\Delta w\\ge0$ und $w=0$ auf $\\partial\\Omega$, also $w\\ge0$. Das heißt $-\\Delta u\\ge0$ mit $u=0$ auf $\\partial\\Omega$, also $u\\ge0$.\n\nDirichlet: Nach dem Satz von Gauß ist $\\int_\\Omega\\Delta u=\\int_{\\partial\\Omega}\\partial_\\nu u=0$. Ist $u$ nicht null, dann wechselt $\\Delta u$ das Vorzeichen. Der Schritt $w\\ge0$ ist also immer falsch, und über die Randwerte von $w$ weiß man nichts."
+   },
+   {
+    "id": "c",
+    "frage": "In Dimension $1$ geht es auch mit Dirichlet-Randbedingungen gut. Sei $u\\in C^4([-1,1])$ mit\n$$u''''\\ge0,\\qquad u(\\pm1)=u'(\\pm1)=0.$$\nZeige $u\\ge0$.",
+    "tipp": "$u''$ ist konvex. Zeige $\\int u''=\\int xu''=0$ und lies daraus ab, wie oft $u''$ das Vorzeichen wechselt.",
+    "loesung": "Partielle Integration gibt $\\int_{-1}^1u''dx=0$ und $\\int_{-1}^1xu''dx=0$. Ist $u''=0$, dann ist $u=0$. Sonst nimmt $u''$ beide Vorzeichen an.\n\nWeil $u''$ konvex ist, ist $\\{u''<0\\}$ ein Intervall. Würde $u''$ nur einmal das Vorzeichen wechseln, etwa in $a$, dann hätte $(x-a)u''$ ein festes Vorzeichen und $\\int(x-a)u''=0$. Das ist unmöglich. Also ist $u''$ erst positiv, dann negativ, dann wieder positiv.\n\nDamit steigt $u'$ zuerst von $0$ aus, fällt dann und steigt am Ende wieder auf $0$. $u'$ ist also erst $\\ge0$ und danach $\\le0$. Folglich steigt $u$ von $0$ aus und fällt dann auf $0$ zurück."
+   },
+   {
+    "id": "d",
+    "frage": "Auch der Fluss hat kein Maximumprinzip. Die Lösung von $\\partial_tv+\\Delta^2v=0$ auf $\\mathbb R^n$ mit $v(0)=v_0$ ist $v(t)=K_t*v_0$, wobei $K_t$ die Fourier-Transformierte\n$$\\int_{\\mathbb R^n}K_t(x)\\,e^{-ix\\cdot\\xi}\\,dx=e^{-t|\\xi|^4}$$\nhat. Zeige, dass $K_t$ für jedes $t>0$ das Vorzeichen wechselt.",
+    "tipp": "Was sagt $\\Delta_\\xi$ bei $\\xi=0$ über $K_t$?",
+    "loesung": "$K_t$ ist eine reelle Schwartz-Funktion, weil $e^{-t|\\xi|^4}$ eine gerade Schwartz-Funktion ist. Leitet man zweimal nach $\\xi$ ab und setzt $\\xi=0$, dann folgt\n$$-\\int_{\\mathbb R^n}|x|^2K_t(x)\\,dx=\\Delta_\\xi e^{-t|\\xi|^4}\\Big|_{\\xi=0}=0.$$\nAußerdem ist $\\int K_t=1$. Eine Funktion mit festem Vorzeichen und $\\int|x|^2K_t=0$ wäre null.\n\nBeim Wärmeleitungskern steht $e^{-t|\\xi|^2}$, und das zweite Moment ist $2nt>0$."
+   },
+   {
+    "id": "e",
+    "frage": "Für $-\\Delta u=f\\ge0$ kann man $u\\ge0$ durch Testen mit dem Negativteil $u^-=\\max(-u,0)$ zeigen. Zeige, dass das bei $\\Delta^2$ nicht geht: Finde $u\\in C_c^\\infty(\\mathbb R^n)$ mit $u^-\\notin W^{2,2}(\\mathbb R^n)$.",
+    "tipp": "Was ist die zweite Ableitung von $\\max(-x_1,0)$?",
+    "loesung": "Nimm $u=x_1\\eta$ mit $\\eta\\in C_c^\\infty(\\mathbb R^n)$ und $\\eta=1$ auf $B$. Dort ist $u^-=\\max(-x_1,0)$. Die zweite Ableitung nach $x_1$ ist das Flächenmaß auf der Hyperebene $\\{x_1=0\\}$ und keine Funktion.\n\nIn $W^{1,2}$ darf man abschneiden, in $W^{2,2}$ nicht. Aufgabe 5 zeigt, was man stattdessen nehmen kann."
+   }
+  ]
+ },
+ {
+  "id": "vierte-ordnung-2",
+  "titel": "Die Formel von Boggio",
+  "reihe": "Vierte Ordnung ohne Maximumprinzip",
+  "nummer": 2,
+  "studium": "Forschung",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "mittel",
+  "einleitung": "$B\\subset\\mathbb R^2$ ist die offene Einheitskreisscheibe mit äußerer Normale $\\nu$. Für $x,y\\in B$ mit $x\\neq y$ sei\n$$s=\\frac{(1-|x|^2)(1-|y|^2)}{|x-y|^2}$$\nund\n$$G(x,y)=\\frac{|x-y|^2}{16\\pi}\\big(s-\\log(1+s)\\big).$$\nBoggio fand 1905, dass das die Green-Funktion von $\\Delta^2$ auf $B$ mit den Randbedingungen $u=\\partial_\\nu u=0$ ist. Nachrechnen zeigt\n$$|x-y|^2(1+s)=1-2x\\cdot y+|x|^2|y|^2.$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige: Es ist $G(x,y)=G(y,x)>0$. Für festes $y\\in B$ sind $G(\\cdot,y)$ und $\\partial_\\nu G(\\cdot,y)$ auf $\\partial B$ null.",
+    "tipp": "Schätze $s-\\log(1+s)$ durch $s^2$ ab.",
+    "loesung": "Die Symmetrie sieht man direkt. Für $s>0$ ist\n$$\\begin{aligned}\n0<s-\\log(1+s)&=\\int_0^s\\frac\\tau{1+\\tau}\\,d\\tau\\\\[2pt]\n&\\le\\frac{s^2}2,\n\\end{aligned}$$\nalso\n$$0<G(x,y)\\le\\frac{(1-|x|^2)^2(1-|y|^2)^2}{32\\pi\\,|x-y|^2}.$$\nAm Rand verschwindet das in $x$ von zweiter Ordnung."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige $\\Delta_x^2G(x,y)=\\delta_y$ im Distributionssinn auf $B$. Benutzen darfst du $\\Delta\\log|x|=2\\pi\\delta_0$.",
+    "tipp": "Multipliziere $G$ aus. Berechne $\\Delta(|x|^2\\log|x|)$. Ist $h$ harmonisch, was ist dann $\\Delta(|x-y|^2h)$?",
+    "loesung": "Mit der Formel für $|x-y|^2(1+s)$ ist\n$$\\begin{aligned}\n16\\pi\\,G(x,y)={}&(1-|x|^2)(1-|y|^2)\\\\[2pt]\n&+2|x-y|^2\\log|x-y|\\\\[2pt]\n&-|x-y|^2\\,h(x)\n\\end{aligned}$$\nmit $h(x)=\\log(1-2x\\cdot y+|x|^2|y|^2)$.\n\nDer erste Term ist in $x$ biharmonisch.\n\nZum zweiten: Es ist $\\Delta(|x|^2\\log|x|)=4\\log|x|+4$, also $\\Delta^2(|x|^2\\log|x|)=8\\pi\\delta_0$. Der zweite Term gibt $16\\pi\\,\\delta_y$.\n\nZum dritten: Für $y\\neq0$ ist $h(x)=2\\log|x-\\frac y{|y|^2}|+2\\log|y|$ harmonisch in $B$, für $y=0$ ist $h=0$. Für harmonisches $h$ ist\n$$\\Delta\\big(|x-y|^2h\\big)=4h+4(x-y)\\cdot\\nabla h$$\nwieder harmonisch. Der dritte Term ist also biharmonisch."
+   },
+   {
+    "id": "c",
+    "frage": "Benutze, dass $G$ mit $G>0$ die Green-Funktion von $\\Delta^2$ auf $B$ zu den Randbedingungen $u=\\partial_\\nu u=0$ ist. Zeige für $u\\in C^4(\\overline B)$ mit diesen Randbedingungen\n$$u(x)=\\int_BG(x,y)\\,\\Delta^2u(y)\\,dy.$$\nFolgere: Aus $\\Delta^2u\\ge0$ folgt $u\\ge0$, und $u>0$, wenn $\\Delta^2u$ nicht null ist. Mache die Probe mit $\\Delta^2u=1$ und $x=0$.",
+    "ergebnis": "Für $\\Delta^2u=1$ ist $u(x)=\\frac1{64}(1-|x|^2)^2$.",
+    "loesung": "Vier partielle Integrationen bringen $\\Delta^2$ von $u$ auf $G(x,\\cdot)$. Alle Randterme enthalten $u$, $\\partial_\\nu u$, $G$ oder $\\partial_\\nu G$ und fallen weg. Die Folgerung ist $G>0$.\n\nProbe: Es ist $\\Delta|x|^2=4$ und $\\Delta|x|^4=16|x|^2$, also $\\Delta^2(1-|x|^2)^2=64$. Mit $G(0,y)=\\frac1{16\\pi}(1-|y|^2+2|y|^2\\log|y|)$ ist\n$$\\begin{aligned}\n&\\int_BG(0,y)\\,dy\\\\[2pt]\n&\\ =\\frac18\\int_0^1(r-r^3+2r^3\\log r)\\,dr\\\\[2pt]\n&\\ =\\frac18\\Big(\\frac14-\\frac18\\Big)=\\frac1{64}.\n\\end{aligned}$$"
+   },
+   {
+    "id": "d",
+    "frage": "Zeige\n$$G(x,y)\\ge\\frac1{128\\pi}(1-|x|^2)^2(1-|y|^2)^2.$$\nFolgere für $u\\in C^4(\\overline B)$ mit $u=\\partial_\\nu u=0$ auf $\\partial B$ und $f=\\Delta^2u\\ge0$\n$$\\begin{aligned}\nu(x)&\\ge c\\,(1-|x|^2)^2,\\\\[2pt]\nc&=\\frac1{128\\pi}\\int_Bf(y)(1-|y|^2)^2dy.\n\\end{aligned}$$",
+    "tipp": "$s-\\log(1+s)=\\int_0^s\\frac\\tau{1+\\tau}\\,d\\tau$. Benutze $|x-y|^2(1+s)=1-2x\\cdot y+|x|^2|y|^2$.",
+    "loesung": "Es ist $\\int_0^s\\frac\\tau{1+\\tau}\\,d\\tau\\ge\\frac{s^2}{2(1+s)}$, also\n$$\\begin{aligned}\nG(x,y)&\\ge\\frac1{32\\pi}\\cdot\\frac{|x-y|^4s^2}{|x-y|^2(1+s)}\\\\[2pt]\n&=\\frac{(1-|x|^2)^2(1-|y|^2)^2}{32\\pi\\,(1-2x\\cdot y+|x|^2|y|^2)}.\n\\end{aligned}$$\nDer Nenner enthält höchstens $(1+|x||y|)^2\\le4$. Die Folgerung ist die Darstellung $u(x)=\\int_BG(x,y)f(y)\\,dy$.\n\nDas ersetzt hier das Lemma von Hopf: $u$ verschwindet am Rand nirgends schneller als von zweiter Ordnung."
+   },
+   {
+    "id": "e",
+    "frage": "Sei $H=W_0^{2,2}(B)$ mit $\\langle u,v\\rangle=\\int_B\\Delta u\\,\\Delta v\\,dx$ und $\\|u\\|=\\|\\Delta u\\|_{L^2(B)}$. Das ist ein Hilbertraum, und $C_c^\\infty(B)$ liegt dicht. Zeige, dass jedes $u\\in H$ stetig ist, und finde die beste Konstante in\n$$|u(0)|\\le C\\,\\|\\Delta u\\|_{L^2(B)}.$$",
+    "tipp": "$G(\\cdot,y)$ liegt in $H$. Was ist $\\langle u,G(\\cdot,y)\\rangle$?",
+    "ergebnis": "$C=\\frac1{4\\sqrt\\pi}$.",
+    "loesung": "Die zweiten Ableitungen von $G(\\cdot,y)$ haben bei $y$ nur eine logarithmische Singularität, und am Rand sind $G(\\cdot,y)$ und $\\partial_\\nu G(\\cdot,y)$ null. Also ist $G(\\cdot,y)\\in H$, und für $u\\in C_c^\\infty(B)$ ist\n$$u(y)=\\langle u,G(\\cdot,y)\\rangle.$$\nFür $u=G(\\cdot,y)$ gilt das auch, durch Approximation, und gibt\n$$\\|G(\\cdot,y)\\|^2=G(y,y)=\\frac{(1-|y|^2)^2}{16\\pi}.$$\nNach Cauchy-Schwarz ist $\\|u\\|_\\infty\\le\\frac1{4\\sqrt\\pi}\\|\\Delta u\\|_{L^2}$ auf $C_c^\\infty(B)$. Durch Approximation ist jedes $u\\in H$ ein gleichmäßiger Grenzwert stetiger Funktionen, und beide Formeln gelten auf $H$. Gleichheit bei $y=0$ gilt für $u=G(\\cdot,0)$."
+   }
+  ]
+ },
+ {
+  "id": "vierte-ordnung-3",
+  "titel": "Eine Ellipse mit Vorzeichenwechsel",
+  "reihe": "Vierte Ordnung ohne Maximumprinzip",
+  "nummer": 3,
+  "studium": "Forschung",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "mittel",
+  "einleitung": "Boggio (1901) und Hadamard (1908) vermuteten für ebene Gebiete: Aus $\\Delta^2u\\ge0$ mit $u=\\partial_\\nu u=0$ auf dem Rand folgt $u\\ge0$. Für Kreisringe ist das falsch, siehe Aufgabe 4. Dass es auch für konvexe Gebiete falsch ist, zeigte Garabedian 1951 mit einer Ellipse. Der Weg über ein Polynom geht auf Shapiro und Tegmark (1994) zurück. Das Polynom hier ist eigens so gewählt, dass die Rechnung kurz wird.\n\nPunkte in $\\mathbb R^2$ heißen $(x,y)$. Sei\n$$\\begin{aligned}\nE&=\\{(x,y):x^2+25y^2<1\\},\\\\[2pt]\nw&=1-x^2-25y^2,\n\\end{aligned}$$\nund $\\nu$ die äußere Normale. Weiter sei\n$$u_0=w^2\\,(1-x)^2(7-6x).$$\nEs ist $\\Delta^2=\\partial_x^4+2\\partial_x^2\\partial_y^2+\\partial_y^4$. Mit $s=1-x$ ist $1-x^2=2s-s^2$ und $(1-x)^2(7-6x)=s^2+6s^3$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige für jedes Polynom $p=p(x)$ vom Grad höchstens $3$\n$$\\begin{aligned}\n\\Delta^2(w^2p)={}&\\big((1-x^2)^2p\\big)''''\\\\[2pt]\n&-200\\big((1-x^2)p\\big)''+15000\\,p\\\\[2pt]\n&+y^2\\Big(15000\\,p''\\\\[2pt]\n&\\qquad-50\\big((1-x^2)p\\big)''''\\Big).\n\\end{aligned}$$\nDie Striche sind Ableitungen nach $x$.",
+    "tipp": "Entwickle $w^2$ nach Potenzen von $y$.",
+    "loesung": "Es ist\n$$\\begin{aligned}\nw^2p={}&(1-x^2)^2p-50(1-x^2)p\\,y^2\\\\[2pt]\n&+625\\,p\\,y^4.\n\\end{aligned}$$\n$\\partial_x^4$ gibt den ersten Term und $-50((1-x^2)p)''''y^2$, denn $p''''=0$. $2\\partial_x^2\\partial_y^2$ gibt $-200((1-x^2)p)''$ und $15000\\,p''y^2$. $\\partial_y^4$ gibt $15000\\,p$."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige mit\n$$\\begin{aligned}\n\\Delta^2(w^2p)={}&\\big((1-x^2)^2p\\big)''''\\\\[2pt]\n&-200\\big((1-x^2)p\\big)''+15000\\,p\\\\[2pt]\n&+y^2\\Big(15000\\,p''\\\\[2pt]\n&\\qquad-50\\big((1-x^2)p\\big)''''\\Big)\n\\end{aligned}$$\nfür $u_0=w^2(s^2+6s^3)$, dass\n$$\\begin{aligned}\n\\Delta^2u_0={}&96\\,(1-205s^2+1240s^3)\\\\[2pt]\n&+2400\\,y^2(7+240s)\n\\end{aligned}$$\nund dass $\\Delta^2u_0>0$ auf $\\overline E$ ist.",
+    "tipp": "Ableitungen nach $x$ gerader Ordnung sind Ableitungen nach $s$. Für die Positivität: AM-GM mit den drei Zahlen $1$, $620s^3$, $620s^3$.",
+    "loesung": "Mit $p=s^2+6s^3$ ist\n$$\\begin{aligned}\n(1-x^2)p&=2s^3+11s^4-6s^5,\\\\[2pt]\n(1-x^2)^2p&=4s^4+20s^5-23s^6+6s^7.\n\\end{aligned}$$\nDie Teile ohne $y^2$ sind\n$$\\begin{aligned}\n&96+2400s-8280s^2+5040s^3,\\\\[2pt]\n&-2400s-26400s^2+24000s^3,\\\\[2pt]\n&15000s^2+90000s^3.\n\\end{aligned}$$\nDer lineare Term fällt weg, und die Summe ist $96-19680s^2+119040s^3$. Der Faktor vor $y^2$ ist\n$$\\begin{aligned}\n&15000(2+36s)-50(264-720s)\\\\[2pt]\n&\\ =16800+576000s.\n\\end{aligned}$$\n\nAuf $\\overline E$ ist $s\\in[0,2]$. AM-GM gibt\n$$1+1240s^3\\ge3\\cdot620^{2/3}s^2\\ge210s^2,$$\nweil $620^2=384400\\ge343000=70^3$ ist. Also ist $1-205s^2+1240s^3\\ge5s^2$. Bei $s=0$ steht dort $1$. Damit ist $\\Delta^2u_0$ überall positiv."
+   },
+   {
+    "id": "c",
+    "frage": "Es sei $\\Delta^2u_0>0$ auf $\\overline E$ für $u_0=w^2(1-x)^2(7-6x)$. Zeige: Es gibt $u\\in C^\\infty(\\overline E)$ mit $\\Delta^2u>0$ auf $\\overline E$ und $u=\\partial_\\nu u=0$ auf $\\partial E$, das in $E$ das Vorzeichen wechselt.",
+    "tipp": "$u_0$ ist in $E$ positiv, verschwindet aber an einer Stelle des Randes schneller als nötig. Ziehe etwas Kleines ab.",
+    "loesung": "Setze $u=u_0-\\varepsilon w^2$ mit $\\varepsilon>0$. Es ist $\\Delta^2w^2=24+400+15000=15424$. Weil $\\Delta^2u_0$ auf dem Kompaktum $\\overline E$ ein positives Minimum hat, ist $\\Delta^2u>0$ für kleines $\\varepsilon$. Die Randbedingungen gelten wegen des Faktors $w^2$. Es ist\n$$u=w^2\\big((1-x)^2(7-6x)-\\varepsilon\\big).$$\nIm Punkt $(0,0)$ ist das positiv für $\\varepsilon<7$, und nahe der Spitze $(1,0)$ ist es negativ."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $G_E$ die Green-Funktion von $\\Delta^2$ auf $E$ mit $u=\\partial_\\nu u=0$, also\n$$u(z)=\\int_EG_E(z,z')\\,\\Delta^2u(z')\\,dz'$$\nfür alle $u\\in C^4(\\overline E)$ mit diesen Randbedingungen. Benutze, dass es so ein $u$ mit $\\Delta^2u>0$ gibt, das in $E$ das Vorzeichen wechselt. Zeige, dass $G_E$ das Vorzeichen wechselt.",
+    "loesung": "Sei $u(z)<0$. Wäre $G_E(z,\\cdot)\\ge0$, dann wäre das Integral rechts nicht negativ. Also ist $G_E(z,z')<0$ für gewisse $z'$. Genauso gibt ein Punkt mit $u(z)>0$ positive Werte.\n\nGanz schlimm wird es nicht: Auf glatten Gebieten ist die Green-Funktion höchstens um $C\\,d(z)^2d(z')^2$ negativ, wobei $d$ der Abstand zum Rand ist (Dall'Acqua, Meister und Sweers für $n=2$, Grunau und Robert für $n\\ge3$, [arXiv:0705.3301](https://arxiv.org/abs/0705.3301))."
+   },
+   {
+    "id": "e",
+    "frage": "Warum funktioniert das Argument nicht auf der Kreisscheibe $B$? Zeige: Ist $u\\in C^4(\\overline B)$ mit $\\Delta^2u>0$ und $u=\\partial_\\nu u=0$ auf $\\partial B$, dann kann $\\frac u{(1-|z|^2)^2}$ in keinem Randpunkt gegen $0$ gehen. Benutzen darfst du\n$$u(z)\\ge c\\,(1-|z|^2)^2$$\nmit $c=\\frac1{128\\pi}\\int_B\\Delta^2u(z')\\,(1-|z'|^2)^2dz'$.",
+    "loesung": "Wegen $\\Delta^2u>0$ ist $c>0$, also ist $\\frac u{(1-|z|^2)^2}$ von unten durch eine positive Konstante beschränkt.\n\nAuf der Ellipse ist dagegen $\\frac{u_0}{w^2}=(1-x)^2(7-6x)$, und das ist in $(1,0)$ null. An dieser Stelle versagt auf $E$ schon das Gegenstück zum Lemma von Hopf, und deshalb genügt danach eine kleine Störung."
+   }
+  ]
+ },
+ {
+  "id": "vierte-ordnung-4",
+  "titel": "Ein Loch in der Scheibe",
+  "reihe": "Vierte Ordnung ohne Maximumprinzip",
+  "nummer": 4,
+  "studium": "Forschung",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "lang",
+  "einleitung": "$B\\subset\\mathbb R^2$ ist die offene Einheitskreisscheibe, und $A_\\rho=\\{\\rho<|x|<1\\}$ ist ein Kreisring. Die Frage ist, was für $\\rho\\to0$ passiert. Bei $\\Delta$ verschwindet das Loch im Grenzwert, bei $\\Delta^2$ bleibt eine Bedingung im Punkt $0$ übrig.\n\n$H=W_0^{2,2}(B)$ ist ein Hilbertraum mit $\\langle u,v\\rangle=\\int_B\\Delta u\\,\\Delta v\\,dx$ und $\\|u\\|=\\|\\Delta u\\|_{L^2(B)}$. Aus Aufgabe 2 darfst du benutzen: Funktionen in $H$ sind stetig mit $\\|u\\|_\\infty\\le C\\|u\\|$. Die Green-Funktion $G$ von $\\Delta^2$ auf $B$ mit $u=\\partial_\\nu u=0$ liegt in jeder Variablen in $H$, es ist $u(y)=\\langle u,G(\\cdot,y)\\rangle$ für $u\\in H$, und\n$$\\begin{aligned}\n&16\\pi\\,G(x,y)\\\\[2pt]\n&\\ =(1-|x|^2)(1-|y|^2)\\\\[2pt]\n&\\quad\\ -|x-y|^2\\log\\frac{1-2x\\cdot y+|x|^2|y|^2}{|x-y|^2}.\n\\end{aligned}$$\nWeiter sei\n$$H_*=\\{u\\in H:u(0)=0\\}.$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige: $C_c^\\infty(B\\setminus\\{0\\})$ liegt dicht in $H_*$, aber nicht in $H$.",
+    "tipp": "Sei $\\eta:\\mathbb R\\to[0,1]$ glatt mit $\\eta=1$ auf $(-\\infty,1]$ und $\\eta=0$ auf $[2,\\infty)$. Schneide mit $\\zeta_k(x)=\\eta\\big(\\frac1k\\log\\frac1{|x|}\\big)$ ab.",
+    "loesung": "Nicht in $H$: Wegen $\\|u\\|_\\infty\\le C\\|u\\|$ bleibt $u(0)=0$ im Grenzwert erhalten.\n\nIn $H_*$: Sei $u\\in H_*$, $u_j\\in C_c^\\infty(B)$ mit $u_j\\to u$ in $H$ und $\\chi\\in C_c^\\infty(B)$ mit $\\chi(0)=1$. Dann ist $u_j-u_j(0)\\chi\\to u$, weil $u_j(0)\\to0$ geht. Man darf also $u\\in C_c^\\infty(B)$ mit $u(0)=0$ annehmen. Dann ist $|u|\\le C|x|$.\n\nEs ist $\\zeta_k=1$ für $|x|\\ge e^{-k}$ und $\\zeta_k=0$ für $|x|\\le e^{-2k}$, dazwischen\n$$|\\nabla\\zeta_k|\\le\\frac C{k|x|},\\qquad|\\Delta\\zeta_k|\\le\\frac C{k|x|^2}.$$\nAlso ist auf $\\{|x|<e^{-k}\\}$\n$$|\\Delta(u-\\zeta_ku)|\\le C+\\frac C{k|x|},$$\nund der zweite Term kommt nur für $|x|>e^{-2k}$ vor. Sein Quadrat hat das Integral\n$$\\frac C{k^2}\\int_{e^{-2k}}^{e^{-k}}\\frac{dr}r=\\frac Ck\\to0.$$\n\nPunkte sieht $\\Delta^2$ nur in den Dimensionen $n\\le3$. Für $n\\ge4$ liegt $C_c^\\infty(B\\setminus\\{0\\})$ mit derselben Abschneidefunktion dicht in $H$."
+   },
+   {
+    "id": "b",
+    "frage": "Für $y\\in B\\setminus\\{0\\}$ sei $\\Gamma(\\cdot,y)$ die Orthogonalprojektion von $G(\\cdot,y)$ auf $H_*$. Zeige\n$$\\Gamma(x,y)=G(x,y)-16\\pi\\,G(x,0)\\,G(0,y).$$",
+    "tipp": "Was ist das orthogonale Komplement von $H_*$ in $H$?",
+    "loesung": "Es ist $u(0)=\\langle u,G(\\cdot,0)\\rangle$, also ist $H_*$ das orthogonale Komplement von $G(\\cdot,0)$. Weiter ist\n$$\\begin{aligned}\n\\langle G(\\cdot,y),G(\\cdot,0)\\rangle&=G(0,y),\\\\[2pt]\n\\|G(\\cdot,0)\\|^2&=G(0,0)=\\frac1{16\\pi}.\n\\end{aligned}$$\nZieht man von $G(\\cdot,y)$ den Anteil in Richtung $G(\\cdot,0)$ ab, bleibt die Formel.\n\nFür $u\\in H_*$ ist $\\langle u,\\Gamma(\\cdot,y)\\rangle=u(y)$. $\\Gamma$ ist also die Green-Funktion der Scheibe, bei der zusätzlich der Punkt $0$ festgehalten wird (Nakai und Sario 1977)."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige\n$$\\Gamma(x,-x)<0\\qquad\\text{für }0<|x|\\le\\frac14,$$\nwobei $\\Gamma(x,y)=G(x,y)-16\\pi\\,G(x,0)\\,G(0,y)$.",
+    "tipp": "Schreibe alles mit $r=|x|$ und $L=\\log r^2$. Für $r\\le\\frac14$ ist $L\\le-4\\log2$.",
+    "ergebnis": "$$\\begin{aligned}\n&\\frac{16\\pi}{r^2}\\,\\Gamma(x,-x)\\\\[2pt]\n&\\ =2(1+r^2)L-r^2L^2\\\\[2pt]\n&\\quad\\ +8\\log2-8\\log(1+r^2)\n\\end{aligned}$$",
+    "loesung": "Einsetzen gibt\n$$\\begin{aligned}\n16\\pi\\,G(x,-x)={}&(1-r^2)^2\\\\[2pt]\n&+4r^2\\log\\frac{4r^2}{(1+r^2)^2},\\\\[2pt]\n16\\pi\\,G(x,0)={}&1-r^2+r^2L.\n\\end{aligned}$$\nAlso ist $16\\pi\\,\\Gamma(x,-x)$ gleich\n$$\\begin{aligned}\n&4r^2\\big(2\\log2+L-2\\log(1+r^2)\\big)\\\\[2pt]\n&-2(1-r^2)r^2L-r^4L^2,\n\\end{aligned}$$\nund das ist das Ergebnis. Für $r\\le\\frac14$ ist $2L+8\\log2\\le0$. Die übrigen Terme $2r^2L$, $-r^2L^2$ und $-8\\log(1+r^2)$ sind negativ."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $G_\\rho$ die Green-Funktion von $\\Delta^2$ auf $A_\\rho$ mit $u=\\partial_\\nu u=0$ auf $\\partial A_\\rho$, durch $0$ auf $B$ fortgesetzt. Zeige: Für kleines $\\rho$ wechselt $G_\\rho$ das Vorzeichen. Benutzen darfst du, dass $C_c^\\infty(B\\setminus\\{0\\})$ dicht in $H_*$ liegt, und dass $\\Gamma(x,-x)<0$ für $0<|x|\\le\\frac14$ ist, wobei $\\Gamma(\\cdot,y)$ die Orthogonalprojektion von $G(\\cdot,y)$ auf $H_*$ ist.",
+    "tipp": "$W_0^{2,2}(A_\\rho)$ ist ein Unterraum von $H$. Was ist $G_\\rho(\\cdot,y)$ dann?",
+    "loesung": "Sei $H_\\rho=W_0^{2,2}(A_\\rho)\\subset H$, durch $0$ fortgesetzt. $G_\\rho(\\cdot,y)$ liegt in $H_\\rho$, und für $u\\in H_\\rho$ ist\n$$\\langle u,G_\\rho(\\cdot,y)\\rangle=u(y)=\\langle u,G(\\cdot,y)\\rangle.$$\nAlso ist $G_\\rho(\\cdot,y)$ die Orthogonalprojektion von $G(\\cdot,y)$ auf $H_\\rho$.\n\nFür $\\rho\\to0$ wachsen die $H_\\rho$, und ihre Vereinigung enthält $C_c^\\infty(B\\setminus\\{0\\})$. Sie liegt also dicht in $H_*$. Daher konvergieren die Projektionen:\n$$G_\\rho(\\cdot,y)\\to\\Gamma(\\cdot,y)\\quad\\text{in }H,$$\nund damit auch gleichmäßig. Mit $y=-x$ und $|x|=\\frac14$ ist $G_\\rho(x,-x)<0$ für kleines $\\rho$. Andererseits ist $G_\\rho(y,y)=\\|G_\\rho(\\cdot,y)\\|^2>0$.\n\nDass Kreisringe mit kleinem Loch ein Gegenbeispiel sind, wusste schon Hadamard 1909."
+   },
+   {
+    "id": "e",
+    "frage": "Müller betrachtet auf $A_\\rho$ gemischte Randbedingungen: innen $w=0$ und $\\nabla w=0$, außen $w=g$ und $\\Delta w=0$, dazu $\\Delta^2w=0$. Im Grenzwert $\\rho\\to0$ bleibt\n$$\\begin{aligned}\n&\\Delta^2w=0\\ \\text{ in }B\\setminus\\{0\\},\\quad w(0)=0,\\\\[2pt]\n&w=g,\\ \\Delta w=0\\ \\text{ auf }\\partial B\n\\end{aligned}$$\nmit $w\\in W^{2,2}(B)$. Finde die Lösung für $g=1+\\varepsilon x_1$. Zeige, dass sie für $\\varepsilon=0$ nicht negativ ist und für jedes $\\varepsilon>0$ das Vorzeichen wechselt. Eindeutigkeit musst du nicht zeigen.",
+    "tipp": "Suche den radialen Teil unter $|x|^2$ und $|x|^2\\log|x|$.",
+    "ergebnis": "$w(x)=|x|^2(1-\\log|x|)+\\varepsilon x_1$",
+    "loesung": "Es ist $\\Delta|x|^2=4$ und $\\Delta(|x|^2\\log|x|)=4\\log|x|+4$. Für $w$ wie im Ergebnis ist also $\\Delta w=-4\\log|x|$. Das ist außerhalb von $0$ harmonisch und auf $\\partial B$ null. Die Randwerte und $w(0)=0$ stimmen, und die zweiten Ableitungen wachsen bei $0$ nur logarithmisch.\n\nFür $\\varepsilon=0$ ist $w\\ge0$. Für $\\varepsilon>0$ und $x=(-r,0)$ ist\n$$w(x)=r\\big(r(1-\\log r)-\\varepsilon\\big),$$\nund das ist für kleines $r$ negativ. Im Punkt $(r,0)$ ist $w$ positiv.\n\nEine beliebig kleine Störung der Randwerte zerstört also die Positivität. Müller zeigt, dass das auch auf $A_\\rho$ für kleines $\\rho$ so ist ([arXiv:2612.05636](https://arxiv.org/abs/2612.05636), Theorem 1), und dass kleine Störungen senkrecht zu $x_1$ und $x_2$ harmlos sind (Theorem 2). Den Grund sieht man oben: Eine Störung $\\cos(k\\varphi)$ gibt $|x|^k\\cos(k\\varphi)$ als Beitrag, und nur für $k=1$ ist das bei $0$ größer als $|x|^2\\log\\frac1{|x|}$."
+   }
+  ]
+ },
+ {
+  "id": "vierte-ordnung-5",
+  "titel": "Ein Ersatz für den Betrag",
+  "reihe": "Vierte Ordnung ohne Maximumprinzip",
+  "nummer": 5,
+  "studium": "Forschung",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "lang",
+  "einleitung": "Bei Problemen zweiter Ordnung ersetzt man einen Minimierer $u$ durch $|u|$ und bekommt so einen positiven Minimierer. In $W^{2,2}$ geht das nicht, weil $|u|$ im Allgemeinen nicht mehr in $W^{2,2}$ liegt. Auf der Kreisscheibe gibt es einen Ersatz: die Zerlegung eines Hilbertraums nach zwei dualen Kegeln von Moreau (1962). Für Gleichungen vierter Ordnung benutzen sie Gazzola, Grunau und Squassina (2003), dort für den kritischen Exponenten in höheren Dimensionen.\n\n$B\\subset\\mathbb R^2$ ist die offene Einheitskreisscheibe. $H=W_0^{2,2}(B)$ ist ein Hilbertraum mit $\\langle u,v\\rangle=\\int_B\\Delta u\\,\\Delta v\\,dx$ und $\\|u\\|=\\|\\Delta u\\|_{L^2(B)}$. Funktionen in $H$ sind stetig, und $H\\subset L^p(B)$ ist kompakt für $1\\le p<\\infty$. Weiter sei\n$$K=\\{\\varphi\\in H:\\varphi\\ge0\\}.$$\n\nAus Aufgabe 2 darfst du benutzen: Für $\\psi\\in C_c^\\infty(B)$ mit $\\psi\\ge0$ gibt es $\\varphi\\in H$ mit $\\Delta^2\\varphi=\\psi$, und es ist\n$$\\varphi(x)\\ge\\frac{(1-|x|^2)^2}{128\\pi}\\int_B\\psi(y)(1-|y|^2)^2dy.$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $v\\in H$ mit $\\langle v,\\varphi\\rangle\\le0$ für alle $\\varphi\\in K$. Zeige\n$$v(y)\\le\\frac1{2\\pi}(1-|y|^2)^2\\int_Bv\\,dx\\le0.$$\nFolgere: Es ist $v=0$, oder $v<0$ in ganz $B$.",
+    "tipp": "Zeige zuerst $v\\le0$. Es ist $\\Delta^2(1-|x|^2)^2=64$. Zieht man von $\\varphi$ ein passendes Vielfaches von $(1-|x|^2)^2$ ab, bleibt man in $K$.",
+    "loesung": "Sei $\\psi\\in C_c^\\infty(B)$ mit $\\psi\\ge0$ und $\\varphi\\in H$ mit $\\Delta^2\\varphi=\\psi$. Dann ist $\\varphi\\in K$ und $\\int_Bv\\psi=\\langle v,\\varphi\\rangle\\le0$. Weil $\\psi$ beliebig ist, folgt $v\\le0$.\n\nSei $m=\\frac1{128\\pi}\\int_B\\psi(y)(1-|y|^2)^2dy$. Auch $\\varphi-m(1-|x|^2)^2$ liegt in $K$, also ist\n$$\\begin{aligned}\n\\int_Bv\\psi\\,dx&=\\langle v,\\varphi\\rangle\\\\[2pt]\n&\\le m\\,\\langle v,(1-|x|^2)^2\\rangle\\\\[2pt]\n&=64\\,m\\int_Bv\\,dx.\n\\end{aligned}$$\nDas gilt für alle $\\psi\\ge0$, und $\\frac{64}{128\\pi}=\\frac1{2\\pi}$. Ist $v$ nicht null, dann ist $\\int_Bv<0$, also $v<0$ in $B$."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige: Zu jedem $u\\in H$ gibt es $u_1\\in K$ und $u_2\\in H$ mit\n$$\\begin{aligned}\n&u=u_1+u_2,\\qquad\\langle u_1,u_2\\rangle=0,\\\\[2pt]\n&\\langle u_2,\\varphi\\rangle\\le0\\ \\text{ für alle }\\varphi\\in K.\n\\end{aligned}$$",
+    "tipp": "$K$ ist abgeschlossen und konvex. Nimm für $u_1$ den Punkt in $K$, der $u$ am nächsten liegt.",
+    "loesung": "Sei $u_1$ die Projektion von $u$ auf $K$ und $u_2=u-u_1$. Für $\\varphi\\in K$ und $\\tau\\ge0$ ist $u_1+\\tau\\varphi\\in K$, also\n$$\\|u_2-\\tau\\varphi\\|^2\\ge\\|u_2\\|^2.$$\nAbleiten bei $\\tau=0$ gibt $\\langle u_2,\\varphi\\rangle\\le0$. Auch $(1+\\tau)u_1$ liegt für $|\\tau|\\le1$ in $K$. Dort darf $\\tau$ beide Vorzeichen haben, also ist $\\langle u_2,u_1\\rangle=0$."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $1\\le p<\\infty$ und $u\\in H\\setminus\\{0\\}$ ein Minimierer von\n$$\\frac{\\|\\Delta u\\|_{L^2(B)}^2}{\\|u\\|_{L^p(B)}^2}.$$\nZeige $u>0$ oder $u<0$ in $B$. Benutzen darfst du: Es ist $u=u_1+u_2$ mit $u_1\\ge0$ und $\\langle u_1,u_2\\rangle=0$, und es ist $u_2=0$ oder $u_2<0$ in $B$.",
+    "tipp": "Vergleiche $u$ mit $u_1-u_2$.",
+    "loesung": "Wegen der Orthogonalität ist $\\|u_1-u_2\\|=\\|u\\|$. Wegen $u_1\\ge0\\ge u_2$ ist $|u|\\le u_1-u_2$. Diese Funktion übernimmt die Rolle von $|u|$.\n\nWären $u_1$ und $u_2$ beide nicht null, dann wäre $u_2<0$ überall und $u_1>0$ auf einer offenen Menge. Dort ist $|u_1+u_2|<u_1-u_2$, also hätte $u_1-u_2$ eine größere $L^p$-Norm bei gleicher Energie. Das ist ein Widerspruch.\n\nAlso ist $u=u_2<0$ oder $u=u_1\\ge0$. Im zweiten Fall wendet man dasselbe auf den Minimierer $-u$ an. Weil $-u\\le0$ nicht null ist, muss $-u<0$ sein."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $\\lambda_1$ der kleinste Eigenwert von $\\Delta^2$ auf $B$ mit $u=\\partial_\\nu u=0$, also\n$$\\lambda_1=\\min_{u\\in H\\setminus\\{0\\}}\\frac{\\|\\Delta u\\|_{L^2(B)}^2}{\\|u\\|_{L^2(B)}^2}.$$\nBenutze, dass jeder Minimierer in $B$ keine Nullstelle hat. Zeige, dass $\\lambda_1$ einfach ist und die Eigenfunktionen radial sind.",
+    "loesung": "Die Minimierer sind genau die Eigenfunktionen zu $\\lambda_1$. Seien $u,v$ zwei davon. Dann ist auch $v(0)u-u(0)v$ eine Eigenfunktion oder null. Sie verschwindet in $0$, also ist sie null, und $u,v$ sind linear abhängig.\n\nMit $u$ ist auch $u\\circ Q$ für jede Drehung $Q$ eine Eigenfunktion, also ein Vielfaches von $u$. Im Punkt $0$ stimmen beide überein, daher ist $u\\circ Q=u$.\n\nAuf Kreisringen mit sehr kleinem Loch ist beides falsch: Dort ist $\\lambda_1$ nicht einfach, und die Eigenfunktionen wechseln das Vorzeichen (Coffman, Duffin und Shaffer 1979)."
+   },
+   {
+    "id": "e",
+    "frage": "Sei $2<p<\\infty$ und $S=\\min_{u\\in H\\setminus\\{0\\}}\\frac{\\|\\Delta u\\|_{L^2}^2}{\\|u\\|_{L^p}^2}>0$. Sei $u\\in H$ eine schwache Lösung von\n$$\\Delta^2u=|u|^{p-2}u.$$\nZeige: Ist $u\\neq0$, dann ist $\\|\\Delta u\\|_{L^2}^2\\ge S^{\\frac p{p-2}}$. Wechselt $u$ das Vorzeichen, dann ist sogar\n$$\\|\\Delta u\\|_{L^2}^2\\ge2\\,S^{\\frac p{p-2}}.$$\nBenutzen darfst du: Es ist $u=u_1+u_2$ mit $u_1\\ge0\\ge u_2$ und $\\langle u_1,u_2\\rangle=0$.",
+    "tipp": "Teste die Gleichung mit $u_1$. Wo $u>0$ ist, ist $u\\le u_1$.",
+    "loesung": "Testen mit $u$ gibt $\\|\\Delta u\\|_{L^2}^2=\\|u\\|_{L^p}^p\\le S^{-\\frac p2}\\|\\Delta u\\|_{L^2}^p$, und daraus folgt die erste Schranke.\n\nWechselt $u$ das Vorzeichen, dann sind $u_1$ und $u_2$ nicht null. Testen mit $u_1$ gibt wegen der Orthogonalität\n$$\\|\\Delta u_1\\|_{L^2}^2=\\langle u,u_1\\rangle=\\int_B|u|^{p-2}u\\,u_1\\,dx.$$\nWo $u\\le0$ ist, ist der Integrand nicht positiv. Wo $u>0$ ist, gilt $u=u_1+u_2\\le u_1$. Also ist\n$$\\|\\Delta u_1\\|_{L^2}^2\\le\\|u_1\\|_{L^p}^p\\le S^{-\\frac p2}\\|\\Delta u_1\\|_{L^2}^p$$\nund damit $\\|\\Delta u_1\\|_{L^2}^2\\ge S^{\\frac p{p-2}}$. Genauso für $u_2$. Addieren gibt die Behauptung, weil $u_1$ und $u_2$ orthogonal sind.\n\nBei zweiter Ordnung nimmt man hier $u^+$ und $-u^-$. Die Zerlegung nach dualen Kegeln leistet dasselbe, ohne abzuschneiden."
+   }
+  ]
  }
 ]
