@@ -217,6 +217,201 @@
   ]
  },
  {
+  "id": "halbharmonisch-1",
+  "titel": "Energie und Grad",
+  "reihe": "Halbharmonische Abbildungen",
+  "nummer": 1,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "kurz",
+  "einleitung": "Diese Reihe handelt von Abbildungen $\\mathbb S^1\\to\\mathbb S^1$ mit möglichst kleiner $\\dot H^{1/2}$-Energie. Kritische Punkte heißen halbharmonisch (Da Lio und Rivière 2011). Der Zielpunkt ist der Stabilitätssatz von Deng, Sun und Wei ([arXiv:2107.08521](https://arxiv.org/abs/2107.08521)). Der zugehörige Fluss ist Thema bei Koch und Melcher ([arXiv:2504.06933](https://arxiv.org/abs/2504.06933)).\n\nFür $u:\\mathbb S^1\\to\\mathbb C$ mit $u(e^{i\\varphi})=\\sum_{k\\in\\mathbb Z}\\hat u_ke^{ik\\varphi}$ sei\n$$E(u)=\\sum_{k\\in\\mathbb Z}|k|\\,|\\hat u_k|^2.$$\n$H^{1/2}(\\mathbb S^1;\\mathbb S^1)$ besteht aus allen $u$ mit $E(u)<\\infty$ und $|u|=1$ fast überall. Ein glattes $u:\\mathbb S^1\\to\\mathbb S^1$ schreibt man als $u(e^{i\\varphi})=e^{i\\alpha(\\varphi)}$ mit glattem $\\alpha:[0,2\\pi]\\to\\mathbb R$. Der Grad ist $\\deg u=\\frac{\\alpha(2\\pi)-\\alpha(0)}{2\\pi}$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige für glattes $u:\\mathbb S^1\\to\\mathbb S^1$\n$$\\deg u=\\sum_{k\\in\\mathbb Z}k\\,|\\hat u_k|^2.$$",
+    "tipp": "Berechne $\\bar u\\,\\partial_\\varphi u$.",
+    "loesung": "Es ist $\\bar u\\,\\partial_\\varphi u=i\\alpha'$, also mit Parseval\n$$\\begin{aligned}\n\\deg u&=\\frac1{2\\pi i}\\int_0^{2\\pi}\\bar u\\,\\partial_\\varphi u\\,d\\varphi\\\\[2pt]\n&=\\sum_{k\\in\\mathbb Z}k\\,|\\hat u_k|^2.\n\\end{aligned}$$"
+   },
+   {
+    "id": "b",
+    "frage": "Benutze $\\deg u=\\sum_kk|\\hat u_k|^2$ und zeige\n$$E(u)-\\deg u=2\\sum_{k<0}|k|\\,|\\hat u_k|^2.$$\nFolgere $E(u)\\ge|\\deg u|$.",
+    "tipp": "Was ist $|k|-k$?",
+    "loesung": "$|k|-k$ ist $0$ für $k\\ge0$ und $2|k|$ für $k<0$. Das ist die Formel, und sie gibt $E(u)\\ge\\deg u$. Genauso ist $E(u)+\\deg u=2\\sum_{k>0}k|\\hat u_k|^2\\ge0$."
+   },
+   {
+    "id": "c",
+    "frage": "Für $u\\in H^{1/2}(\\mathbb S^1;\\mathbb S^1)$ definiert man $\\deg u=\\sum_kk|\\hat u_k|^2$. Zeige, dass auch das immer eine ganze Zahl ist.\n\nBenutzen darfst du: Glatte Abbildungen $\\mathbb S^1\\to\\mathbb S^1$ liegen dicht in $H^{1/2}(\\mathbb S^1;\\mathbb S^1)$.",
+    "tipp": "Zeige, dass der Grad in der $H^{1/2}$-Norm stetig ist.",
+    "loesung": "Mit Cauchy–Schwarz ist\n$$\\begin{aligned}\n&|\\deg u-\\deg v|\\\\[2pt]\n&\\ \\le\\sum_k|k|\\,|\\hat u_k-\\hat v_k|\\,\\big(|\\hat u_k|+|\\hat v_k|\\big)\\\\[2pt]\n&\\ \\le\\sqrt{E(u-v)}\\,\\big(\\sqrt{E(u)}+\\sqrt{E(v)}\\big).\n\\end{aligned}$$\nIst $u$ Grenzwert glatter $u_n$, dann ist $\\deg u$ also Grenzwert ganzer Zahlen und damit ganz.\n\nDiese Idee geht viel weiter: Brezis und Nirenberg (1995) erklären den Grad sogar für Abbildungen in VMO."
+   },
+   {
+    "id": "d",
+    "frage": "Zeige\n$$\\begin{aligned}\n&4\\pi^2\\,E(u)\\\\[2pt]\n&=\\int_0^{2\\pi}\\!\\!\\int_0^{2\\pi}\\frac{|u(e^{i\\varphi})-u(e^{i\\psi})|^2}{|e^{i\\varphi}-e^{i\\psi}|^2}\\,d\\varphi\\,d\\psi.\n\\end{aligned}$$",
+    "tipp": "Setze $\\varphi=\\psi+h$ und integriere zuerst über $\\psi$. Dann hilft $\\frac{e^{ikh}-1}{e^{ih}-1}=\\sum_{j=0}^{k-1}e^{ijh}$.",
+    "loesung": "Parseval in $\\psi$ gibt für festes $h$\n$$\\begin{aligned}\n&\\int_0^{2\\pi}|u(e^{i(\\psi+h)})-u(e^{i\\psi})|^2\\,d\\psi\\\\[2pt]\n&\\qquad=2\\pi\\sum_k|e^{ikh}-1|^2\\,|\\hat u_k|^2.\n\\end{aligned}$$\nFür $k>0$ ist nach dem Tipp und noch einmal Parseval\n$$\\int_0^{2\\pi}\\Big|\\frac{e^{ikh}-1}{e^{ih}-1}\\Big|^2dh=2\\pi k,$$\nund für $k<0$ kommt $2\\pi|k|$ heraus. Zusammen ist das Doppelintegral $4\\pi^2E(u)$."
+   }
+  ]
+ },
+ {
+  "id": "halbharmonisch-2",
+  "titel": "Wann gilt Gleichheit?",
+  "reihe": "Halbharmonische Abbildungen",
+  "nummer": 2,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "mittel",
+  "einleitung": "Für $u:\\mathbb S^1\\to\\mathbb C$ mit Fourier-Koeffizienten $\\hat u_k$ sei $E(u)=\\sum_k|k||\\hat u_k|^2$. $H^{1/2}(\\mathbb S^1;\\mathbb S^1)$ besteht aus allen $u$ mit $E(u)<\\infty$ und $|u|=1$ fast überall. Dort ist $\\deg u=\\sum_kk|\\hat u_k|^2\\in\\mathbb Z$, und es gilt\n$$E(u)-\\deg u=2\\sum_{k<0}|k|\\,|\\hat u_k|^2.$$\n\n$D$ ist die offene Einheitskreisscheibe in $\\mathbb C$. Gesucht sind alle $u$ vom Grad $1$ mit $E(u)=1$. Die Antwort steht für halbharmonische Abbildungen bei Millot und Sire (2015), für Minimierer schon bei Mironescu und Pisante (2004).",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige: $E(u)=\\deg u$ gilt genau dann, wenn $\\hat u_k=0$ für alle $k<0$ ist. Zeige, dass dann\n$$U(z)=\\sum_{k\\ge0}\\hat u_kz^k$$\nauf $D$ holomorph ist mit $|U|\\le1$, und sogar $|U|<1$, wenn $u$ nicht konstant ist.",
+    "tipp": "$U$ ist die harmonische Fortsetzung von $u$.",
+    "loesung": "Der erste Teil steht in der Formel aus der Einleitung. Weil keine negativen Frequenzen vorkommen, ist $U(re^{i\\varphi})=\\sum_k\\hat u_kr^{|k|}e^{ik\\varphi}$ das Poisson-Integral von $u$, also ein Mittelwert von Zahlen mit Betrag $1$. Daher ist $|U|\\le1$. Wird der Betrag $1$ in $D$ angenommen, dann ist $U$ nach dem Maximumprinzip konstant."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $E(u)=\\deg u=1$ und $\\hat u_0=0$. Zeige $u(z)=cz$ mit $|c|=1$.",
+    "tipp": "Vergleiche $\\sum_kk|\\hat u_k|^2$ mit $\\sum_k|\\hat u_k|^2$.",
+    "loesung": "Nur $k\\ge1$ kommt vor. Wegen $|u|=1$ ist $\\sum_{k\\ge1}|\\hat u_k|^2=1$, und $E(u)=1$ heißt $\\sum_{k\\ge1}k|\\hat u_k|^2=1$. Die Differenz ist\n$$\\sum_{k\\ge2}(k-1)|\\hat u_k|^2=0.$$\nEs bleibt nur $k=1$."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $E(u)=\\deg u=1$ und $a=\\hat u_0$. Zeige $|a|<1$ und\n$$u(z)=\\frac{cz+a}{1+\\bar a\\,cz}\\qquad\\text{mit }|c|=1.$$\n\nBenutzen darfst du: Für $|a|<1$ und $v=\\frac{u-a}{1-\\bar au}$ ist $v\\in H^{1/2}(\\mathbb S^1;\\mathbb S^1)$ und $\\deg v=\\deg u$. Außerdem gilt der Fall $a=0$: Dann ist $u(z)=cz$.",
+    "tipp": "$\\frac{U-a}{1-\\bar aU}$ ist holomorph.",
+    "loesung": "Nach (a) ist $U$ holomorph mit $|U|<1$, denn $u$ ist wegen $\\deg u=1$ nicht konstant. Also ist $|a|=|U(0)|<1$.\n\nDie Funktion $V=\\frac{U-a}{1-\\bar aU}$ ist auf $D$ holomorph, beschränkt, hat die Randwerte $v$ und erfüllt $V(0)=0$. Damit ist $\\hat v_k=0$ für alle $k\\le0$, und\n$$E(v)=\\deg v=\\deg u=1.$$\nNach dem Fall $a=0$ ist $v(z)=cz$. Auflösen nach $u$ gibt die Formel."
+   },
+   {
+    "id": "d",
+    "frage": "Sei umgekehrt $|a|<1$, $|c|=1$ und\n$$u(z)=\\frac{cz+a}{1+\\bar a\\,cz}.$$\nBestimme die Fourier-Koeffizienten und rechne $E(u)=1$ nach.",
+    "tipp": "Geometrische Reihe und $\\sum_{k\\ge1}kq^{k-1}=\\frac1{(1-q)^2}$.",
+    "ergebnis": "$\\hat u_0=a$ und $\\hat u_k=(1-|a|^2)(-\\bar a)^{k-1}c^k$ für $k\\ge1$.",
+    "loesung": "Es ist\n$$u(z)=a+\\frac{(1-|a|^2)\\,cz}{1+\\bar a\\,cz},$$\nund die geometrische Reihe gibt die Koeffizienten. Mit $q=|a|^2$ ist\n$$E(u)=(1-q)^2\\sum_{k\\ge1}k\\,q^{k-1}=1.$$\nFür Grad $d$ sind die Minimierer genau die Produkte von $d$ solchen Faktoren, die endlichen Blaschke-Produkte."
+   }
+  ]
+ },
+ {
+  "id": "halbharmonisch-3",
+  "titel": "Poisson-Fortsetzung und Möbius-Invarianz",
+  "reihe": "Halbharmonische Abbildungen",
+  "nummer": 3,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "mittel",
+  "einleitung": "Für $u:\\mathbb S^1\\to\\mathbb C$ mit Fourier-Koeffizienten $\\hat u_k$ sei $E(u)=\\sum_k|k||\\hat u_k|^2$. Ist $E(u)<\\infty$ und $|u|=1$ fast überall, dann ist $\\deg u=\\sum_kk|\\hat u_k|^2\\in\\mathbb Z$. Für glattes $u$ ist das der übliche Abbildungsgrad.\n\n$D\\subset\\mathbb C$ ist die offene Einheitskreisscheibe, und\n$$U(re^{i\\varphi})=\\sum_{k\\in\\mathbb Z}\\hat u_k\\,r^{|k|}e^{ik\\varphi}$$\nist die harmonische Fortsetzung von $u$ auf $D$, also das Poisson-Integral. Für komplexwertiges $U$ ist $|\\nabla U|^2=|\\partial_xU|^2+|\\partial_yU|^2$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige\n$$E(u)=\\frac1{2\\pi}\\int_D|\\nabla U|^2\\,dx.$$",
+    "tipp": "Polarkoordinaten, $|\\nabla U|^2=|\\partial_rU|^2+\\frac1{r^2}|\\partial_\\varphi U|^2$.",
+    "loesung": "Die Funktionen $e^{ik\\varphi}$ sind orthogonal, also\n$$\\begin{aligned}\n&\\int_D|\\nabla U|^2dx\\\\[2pt]\n&\\ =\\sum_k|\\hat u_k|^2\\,2\\pi\\int_0^12k^2r^{2|k|-2}\\,r\\,dr\\\\[2pt]\n&\\ =2\\pi\\sum_k|k|\\,|\\hat u_k|^2.\n\\end{aligned}$$"
+   },
+   {
+    "id": "b",
+    "frage": "Fasse $U$ als Abbildung $D\\to\\mathbb R^2$ auf und zeige\n$$\\deg u=\\frac1\\pi\\int_D\\det\\nabla U\\,dx.$$\nLeite daraus mit $E(u)=\\frac1{2\\pi}\\int_D|\\nabla U|^2dx$ noch einmal $E(u)\\ge|\\deg u|$ her.",
+    "tipp": "In Polarkoordinaten ist $\\det\\nabla U=\\frac1r\\operatorname{Im}\\big(\\overline{\\partial_rU}\\,\\partial_\\varphi U\\big)$.",
+    "loesung": "Wieder bleiben nur die Diagonalterme:\n$$\\begin{aligned}\n&\\int_D\\det\\nabla U\\,dx\\\\[2pt]\n&\\ =\\sum_k|\\hat u_k|^2\\,2\\pi\\int_0^1|k|k\\,r^{2|k|-1}dr\\\\[2pt]\n&\\ =\\pi\\sum_kk\\,|\\hat u_k|^2.\n\\end{aligned}$$\nAus $2|{\\det\\nabla U}|\\le|\\nabla U|^2$ folgt die Ungleichung. Gleichheit gilt genau, wenn $U$ holomorph oder antiholomorph ist."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $\\Phi(z)=c\\,\\frac{z+a}{1+\\bar az}$ mit $|a|<1$ und $|c|=1$. Zeige\n$$E(u\\circ\\Phi)=E(u),\\quad\\deg(u\\circ\\Phi)=\\deg u.$$\n\nBenutzen darfst du die Formeln\n$$\\begin{aligned}\nE(u)&=\\frac1{2\\pi}\\int_D|\\nabla U|^2\\,dx,\\\\[2pt]\n\\deg u&=\\frac1\\pi\\int_D\\det\\nabla U\\,dx.\n\\end{aligned}$$",
+    "tipp": "$\\Phi$ bildet $D$ biholomorph auf $D$ ab.",
+    "loesung": "$U\\circ\\Phi$ ist harmonisch und hat die Randwerte $u\\circ\\Phi$, ist also deren Fortsetzung. Weil $\\Phi$ konform ist, gilt\n$$|\\nabla(U\\circ\\Phi)|^2=|\\nabla U|^2\\circ\\Phi\\;\\det\\nabla\\Phi,$$\nund für die Determinante genauso. Die Substitution $y=\\Phi(x)$ gibt beide Gleichungen."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $u:\\mathbb S^1\\to\\mathbb S^1$ glatt mit $\\deg u\\neq0$. Zeige: Es gibt ein $a\\in D$, sodass $u\\circ\\Phi$ mit $\\Phi(z)=\\frac{z+a}{1+\\bar az}$ den Mittelwert $0$ hat.",
+    "tipp": "Der Mittelwert von $u\\circ\\Phi$ ist der Wert der harmonischen Fortsetzung in $0$.",
+    "loesung": "$U\\circ\\Phi$ ist die harmonische Fortsetzung von $u\\circ\\Phi$. Der Mittelwert von $u\\circ\\Phi$ ist also $U(\\Phi(0))=U(a)$. Gesucht ist eine Nullstelle von $U$.\n\nHätte $U$ in $\\overline D$ keine Nullstelle, dann wäre $\\frac U{|U|}:\\overline D\\to\\mathbb S^1$ stetig mit Randwerten $u$. Dann wäre $u$ in $\\mathbb S^1$ zusammenziehbar und $\\deg u=0$."
+   }
+  ]
+ },
+ {
+  "id": "halbharmonisch-4",
+  "titel": "Der Stabilitätssatz",
+  "reihe": "Halbharmonische Abbildungen",
+  "nummer": 4,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "lang",
+  "einleitung": "Für $u:\\mathbb S^1\\to\\mathbb C$ mit Fourier-Koeffizienten $\\hat u_k$ sei $E(u)=\\sum_k|k||\\hat u_k|^2$. Ist $E(u)<\\infty$ und $|u|=1$ fast überall, dann ist $\\deg u=\\sum_kk|\\hat u_k|^2\\in\\mathbb Z$ und $E(u)\\ge|\\deg u|$.\n\nMöbiusabbildungen sind hier die Abbildungen\n$$\\phi(z)=c\\,\\frac{z+a}{1+\\bar az},\\qquad|a|<1,\\ |c|=1.$$\nSie haben Grad $1$ und Energie $1$. Diese Aufgabe zeigt: Hat $u$ Grad $1$ und fast Energie $1$, dann liegt $u$ nahe an einer Möbiusabbildung. Der Satz stammt von Deng, Sun und Wei ([arXiv:2107.08521](https://arxiv.org/abs/2107.08521), Theorem 1.3). Das Gegenstück für $\\mathbb S^2$ ist von Bernand-Mantel, Muratov und Simon ([arXiv:1912.09854](https://arxiv.org/abs/1912.09854)).",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $w:\\mathbb S^1\\to\\mathbb S^1$ mit $\\deg w=1$, $\\hat w_0=0$ und $E(w)=1+\\delta$. Zeige\n$$\\sum_{k<0}|k||\\hat w_k|^2=\\frac\\delta2,\\qquad\\sum_{k\\ge2}k|\\hat w_k|^2\\le2\\delta.$$",
+    "tipp": "Für die zweite Ungleichung: Vergleiche $\\sum_{k>0}k|\\hat w_k|^2$ mit $\\sum_{k>0}|\\hat w_k|^2$.",
+    "loesung": "Aus $E(w)-\\deg w=2\\sum_{k<0}|k||\\hat w_k|^2$ folgt die erste Formel, und aus $E(w)+\\deg w$ genauso\n$$\\sum_{k>0}k|\\hat w_k|^2=1+\\frac\\delta2.$$\nSei $N=\\sum_{k<0}|\\hat w_k|^2\\le\\frac\\delta2$. Wegen $|w|=1$ und $\\hat w_0=0$ ist $\\sum_{k>0}|\\hat w_k|^2=1-N$. Die Differenz ist\n$$\\sum_{k\\ge2}(k-1)|\\hat w_k|^2=\\frac\\delta2+N\\le\\delta.$$\nFür $k\\ge2$ ist $k\\le2(k-1)$."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $w:\\mathbb S^1\\to\\mathbb S^1$ mit $\\deg w=1$, $\\hat w_0=0$ und $E(w)=1+\\delta$. Finde eine Konstante $C$, die nicht von $w$ abhängt, sodass es immer ein $|c|=1$ gibt mit\n$$E(w-cz)\\le C\\delta.$$\n\nBenutzen darfst du\n$$\\begin{aligned}\n&\\sum_{k<0}|k||\\hat w_k|^2=\\frac\\delta2,\\\\[2pt]\n&\\sum_{k\\ge2}(k-1)|\\hat w_k|^2\\le\\delta,\\quad\\sum_{k\\ge2}k|\\hat w_k|^2\\le2\\delta.\n\\end{aligned}$$",
+    "tipp": "Wähle $c$ in Richtung von $\\hat w_1$. Wie weit ist $|\\hat w_1|$ von $1$ entfernt?",
+    "ergebnis": "Zum Beispiel $C=4$.",
+    "loesung": "Für jedes $c$ ist\n$$\\begin{aligned}\nE(w-cz)={}&\\sum_{k\\neq0,1}|k||\\hat w_k|^2+|\\hat w_1-c|^2\\\\[2pt]\n\\le{}&\\frac52\\,\\delta+|\\hat w_1-c|^2.\n\\end{aligned}$$\nWähle $|c|=1$ mit $\\hat w_1=|\\hat w_1|c$. Aus $\\sum_k|\\hat w_k|^2=1$ folgt\n$$\\begin{aligned}\n|\\hat w_1-c|^2&=(1-|\\hat w_1|)^2\\le1-|\\hat w_1|^2\\\\[2pt]\n&=\\sum_{k\\neq0,1}|\\hat w_k|^2\\le\\frac\\delta2+\\delta.\n\\end{aligned}$$\nZusammen sind das $4\\delta$.\n\n**Zur Konstante.** Bei Deng, Sun und Wei steht im fertigen Satz $C=36$. Dieser Beweis kommt mit $C=4$ aus."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $u:\\mathbb S^1\\to\\mathbb S^1$ glatt mit $\\deg u=1$. Zeige: Es gibt eine Möbiusabbildung $\\phi$ mit\n$$E(u-\\phi)\\le C\\,\\big(E(u)-1\\big),$$\nwobei $C$ nicht von $u$ abhängt.\n\nBenutzen darfst du:\n\n- Es gibt eine Möbiusabbildung $\\Phi$, für die $u\\circ\\Phi$ Mittelwert $0$ hat.\n- $E(v\\circ\\Phi)=E(v)$ für alle $v:\\mathbb S^1\\to\\mathbb C$, und $\\deg(u\\circ\\Phi)=\\deg u$.\n- Für $\\deg w=1$ und $\\hat w_0=0$ gibt es $|c|=1$ mit $E(w-cz)\\le C(E(w)-1)$, und $C$ hängt nicht von $w$ ab.",
+    "tipp": "Setze $w=u\\circ\\Phi$ und gehe am Ende zurück.",
+    "loesung": "Für $w=u\\circ\\Phi$ ist $\\hat w_0=0$, $\\deg w=1$ und $E(w)=E(u)$. Also gibt es $c$ mit $E(w-cz)\\le C(E(u)-1)$. Mit $\\phi=c\\,\\Phi^{-1}$ ist $w-cz=(u-\\phi)\\circ\\Phi$, und die Invarianz gibt\n$$E(u-\\phi)=E(w-cz)\\le C\\,(E(u)-1).$$\nAuch $c\\,\\Phi^{-1}$ ist eine Möbiusabbildung. Es ist dasselbe $C$ wie für Mittelwert $0$, also geht $C=4$ (bei Deng, Sun und Wei $36$)."
+   },
+   {
+    "id": "d",
+    "frage": "Zeige für alle $u\\in H^{1/2}(\\mathbb S^1;\\mathbb S^1)$ mit $\\deg u=1$\n$$\\inf_\\phi E(u-\\phi)\\le C\\,\\big(E(u)-1\\big),$$\nwobei $\\phi$ über alle Möbiusabbildungen läuft und $C$ nicht von $u$ abhängt.\n\nBenutzen darfst du: Für glatte $u$ gilt das. Glatte Abbildungen liegen dicht, und $\\deg$ ist stetig in $H^{1/2}(\\mathbb S^1;\\mathbb S^1)$.",
+    "tipp": "$\\sqrt{E(\\cdot)}$ ist eine Halbnorm.",
+    "loesung": "Seien $u_n$ glatt mit $E(u_n-u)\\to0$. Der Grad ist stetig und ganzzahlig, also $\\deg u_n=1$ für große $n$. Es gibt $\\phi_n$ mit $E(u_n-\\phi_n)\\le C(E(u_n)-1)+\\frac1n$, und\n$$\\begin{aligned}\n&\\sqrt{E(u-\\phi_n)}\\\\[2pt]\n&\\ \\le\\sqrt{E(u-u_n)}\\\\[2pt]\n&\\quad\\ +\\sqrt{C(E(u_n)-1)+\\tfrac1n}.\n\\end{aligned}$$\nDie rechte Seite geht gegen $\\sqrt{C(E(u)-1)}$. Die Konstante bleibt also dieselbe."
+   },
+   {
+    "id": "e",
+    "frage": "Zeige, dass die Ungleichung $\\inf_\\phi E(u-\\phi)\\le C\\,(E(u)-1)$ für $\\deg u=1$ mit einer Konstante $C<2$ falsch ist.",
+    "tipp": "$u(e^{i\\varphi})=e^{i\\varphi}e^{i\\varepsilon\\cos2\\varphi}$. Welche Frequenzen haben Möbiusabbildungen nahe $z$ in erster Ordnung?",
+    "loesung": "Es ist\n$$u=z+\\frac{i\\varepsilon}2\\big(z^3+z^{-1}\\big)+O(\\varepsilon^2),$$\nund mit $E(u)-1=2\\sum_{k<0}|k||\\hat u_k|^2$ folgt\n$$E(u)-1=\\frac{\\varepsilon^2}2+O(\\varepsilon^3).$$\n\n**Der Abstand.** Sei $\\phi=\\frac{cz+a}{1+\\bar acz}$ mit $E(u-\\phi)\\le2\\varepsilon^2$, andere $\\phi$ sind uninteressant. Es ist $\\hat\\phi_1=(1-|a|^2)c$ und $\\hat\\phi_2=-(1-|a|^2)\\bar ac^2$. Aus $\\hat u_1=1+O(\\varepsilon^2)$ und $\\hat u_2=0$ folgt $|a|\\le C\\varepsilon$. Damit ist $\\hat\\phi_3=(1-|a|^2)\\bar a^2c^3=O(\\varepsilon^2)$, und $\\hat\\phi_{-1}=0$ gilt immer. Also ist\n$$\\begin{aligned}\nE(u-\\phi)&\\ge3\\,|\\hat u_3-\\hat\\phi_3|^2+|\\hat u_{-1}|^2\\\\[2pt]\n&=\\varepsilon^2+O(\\varepsilon^3).\n\\end{aligned}$$\nDer Quotient geht für $\\varepsilon\\to0$ gegen mindestens $2$. Mit $C=4$ aus dem Stabilitätssatz liegt die beste Konstante also zwischen $2$ und $4$."
+   }
+  ]
+ },
+ {
+  "id": "halbharmonisch-5",
+  "titel": "Bubbling und der Fluss",
+  "reihe": "Halbharmonische Abbildungen",
+  "nummer": 5,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Geometrische Flüsse",
+  "umfang": "lang",
+  "einleitung": "Für $u:\\mathbb S^1\\to\\mathbb C$ mit Fourier-Koeffizienten $\\hat u_k$ sei $E(u)=\\sum_k|k||\\hat u_k|^2$. $H^{1/2}(\\mathbb S^1;\\mathbb S^1)$ besteht aus allen $u$ mit $E(u)<\\infty$ und $|u|=1$ fast überall. Dort ist $\\deg u=\\sum_kk|\\hat u_k|^2\\in\\mathbb Z$ und $E(u)\\ge|\\deg u|$.\n\nMöbiusabbildungen sind $\\phi(z)=c\\,\\frac{z+a}{1+\\bar az}$ mit $|a|<1$, $|c|=1$. Sie haben Grad $1$ und Energie $1$, und $E(v\\circ\\phi)=E(v)$ für alle $v$. Benutzen darfst du den Stabilitätssatz: Es gibt eine Konstante $C$, sodass für alle $u$ mit $\\deg u=1$ gilt\n$$\\inf_\\phi E(u-\\phi)\\le C\\,\\big(E(u)-1\\big).$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $a_n\\in(0,1)$ mit $a_n\\to1$ und $\\phi_n(z)=\\frac{z-a_n}{1-a_nz}$. Zeige: $\\phi_n$ konvergiert schwach in $H^{1/2}$, aber nicht stark. Was passiert mit dem Grad?",
+    "tipp": "Punktweise Konvergenz für $z\\neq1$.",
+    "ergebnis": "$\\phi_n\\rightharpoonup-1$. Der Grad springt von $1$ auf $0$.",
+    "loesung": "Für $z\\neq1$ geht $\\phi_n(z)\\to\\frac{z-1}{1-z}=-1$, und $|\\phi_n|=1$. Also konvergiert $\\phi_n\\to-1$ in $L^2$. Weil $E(\\phi_n)=1$ beschränkt ist, konvergiert $\\phi_n$ auch schwach in $H^{1/2}$ gegen $-1$. Starke Konvergenz würde $E(\\phi_n)\\to E(-1)=0$ erzwingen.\n\nDie ganze Energie sammelt sich im Punkt $z=1$. Das nennt man Bubbling."
+   },
+   {
+    "id": "b",
+    "frage": "Seien $u_n\\in H^{1/2}(\\mathbb S^1;\\mathbb S^1)$ mit $\\deg u_n=1$ und $E(u_n)\\to1$. Zeige: Es gibt Möbiusabbildungen $\\Phi_n$, sodass eine Teilfolge von $u_n\\circ\\Phi_n$ stark in $H^{1/2}$ gegen eine Abbildung $cz$ plus eine Konstante konvergiert. Welche Konstante ist es?",
+    "tipp": "Wende den Stabilitätssatz an und verschiebe die fast optimale Möbiusabbildung nach $z$.",
+    "ergebnis": "Die Konstante ist $0$.",
+    "loesung": "Wähle $\\phi_n$ mit $E(u_n-\\phi_n)\\to0$ und $\\Phi_n=\\phi_n^{-1}$. Dann ist\n$$E(u_n\\circ\\Phi_n-z)=E(u_n-\\phi_n)\\to0.$$\nDie Mittelwerte von $u_n\\circ\\Phi_n$ sind beschränkt, also konvergiert eine Teilfolge gegen $z+b$ mit $b\\in\\mathbb C$. Der Grenzwert hat fast überall Betrag $1$. Aus $|z+b|=1$ für alle $z\\in\\mathbb S^1$ folgt $b=0$. Hier ist $c=1$, weil die Drehung schon in $\\phi_n$ steckt.\n\nBis auf Möbiusabbildungen sind Minimalfolgen also kompakt."
+   },
+   {
+    "id": "c",
+    "frage": "Seien $u_n,u\\in H^{1/2}(\\mathbb S^1;\\mathbb S^1)$ mit $u_n\\rightharpoonup u$ schwach in $H^{1/2}$ und $\\deg u_n=d$ für alle $n$. Zeige\n$$\\liminf_{n\\to\\infty}E(u_n)\\ge E(u)+|d-\\deg u|.$$",
+    "tipp": "Betrachte $E-\\deg$ und $E+\\deg$ getrennt.",
+    "loesung": "Die beiden Größen\n$$E(u)\\mp\\deg u=2\\sum_{\\pm k<0}|k|\\,|\\hat u_k|^2$$\nsind Quadrate von Halbnormen, also schwach unterhalbstetig. Für das obere Vorzeichen heißt das\n$$\\liminf E(u_n)-d\\ge E(u)-\\deg u,$$\nfür das untere\n$$\\liminf E(u_n)+d\\ge E(u)+\\deg u.$$\nZusammen ist das die Behauptung. Jede Einheit Grad, die verloren geht, kostet also mindestens Energie $1$."
+   },
+   {
+    "id": "d",
+    "frage": "Der halbharmonische Wärmefluss ist der $L^2$-Gradientenfluss von $E$ unter der Nebenbedingung $|u|=1$. Sei $u(t)$ für $t\\in[0,T)$ eine glatte Lösung mit $\\deg u(0)=1$. Benutzen darfst du: $E(u(t))$ fällt in $t$. Zeige:\n\n- Für alle $t<T$ ist $\\inf_\\phi E(u(t)-\\phi)\\le C(E(u(0))-1)$.\n- Ist $E(u(0))<3$ und $u(t_n)\\rightharpoonup u$ schwach in $H^{1/2}$ für eine Folge $t_n\\to T$, dann ist $\\deg u\\in\\{0,1\\}$.",
+    "tipp": "Der Grad ist stetig in $t$. Für den zweiten Punkt: $\\liminf E(u_n)\\ge E(u)+|\\deg u_n-\\deg u|$.",
+    "loesung": "Der Grad ist stetig in $t$ und ganzzahlig, also immer $1$. Der erste Punkt ist der Stabilitätssatz mit $E(u(t))\\le E(u(0))$.\n\nFür den zweiten ist\n$$\\begin{aligned}\n3>E(u(0))&\\ge\\liminf E(u(t_n))\\\\[2pt]\n&\\ge E(u)+|1-\\deg u|\\\\[2pt]\n&\\ge|\\deg u|+|1-\\deg u|.\n\\end{aligned}$$\nDie rechte Seite ist $1$ für $\\deg u\\in\\{0,1\\}$ und sonst mindestens $3$.\n\n**Was offen ist.** Ob der Fluss in endlicher Zeit überhaupt singulär werden kann, ist nicht bekannt. Sire, Wei und Zheng vermuten, dass das nur für $T=\\infty$ passiert. Für Grad $2$ ist der Stabilitätssatz in dieser Form falsch ([Deng, Sun, Wei](https://arxiv.org/abs/2107.08521), Theorem 1.4)."
+   }
+  ]
+ },
+ {
   "id": "hardy-1",
   "titel": "Hardy auf der Halbachse",
   "reihe": "Hardy-Ungleichung",
@@ -431,6 +626,358 @@
     "frage": "Sei $c>\\frac{(n-2)^2}4$ und $k\\in\\mathbb N$. Ersetze das Potential durch das beschränkte Potential $\\min\\big(\\frac{c}{|x|^2},k\\big)$ und löse auf $B_1$ mit Dirichlet-Randwerten. Zeige, dass der kleinste Eigenwert von $-\\Delta-\\min\\big(\\frac{c}{|x|^2},k\\big)$ für $k\\to\\infty$ gegen $-\\infty$ geht. Folgere: Es gibt kein $\\omega\\in\\mathbb R$, sodass für alle $k$, alle $t\\ge0$ und alle Lösungen\n$$\\|u(t)\\|_{L^2}\\le e^{\\omega t}\\,\\|u(0)\\|_{L^2}$$\ngilt.",
     "tipp": "Skaliere das $u$ aus der Einleitung so, dass sein Träger in $B_1\\setminus\\{0\\}$ liegt.",
     "loesung": "**Eigenwert.** Sei $u$ die Funktion aus der Einleitung mit $\\|u\\|_{L^2}=1$ und $u_\\lambda(x)=\\lambda^{\\frac n2}u(\\lambda x)$. Für großes $\\lambda$ liegt der Träger von $u_\\lambda$ in $B_1\\setminus\\{0\\}$, es ist $\\|u_\\lambda\\|_{L^2}=1$ und\n$$\\begin{aligned}\n&\\int|\\nabla u_\\lambda|^2\\,dx-c\\int\\frac{u_\\lambda^2}{|x|^2}\\,dx\\\\[4pt]\n&\\qquad=\\lambda^2\\Big(\\int|\\nabla u|^2\\,dx-c\\int\\frac{u^2}{|x|^2}\\,dx\\Big).\n\\end{aligned}$$\nDie Klammer ist negativ, also wird das für großes $\\lambda$ kleiner als jede vorgegebene Zahl. Bei festem $\\lambda$ ist $\\frac c{|x|^2}$ auf dem Träger von $u_\\lambda$ beschränkt. Für große $k$ ist das Minimum dort also gleich $\\frac c{|x|^2}$, und der kleinste Eigenwert ist höchstens so groß wie dieser Ausdruck.\n\n**Kein $\\omega$.** Startet man mit einer Eigenfunktion zum kleinsten Eigenwert, dann ist die Lösung diese Eigenfunktion mal $e^{-t\\cdot\\text{Eigenwert}}$. Ein $\\omega$ müsste also mindestens so groß sein wie minus der Eigenwert, und das für alle $k$."
+   }
+  ]
+ },
+ {
+  "id": "hopf-1",
+  "titel": "Die Hopf-Abbildung",
+  "reihe": "Hopf-Invariante",
+  "nummer": 1,
+  "studium": "Master",
+  "gebiet": "Geometrie und Topologie",
+  "thema": "Topologie",
+  "umfang": "kurz",
+  "einleitung": "Diese Reihe führt die Hopf-Invariante ein: eine ganze Zahl $Q$, die Abbildungen $\\mathbb S^3\\to\\mathbb S^2$ bis auf Homotopie unterscheidet. Heinz Hopf hat sie 1931 gefunden. Das war eine Überraschung, denn $\\mathbb S^3$ hat eine höhere Dimension als $\\mathbb S^2$, und trotzdem sind nicht alle Abbildungen zusammenziehbar. Mit $Q$ arbeitet danach die Reihe Hopfionen.\n\nSchreibe $\\mathbb S^3=\\{(z,w)\\in\\mathbb C^2:|z|^2+|w|^2=1\\}$ und $\\mathbb S^2\\subset\\mathbb C\\times\\mathbb R=\\mathbb R^3$. Die Hopf-Abbildung ist\n$$h(z,w)=\\big(2z\\bar w,\\ |z|^2-|w|^2\\big).$$\nDie Faser von $h$ über $p\\in\\mathbb S^2$ ist das Urbild $h^{-1}(p)$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige, dass $h$ nach $\\mathbb S^2$ abbildet und dass $h(e^{it}z,e^{it}w)=h(z,w)$ für alle $t\\in\\mathbb R$ gilt.",
+    "loesung": "Es ist\n$$\\begin{aligned}\n&|2z\\bar w|^2+\\big(|z|^2-|w|^2\\big)^2\\\\[2pt]\n&\\qquad=\\big(|z|^2+|w|^2\\big)^2=1.\n\\end{aligned}$$\nIn $z\\bar w$ und in den Beträgen hebt sich $e^{it}$ weg."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige, dass jede Faser von $h$ genau ein Kreis $\\{(e^{it}z,e^{it}w):t\\in\\mathbb R\\}$ ist.",
+    "tipp": "Welche Größen von $(z,w)$ kann man aus $h(z,w)$ ablesen?",
+    "loesung": "Sei $h(z,w)=h(z',w')$. Aus der letzten Komponente und $|z|^2+|w|^2=1$ folgt $|z|=|z'|$ und $|w|=|w'|$. Ist $z=0$ oder $w=0$, dann bleibt nur eine Phase, und die Behauptung stimmt.\n\nSonst ist $z'=e^{it}z$ und $w'=e^{is}w$. Aus $z\\bar w=z'\\bar w'$ folgt $e^{i(t-s)}=1$, also $(z',w')=e^{it}(z,w)$. Die Umkehrung steht in (a)."
+   },
+   {
+    "id": "c",
+    "frage": "Projiziere $\\mathbb S^3$ stereographisch auf $\\mathbb R^3\\cup\\{\\infty\\}$: Mit $z=x_1+ix_2$ und $w=x_3+ix_4$ geht $(z,w)$ auf $\\frac1{1-x_4}(x_1,x_2,x_3)$. Welche Kurven in $\\mathbb R^3$ sind die Fasern über $(0,0,1)$ und $(0,0,-1)$? Wie liegen sie zueinander?",
+    "ergebnis": "Der Einheitskreis in der $x_1x_2$-Ebene und die $x_3$-Achse mit $\\infty$. Sie sind einmal ineinander verschlungen.",
+    "loesung": "Über $(0,0,1)$ ist $w=0$ und $|z|=1$, also $x_3=x_4=0$. Das Bild ist der Einheitskreis in der $x_1x_2$-Ebene.\n\nÜber $(0,0,-1)$ ist $z=0$ und $w=e^{is}$. Das Bild ist $\\big(0,0,\\frac{\\cos s}{1-\\sin s}\\big)$, und das durchläuft die ganze $x_3$-Achse und $\\infty$.\n\nDie Achse geht genau einmal durch die Kreisscheibe, die vom Einheitskreis berandet wird. Man kann die Kurven in $\\mathbb S^3$ also nicht auseinanderziehen. Genau das misst $Q$."
+   }
+  ]
+ },
+ {
+  "id": "hopf-2",
+  "titel": "Das Whitehead-Integral",
+  "reihe": "Hopf-Invariante",
+  "nummer": 2,
+  "studium": "Master",
+  "gebiet": "Geometrie und Topologie",
+  "thema": "Topologie",
+  "umfang": "mittel",
+  "einleitung": "Sei $\\omega$ die Flächenform auf $\\mathbb S^2$, also $\\omega_p(v,w)=p\\cdot(v\\times w)$ und $\\int_{\\mathbb S^2}\\omega=4\\pi$. Benutzen darfst du: Auf $\\mathbb S^3$ ist jede geschlossene $1$-Form und jede geschlossene $2$-Form exakt.\n\nFür glattes $m:\\mathbb S^3\\to\\mathbb S^2$ ist $m^*\\omega$ geschlossen, also $m^*\\omega=d\\alpha$ mit einer $1$-Form $\\alpha$. Die Hopf-Invariante ist nach Whitehead (1947)\n$$Q[m]=\\frac1{16\\pi^2}\\int_{\\mathbb S^3}\\alpha\\wedge d\\alpha.$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige, dass $Q[m]$ nicht davon abhängt, welches $\\alpha$ mit $d\\alpha=m^*\\omega$ man nimmt.",
+    "tipp": "Die Differenz zweier solcher $\\alpha$ ist geschlossen.",
+    "loesung": "Ist $d\\alpha=d\\alpha'$, dann ist $\\alpha'-\\alpha=d\\psi$ für eine Funktion $\\psi$. Also ist\n$$\\begin{aligned}\n&\\alpha'\\wedge d\\alpha'-\\alpha\\wedge d\\alpha\\\\[2pt]\n&\\qquad=d\\psi\\wedge d\\alpha=d(\\psi\\,d\\alpha),\n\\end{aligned}$$\nund das Integral davon über $\\mathbb S^3$ ist nach Stokes null."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige, dass $Q$ sich unter glatten Homotopien nicht ändert.",
+    "tipp": "Fasse die Homotopie als Abbildung $M:[0,1]\\times\\mathbb S^3\\to\\mathbb S^2$ auf. Was ist $\\omega\\wedge\\omega$?",
+    "loesung": "Auch auf $[0,1]\\times\\mathbb S^3$ ist $M^*\\omega$ exakt, $M^*\\omega=d\\alpha$. Die Einschränkung von $\\alpha$ auf $\\{t\\}\\times\\mathbb S^3$ gehört zu $m_t=M(t,\\cdot)$. Stokes gibt\n$$\\begin{aligned}\n&16\\pi^2\\big(Q[m_1]-Q[m_0]\\big)\\\\[2pt]\n&\\quad=\\int_{[0,1]\\times\\mathbb S^3}d\\alpha\\wedge d\\alpha\\\\[2pt]\n&\\quad=\\int_{[0,1]\\times\\mathbb S^3}M^*(\\omega\\wedge\\omega)=0,\n\\end{aligned}$$\ndenn $\\omega\\wedge\\omega$ ist eine $4$-Form auf der zweidimensionalen $\\mathbb S^2$."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $m:\\mathbb S^3\\to\\mathbb S^2$ glatt. Zeige:\n\n- $Q[m\\circ f]=n\\,Q[m]$ für $f:\\mathbb S^3\\to\\mathbb S^3$ vom Grad $n$,\n- $Q[g\\circ m]=n^2\\,Q[m]$ für $g:\\mathbb S^2\\to\\mathbb S^2$ vom Grad $n$.",
+    "tipp": "Für den zweiten Punkt: $g^*\\omega$ und $n\\,\\omega$ haben dasselbe Integral, unterscheiden sich also um eine exakte Form.",
+    "loesung": "**Erster Punkt.** Zu $m\\circ f$ gehört $f^*\\alpha$, und $\\int f^*(\\alpha\\wedge d\\alpha)=n\\int\\alpha\\wedge d\\alpha$.\n\n**Zweiter Punkt.** Es ist $g^*\\omega=n\\,\\omega+d\\beta$ mit einer $1$-Form $\\beta$ auf $\\mathbb S^2$. Zu $g\\circ m$ gehört also $n\\,\\alpha+m^*\\beta$. Im Produkt mit der Ableitung davon steht $n^2\\,\\alpha\\wedge d\\alpha$ und dazu:\n\n- $m^*\\beta\\wedge m^*\\omega$ und $m^*\\beta\\wedge m^*d\\beta$. Beide sind null, weil sie von $3$-Formen auf $\\mathbb S^2$ kommen.\n- $\\alpha\\wedge d(m^*\\beta)$. Das ist bis auf eine exakte Form $d\\alpha\\wedge m^*\\beta=m^*(\\omega\\wedge\\beta)=0$."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $m:\\mathbb R^3\\to\\mathbb S^2$ glatt und außerhalb einer Kugel konstant. Dann gibt $m$ über die stereographische Projektion eine glatte Abbildung auf $\\mathbb S^3$. Setze\n$$F=\\begin{pmatrix}m\\cdot(\\partial_2m\\times\\partial_3m)\\\\m\\cdot(\\partial_3m\\times\\partial_1m)\\\\m\\cdot(\\partial_1m\\times\\partial_2m)\\end{pmatrix}.$$\nZeige $\\operatorname{div}F=0$ und\n$$Q[m]=\\frac1{16\\pi^2}\\int_{\\mathbb R^3}A\\cdot F\\,dx,$$\nwenn $\\alpha=A_1dx_1+A_2dx_2+A_3dx_3$ auf $\\mathbb R^3$ ist.",
+    "tipp": "Schreibe $m^*\\omega$ in den Koordinaten $dx_i\\wedge dx_j$.",
+    "loesung": "Nach Definition von $\\omega$ ist\n$$\\begin{aligned}\nm^*\\omega={}&F_1\\,dx_2\\wedge dx_3+F_2\\,dx_3\\wedge dx_1\\\\[2pt]\n&+F_3\\,dx_1\\wedge dx_2.\n\\end{aligned}$$\nDiese Form ist geschlossen, und das heißt $\\operatorname{div}F=0$. Außerdem ist $d\\alpha=m^*\\omega$ dasselbe wie $\\operatorname{rot}A=F$, und\n$$\\alpha\\wedge d\\alpha=A\\cdot F\\;dx_1\\wedge dx_2\\wedge dx_3.$$\nDer Punkt $\\infty$ ist eine Nullmenge. In dieser Form ist $Q$ eine Helizität, wie bei Vektorfeldern in der Hydrodynamik."
+   }
+  ]
+ },
+ {
+  "id": "hopf-3",
+  "titel": "Jede ganze Zahl kommt vor",
+  "reihe": "Hopf-Invariante",
+  "nummer": 3,
+  "studium": "Master",
+  "gebiet": "Geometrie und Topologie",
+  "thema": "Topologie",
+  "umfang": "mittel",
+  "einleitung": "Sei $\\omega$ die Flächenform auf $\\mathbb S^2$ mit $\\int_{\\mathbb S^2}\\omega=4\\pi$. Für $m:\\mathbb S^3\\to\\mathbb S^2$ und eine $1$-Form $\\alpha$ mit $d\\alpha=m^*\\omega$ ist\n$$Q[m]=\\frac1{16\\pi^2}\\int_{\\mathbb S^3}\\alpha\\wedge d\\alpha$$\ndie Hopf-Invariante. Sie ändert sich unter Homotopien nicht. Die Formel gilt auch für Lipschitz-Abbildungen, das darfst du benutzen.\n\nAuf $\\mathbb S^3\\subset\\mathbb C^2$ nehmen wir Koordinaten\n$$(z,w)=(\\cos s\\,e^{ia},\\ \\sin s\\,e^{ib})$$\nmit $s\\in[0,\\frac\\pi2]$ und $a,b\\in[0,2\\pi)$. Die Orientierung von $\\mathbb S^3$ als Rand der Kugel in $\\mathbb C^2$ ist $-ds\\wedge da\\wedge db$. Auf $\\mathbb S^2$ ist $\\omega=\\sin\\vartheta\\,d\\vartheta\\wedge d\\chi$ in den Koordinaten $(\\sin\\vartheta\\,e^{i\\chi},\\cos\\vartheta)$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $h(z,w)=(2z\\bar w,|z|^2-|w|^2)$ die Hopf-Abbildung. Zeige\n$$h^*\\omega=-d(\\cos2s)\\wedge(da-db)$$\nund dass $\\alpha=-(1+\\cos2s)\\,da-(1-\\cos2s)\\,db$ eine glatte $1$-Form auf ganz $\\mathbb S^3$ mit $d\\alpha=h^*\\omega$ ist.",
+    "tipp": "Wo sind $da$ und $db$ nicht definiert? Drücke $|z|^2da$ durch $z$ aus.",
+    "loesung": "Es ist $h=(\\sin2s\\,e^{i(a-b)},\\cos2s)$, also $\\vartheta=2s$ und $\\chi=a-b$. Mit $\\omega=-d(\\cos\\vartheta)\\wedge d\\chi$ folgt die erste Formel, und Ableiten von $\\alpha$ gibt $d\\alpha=h^*\\omega$.\n\n$da$ ist für $z=0$ nicht definiert und $db$ für $w=0$. Aber $1+\\cos2s=2|z|^2$, $1-\\cos2s=2|w|^2$ und $|z|^2da=\\operatorname{Im}(\\bar z\\,dz)$. Also ist\n$$\\alpha=-2\\operatorname{Im}\\big(\\bar z\\,dz+\\bar w\\,dw\\big)$$\nüberall glatt."
+   },
+   {
+    "id": "b",
+    "frage": "Berechne $Q[h]$ für die Hopf-Abbildung $h$ mit\n$$\\begin{aligned}\n\\alpha&=-(1+\\cos2s)\\,da-(1-\\cos2s)\\,db,\\\\[2pt]\nd\\alpha&=-d(\\cos2s)\\wedge(da-db).\n\\end{aligned}$$",
+    "ergebnis": "$$Q[h]=1.$$",
+    "loesung": "Ausmultiplizieren gibt\n$$\\begin{aligned}\n\\alpha\\wedge d\\alpha&=2\\,d(\\cos2s)\\wedge da\\wedge db\\\\[2pt]\n&=4\\sin2s\\;(-ds\\wedge da\\wedge db).\n\\end{aligned}$$\nDas ist positiv orientiert, und\n$$\\begin{aligned}\n\\int_{\\mathbb S^3}\\alpha\\wedge d\\alpha&=4\\pi^2\\int_0^{\\pi/2}4\\sin2s\\,ds\\\\[2pt]\n&=16\\pi^2.\n\\end{aligned}$$\nInsbesondere ist $h$ nicht zusammenziehbar."
+   },
+   {
+    "id": "c",
+    "frage": "Seien $p,q\\in\\mathbb Z$ und\n$$m_{p,q}=\\big(\\sin2s\\;e^{i(pa-qb)},\\ \\cos2s\\big).$$\nZeige, dass $m_{p,q}$ auf $\\mathbb S^3$ wohldefiniert und stetig ist, und berechne $Q[m_{p,q}]$.",
+    "tipp": "Ändere $\\alpha$ aus der Hopf-Abbildung: $p$ vor $da$ und $q$ vor $db$.",
+    "ergebnis": "$$Q[m_{p,q}]=p\\,q.$$",
+    "loesung": "$e^{ia}$ fehlt nur bei $z=0$ und $e^{ib}$ nur bei $w=0$. Dort ist $\\sin2s=0$, also ist $m_{p,q}$ stetig und sogar Lipschitz. Mit\n$$\\begin{aligned}\n\\alpha={}&-p(1+\\cos2s)\\,da\\\\[2pt]\n&-q(1-\\cos2s)\\,db\n\\end{aligned}$$\nist $d\\alpha=-d(\\cos2s)\\wedge(p\\,da-q\\,db)=m_{p,q}^*\\omega$. Beim Ausmultiplizieren kommt aus beiden Summanden der Faktor $pq$ heraus:\n$$\\alpha\\wedge d\\alpha=2pq\\;d(\\cos2s)\\wedge da\\wedge db.$$\nDer Rest ist die Rechnung für $p=q=1$."
+   },
+   {
+    "id": "d",
+    "frage": "Benutze $Q[m_{p,q}]=pq$ und folgere, dass es zu jedem $k\\in\\mathbb Z$ eine Abbildung $\\mathbb S^3\\to\\mathbb S^2$ mit $Q=k$ gibt. Schreibe außerdem $m_{n,n}$ als $g\\circ h$ mit $g:\\mathbb S^2\\to\\mathbb S^2$. Welchen Grad hat $g$, und welche allgemeine Regel für $Q[g\\circ h]$ passt dazu?",
+    "ergebnis": "$g$ hat Grad $n$, und die Regel ist $Q[g\\circ h]=(\\deg g)^2\\,Q[h]$.",
+    "loesung": "$m_{k,1}$ hat $Q=k$. Abbildungen mit verschiedenem $Q$ sind nicht homotop, es gibt also unendlich viele Homotopieklassen. Umgekehrt sind zwei Abbildungen mit gleichem $Q$ immer homotop, das heißt $\\pi_3(\\mathbb S^2)\\cong\\mathbb Z$.\n\nEs ist $m_{n,n}=g\\circ h$ mit $g(\\sin\\vartheta\\,e^{i\\chi},\\cos\\vartheta)=(\\sin\\vartheta\\,e^{in\\chi},\\cos\\vartheta)$. Diese Abbildung wickelt $\\mathbb S^2$ genau $n$-mal um die Achse, hat also Grad $n$, und $Q[m_{n,n}]=n^2$."
+   }
+  ]
+ },
+ {
+  "id": "hopf-4",
+  "titel": "Q zählt Verschlingungen",
+  "reihe": "Hopf-Invariante",
+  "nummer": 4,
+  "studium": "Master",
+  "gebiet": "Geometrie und Topologie",
+  "thema": "Topologie",
+  "umfang": "lang",
+  "einleitung": "Sei $m:\\mathbb S^3\\to\\mathbb S^2$ glatt und $\\omega$ die Flächenform auf $\\mathbb S^2$ mit $\\int_{\\mathbb S^2}\\omega=4\\pi$. Für eine $1$-Form $\\alpha$ mit $d\\alpha=m^*\\omega$ ist\n$$Q[m]=\\frac1{16\\pi^2}\\int_{\\mathbb S^3}\\alpha\\wedge d\\alpha.$$\n\nSeien $p\\neq q$ reguläre Werte von $m$. Dann sind $K_p=m^{-1}(p)$ und $K_q=m^{-1}(q)$ disjunkte Vereinigungen geschlossener Kurven, orientiert durch $m$ und die Orientierungen von $\\mathbb S^3$ und $\\mathbb S^2$. Diese Aufgabe zeigt, dass $Q[m]$ die Verschlingungszahl von $K_p$ und $K_q$ ist. So hat Hopf die Zahl 1931 eingeführt.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Seien $\\omega_1,\\omega_2$ zwei $2$-Formen auf $\\mathbb S^2$ mit Integral $4\\pi$ und $d\\alpha_1=m^*\\omega_1$. Zeige\n$$Q[m]=\\frac1{16\\pi^2}\\int_{\\mathbb S^3}\\alpha_1\\wedge m^*\\omega_2.$$",
+    "tipp": "$\\omega_i=\\omega+d\\beta_i$ mit $1$-Formen $\\beta_i$ auf $\\mathbb S^2$. Jede $3$-Form auf $\\mathbb S^2$ ist null.",
+    "loesung": "Welches $\\alpha_1$ man nimmt, ist egal, denn $\\int d\\psi\\wedge m^*\\omega_2=\\int d(\\psi\\,m^*\\omega_2)=0$. Wähle $\\alpha_1=\\alpha+m^*\\beta_1$. Dann ist\n$$\\begin{aligned}\n\\alpha_1\\wedge m^*\\omega_2={}&\\alpha\\wedge d\\alpha+\\alpha\\wedge d(m^*\\beta_2)\\\\[2pt]\n&+m^*(\\beta_1\\wedge\\omega_2).\n\\end{aligned}$$\nDer letzte Term ist null. Der mittlere ist bis auf eine exakte Form $d\\alpha\\wedge m^*\\beta_2=m^*(\\omega\\wedge\\beta_2)=0$."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $\\omega_1$ eine $2$-Form mit Integral $4\\pi$, die nahe $q$ verschwindet, und $d\\alpha_1=m^*\\omega_1$. Zeige\n$$Q[m]=\\frac1{4\\pi}\\int_{K_q}\\alpha_1.$$\n\nBenutzen darfst du $Q[m]=\\frac1{16\\pi^2}\\int\\alpha_1\\wedge m^*\\omega_2$ für jede $2$-Form $\\omega_2$ mit Integral $4\\pi$.",
+    "tipp": "Nimm $\\omega_2$ mit Träger in einer kleinen Scheibe um $q$. Darüber sieht $\\mathbb S^3$ aus wie $K_q$ mal Scheibe.",
+    "loesung": "Sei $B$ eine kleine Scheibe um $q$, auf der $\\omega_1=0$ ist, und $\\omega_2$ mit Träger in $B$. Weil $q$ regulär ist, ist $m^{-1}(B)\\cong K_q\\times B$, und Fubini gibt\n$$\\int_{\\mathbb S^3}\\alpha_1\\wedge m^*\\omega_2=\\int_{y\\in B}\\Big(\\int_{m^{-1}(y)}\\alpha_1\\Big)\\,\\omega_2.$$\nÜber $B$ ist $d\\alpha_1=m^*\\omega_1=0$. Nach Stokes ist das innere Integral also für alle $y\\in B$ gleich, und es bleibt\n$$\\int_{\\mathbb S^3}\\alpha_1\\wedge m^*\\omega_2=4\\pi\\int_{K_q}\\alpha_1.$$"
+   },
+   {
+    "id": "c",
+    "frage": "Sei $S\\subset\\mathbb S^3$ eine orientierte Fläche mit Rand $K_q$, die $K_p$ transversal schneidet. Zeige, dass $Q[m]$ die Anzahl der Schnittpunkte von $S$ mit $K_p$ ist, mit Vorzeichen gezählt.\n\nBenutzen darfst du $Q[m]=\\frac1{4\\pi}\\int_{K_q}\\alpha_1$ für jedes $\\alpha_1$ mit $d\\alpha_1=m^*\\omega_1$, wenn $\\omega_1$ Integral $4\\pi$ hat und nahe $q$ verschwindet.",
+    "tipp": "Stokes auf $S$, und dann $\\omega_1$ um $p$ konzentrieren.",
+    "loesung": "Nach Stokes ist\n$$Q[m]=\\frac1{4\\pi}\\int_{K_q}\\alpha_1=\\frac1{4\\pi}\\int_Sm^*\\omega_1.$$\nNimm $\\omega_1$ mit Träger in einer kleinen Scheibe um $p$. Die Punkte von $S\\cap K_p$ sind die Urbilder von $p$ unter $m|_S$. Weil der Schnitt transversal ist, ist $m|_S$ nahe jedem davon ein lokaler Diffeomorphismus. Jeder Schnittpunkt trägt also $\\pm4\\pi$ zum Integral bei.\n\nDie Zahl auf der rechten Seite ist genau die Verschlingungszahl von $K_p$ und $K_q$. Damit ist $Q[m]$ auch ohne Rechnung eine ganze Zahl."
+   },
+   {
+    "id": "d",
+    "frage": "Bestimme damit $|Q[h]|$ für die Hopf-Abbildung $h(z,w)=(2z\\bar w,|z|^2-|w|^2)$. Nach stereographischer Projektion auf $\\mathbb R^3\\cup\\{\\infty\\}$ ist die Faser über $(0,0,1)$ der Einheitskreis in der $x_1x_2$-Ebene und die Faser über $(0,0,-1)$ die $x_3$-Achse mit $\\infty$.",
+    "ergebnis": "$$|Q[h]|=1.$$",
+    "loesung": "Nimm als $S$ die Einheitskreisscheibe in der $x_1x_2$-Ebene. Ihr Rand ist die erste Faser, und die $x_3$-Achse schneidet sie genau einmal und senkrecht. Das passt zum Whitehead-Integral, das $Q[h]=1$ gibt."
+   }
+  ]
+ },
+ {
+  "id": "hopf-5",
+  "titel": "Viel Q kostet Energie",
+  "reihe": "Hopf-Invariante",
+  "nummer": 5,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "mittel",
+  "einleitung": "Sei $m:\\mathbb R^3\\to\\mathbb S^2$ glatt und außerhalb einer Kugel konstant. Setze\n$$F=\\begin{pmatrix}m\\cdot(\\partial_2m\\times\\partial_3m)\\\\m\\cdot(\\partial_3m\\times\\partial_1m)\\\\m\\cdot(\\partial_1m\\times\\partial_2m)\\end{pmatrix}.$$\nEs ist $\\operatorname{div}F=0$, und die Hopf-Invariante von $m$ ist die ganze Zahl\n$$Q[m]=\\frac1{16\\pi^2}\\int_{\\mathbb R^3}A\\cdot F\\,dx\\qquad\\text{mit }\\operatorname{rot}A=F.$$\n\n$\\|\\cdot\\|_p$ ist die Norm in $L^p(\\mathbb R^3)$, und $C$ steht für Konstanten, die nicht von $m$ abhängen. Ziel ist die Ungleichung von Vakulenko und Kapitanskii (1979). Sie ist der Grund, warum man Energien wie die von Faddeev und Niemi in einer Klasse mit festem $Q$ minimieren kann.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige $|F|\\le\\frac12|\\nabla m|^2$.",
+    "tipp": "$\\partial_1m,\\partial_2m,\\partial_3m$ liegen alle in der Tangentialebene an $\\mathbb S^2$ in $m$. Nimm dort eine Orthonormalbasis.",
+    "loesung": "Sei $e,f$ eine positiv orientierte Orthonormalbasis der Tangentialebene und $\\partial_im=a_ie+b_if$ mit $a,b\\in\\mathbb R^3$. Dann ist $F=a\\times b$, also\n$$\\begin{aligned}\n|F|&\\le|a||b|\\le\\frac12\\big(|a|^2+|b|^2\\big)\\\\[2pt]\n&=\\frac12|\\nabla m|^2.\n\\end{aligned}$$"
+   },
+   {
+    "id": "b",
+    "frage": "Zeige\n$$|Q[m]|\\le C\\,\\|F\\|_{6/5}\\,\\|F\\|_2.$$\n\nBenutzen darfst du: Es gibt ein $A$ mit $\\operatorname{rot}A=F$, $\\operatorname{div}A=0$ und $\\|\\nabla A\\|_2=\\|F\\|_2$. Dazu die Sobolev-Ungleichung $\\|A\\|_6\\le C\\|\\nabla A\\|_2$.",
+    "tipp": "Hölder mit $\\frac16+\\frac56=1$.",
+    "loesung": "$$\\begin{aligned}\n16\\pi^2|Q[m]|&\\le\\|A\\|_6\\,\\|F\\|_{6/5}\\\\[2pt]\n&\\le C\\,\\|F\\|_2\\,\\|F\\|_{6/5}.\n\\end{aligned}$$"
+   },
+   {
+    "id": "c",
+    "frage": "Benutze $|Q[m]|\\le C\\,\\|F\\|_{6/5}\\|F\\|_2$ und $|F|\\le\\frac12|\\nabla m|^2$ und zeige\n$$\\int_{\\mathbb R^3}|\\nabla m|^2+|F|^2\\,dx\\ \\ge\\ c\\,|Q[m]|^{3/4}$$\nmit einem $c>0$, das nicht von $m$ abhängt.",
+    "tipp": "Interpoliere $L^{6/5}$ zwischen $L^1$ und $L^2$.",
+    "loesung": "Wegen $\\frac56=\\frac23+\\frac13\\cdot\\frac12$ ist $\\|F\\|_{6/5}\\le\\|F\\|_1^{2/3}\\|F\\|_2^{1/3}$, also\n$$\\begin{aligned}\n|Q[m]|&\\le C\\,\\|F\\|_1^{2/3}\\,\\|F\\|_2^{4/3}\\\\[2pt]\n&\\le C\\Big(\\int|\\nabla m|^2\\Big)^{\\frac23}\\Big(\\int|F|^2\\Big)^{\\frac23}.\n\\end{aligned}$$\nHoch $\\frac34$ steht rechts die Wurzel aus dem Produkt der beiden Integrale, und die ist höchstens die halbe Summe."
+   },
+   {
+    "id": "d",
+    "frage": "Zeige: Für jedes $k\\in\\mathbb Z$ ist das Infimum von $\\int_{\\mathbb R^3}|\\nabla m|^2dx$ über alle $m$ mit $Q[m]=k$ gleich $0$. Was folgt daraus für die Rolle von $\\int|F|^2$ in (c)?",
+    "tipp": "Betrachte $m(\\lambda x)$.",
+    "loesung": "$x\\mapsto m(\\lambda x)$ hat für $\\lambda>0$ dasselbe $Q$, weil es zu $m$ homotop ist. Aber\n$$\\begin{aligned}\n&\\int_{\\mathbb R^3}|\\nabla(m(\\lambda x))|^2dx\\\\[2pt]\n&\\qquad=\\frac1\\lambda\\int_{\\mathbb R^3}|\\nabla m|^2dx\\to0\n\\end{aligned}$$\nfür $\\lambda\\to\\infty$. Mit dem Dirichlet-Term allein schrumpft $m$ also auf einen Punkt zusammen. Das Integral über $|F|^2$ skaliert mit $\\lambda$ und verhindert das.\n\n**Der Exponent.** $\\frac34<1$ ist kein Mangel des Beweises. Lin und Yang (2004) zeigen, dass das Minimum bei $Q=k$ auch höchstens $C|k|^{3/4}$ ist. Viel $Q$ auf einmal ist billiger als viele einzelne Stücke."
+   }
+  ]
+ },
+ {
+  "id": "hopfion-1",
+  "titel": "Energie und Skalierung",
+  "reihe": "Hopfionen",
+  "nummer": 1,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "mittel",
+  "einleitung": "Diese Reihe folgt Bacho und Melcher, *Existence and large-field asymptotics of Hopfions in a continuum model of frustrated magnets* ([arXiv:2610.13883](https://arxiv.org/abs/2610.13883)). Die Frage: Gibt es zu jeder Hopf-Invariante $Q=k$ eine Abbildung $\\mathbb R^3\\to\\mathbb S^2$ mit kleinster Energie? Was $Q$ ist, steht in der Reihe Hopf-Invariante. Hier braucht man nur, dass $Q$ ganzzahlig ist und sich unter Homotopien nicht ändert.\n\nSei $e_3=(0,0,1)$ und $\\|\\cdot\\|$ die Norm in $L^2(\\mathbb R^3)$. Zulässig sind alle $m:\\mathbb R^3\\to\\mathbb S^2$ mit $m-e_3\\in H^2(\\mathbb R^3)$. Für $H>0$ ist die Energie\n$$\\begin{aligned}\nE_H(m)=\\frac12\\Big(&\\|\\Delta m\\|^2-\\|\\nabla m\\|^2\\\\[2pt]\n&+H\\,\\|m-e_3\\|^2\\Big).\n\\end{aligned}$$",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Der Gradiententerm ist negativ. Zeige trotzdem\n$$\\begin{aligned}\nE_H(m)=\\frac12\\Big(&\\big\\|\\Delta m+\\tfrac12(m-e_3)\\big\\|^2\\\\[2pt]\n&+\\big(H-\\tfrac14\\big)\\|m-e_3\\|^2\\Big).\n\\end{aligned}$$\nFolgere für $H>\\frac14$: Es gibt $c(H)>0$ mit $E_H(m)\\ge c(H)\\big(\\|\\Delta m\\|^2+\\|m-e_3\\|^2\\big)$.",
+    "tipp": "$\\|\\nabla m\\|^2=-\\langle\\Delta m,m-e_3\\rangle$.",
+    "loesung": "Ausmultiplizieren gibt $\\|\\Delta m\\|^2+\\langle\\Delta m,m-e_3\\rangle+\\frac14\\|m-e_3\\|^2$, und der mittlere Term ist $-\\|\\nabla m\\|^2$.\n\nFür die Folgerung schreibe $x=\\|\\Delta m\\|$ und $y=\\|m-e_3\\|$. Dann ist $\\|\\nabla m\\|^2\\le xy$, also\n$$E_H(m)\\ge\\frac12\\big(x^2-xy+Hy^2\\big).$$\nDiese quadratische Form ist genau für $H>\\frac14$ positiv definit."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $0<H<\\frac14$. Zeige, dass $E_H$ nicht nach unten beschränkt ist, sogar unter Abbildungen, die sich in $e_3$ zusammenziehen lassen.",
+    "tipp": "Nimm $m=(\\varepsilon\\varphi,0,\\sqrt{1-\\varepsilon^2\\varphi^2})$ und lass $\\varphi$ mit $|\\xi|^2=\\frac12$ schwingen.",
+    "loesung": "Für $\\varphi\\in C_c^\\infty(\\mathbb R^3)$ und das $m$ aus dem Tipp ist\n$$\\begin{aligned}\nE_H(m)=\\frac{\\varepsilon^2}2\\big(&\\|\\Delta\\varphi\\|^2-\\|\\nabla\\varphi\\|^2\\\\[2pt]\n&+H\\|\\varphi\\|^2\\big)+O(\\varepsilon^4).\n\\end{aligned}$$\nAuf der Fourier-Seite steht in der Klammer der Faktor $|\\xi|^4-|\\xi|^2+H$. Bei $|\\xi|^2=\\frac12$ ist er $H-\\frac14<0$. Für $\\varphi(x)=\\eta(\\frac xR)\\cos\\frac{x_1}{\\sqrt2}$ mit $\\eta\\in C_c^\\infty(\\mathbb R^3)$, $\\eta\\neq0$, und großem $R$ ist die Klammer also negativ. Für kleines $\\varepsilon$ ist damit $E_H(m)<0$.\n\nSetzt man $N$ solche Störungen weit auseinander, ist die Energie $N$-mal so groß. Für $N\\to\\infty$ geht sie gegen $-\\infty$. Mit $\\varepsilon\\to0$ zieht sich alles auf $e_3$ zusammen."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $m_\\lambda(x)=m(\\lambda x)$. Berechne $E_H(m_\\lambda)$ und folgere: Für jeden Minimierer $m$ von $E_H$ in einer Homotopieklasse gilt\n$$\\|\\Delta m\\|^2+\\|\\nabla m\\|^2=3H\\,\\|m-e_3\\|^2.$$",
+    "tipp": "Welche Potenz von $\\lambda$ bekommt jeder Term in drei Dimensionen?",
+    "loesung": "Jede Ableitung gibt einen Faktor $\\lambda$, das Volumen $\\lambda^{-3}$. Also ist\n$$\\begin{aligned}\nE_H(m_\\lambda)=\\frac12\\Big(&\\lambda\\,\\|\\Delta m\\|^2-\\frac1\\lambda\\,\\|\\nabla m\\|^2\\\\[2pt]\n&+\\frac H{\\lambda^3}\\,\\|m-e_3\\|^2\\Big).\n\\end{aligned}$$\n$m_\\lambda$ ist zu $m$ homotop. Für einen Minimierer ist die Ableitung in $\\lambda=1$ null, und das ist die Behauptung. Dasselbe Argument von Derrick und Pohozaev zeigt bei Néel-Wänden $\\|\\theta_0'\\|=\\|\\cos\\theta_0\\|$."
+   },
+   {
+    "id": "d",
+    "frage": "Zeige für jedes zulässige $m$\n$$\\begin{aligned}\n&\\inf_{\\lambda>0}E_H(m_\\lambda)\\\\[2pt]\n&\\quad\\le\\frac23(3H)^{\\frac14}\\,\\|m-e_3\\|^{\\frac12}\\,\\|\\Delta m\\|^{\\frac32}.\n\\end{aligned}$$\nBenutzen darfst du\n$$E_H(m_\\lambda)\\le\\frac\\lambda2\\|\\Delta m\\|^2+\\frac H{2\\lambda^3}\\|m-e_3\\|^2.$$",
+    "tipp": "Minimiere die rechte Seite in $\\lambda$.",
+    "loesung": "Die rechte Seite ist minimal für $\\lambda^4=3H\\,\\frac{\\|m-e_3\\|^2}{\\|\\Delta m\\|^2}$. Dort ist der zweite Term ein Drittel des ersten, die Summe also\n$$\\begin{aligned}\n&\\frac43\\cdot\\frac\\lambda2\\,\\|\\Delta m\\|^2\\\\[2pt]\n&\\quad=\\frac23(3H)^{\\frac14}\\,\\|m-e_3\\|^{\\frac12}\\,\\|\\Delta m\\|^{\\frac32}.\n\\end{aligned}$$\nDas Produkt rechts ändert sich nicht, wenn man $m$ durch $m_\\lambda$ ersetzt."
+   }
+  ]
+ },
+ {
+  "id": "hopfion-2",
+  "titel": "Die untere Schranke",
+  "reihe": "Hopfionen",
+  "nummer": 2,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "mittel",
+  "einleitung": "Sei $e_3=(0,0,1)$ und $\\|\\cdot\\|$ die Norm in $L^2(\\mathbb R^3)$. Zulässig sind alle $m:\\mathbb R^3\\to\\mathbb S^2$ mit $m-e_3\\in H^2(\\mathbb R^3)$, und für $H>\\frac14$ ist\n$$\\begin{aligned}\nE_H(m)=\\frac12\\Big(&\\|\\Delta m\\|^2-\\|\\nabla m\\|^2\\\\[2pt]\n&+H\\,\\|m-e_3\\|^2\\Big).\n\\end{aligned}$$\n$Q[m]\\in\\mathbb Z$ ist die Hopf-Invariante, und $F$ ist das Vektorfeld mit den Komponenten $m\\cdot(\\partial_im\\times\\partial_jm)$. Benutzen darfst du aus der Reihe Hopf-Invariante\n$$\\begin{aligned}\n&|F|\\le\\frac12|\\nabla m|^2,\\\\[2pt]\n&|Q[m]|\\le C\\,\\|F\\|_{L^1}^{2/3}\\,\\|F\\|_{L^2}^{4/3}.\n\\end{aligned}$$\n$C$ und $c$ sind positive Konstanten, die nicht von $m$ und $H$ abhängen.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige\n$$\\begin{aligned}\n\\|\\nabla m\\|^2&\\le\\|m-e_3\\|\\,\\|\\Delta m\\|,\\\\[2pt]\n|F|&\\le\\frac12|\\Delta m|.\n\\end{aligned}$$",
+    "tipp": "Leite $|m|^2=1$ zweimal ab.",
+    "loesung": "Die erste Ungleichung ist partielle Integration, $\\|\\nabla m\\|^2=-\\langle m-e_3,\\Delta m\\rangle$, und Cauchy–Schwarz.\n\nAus $|m|^2=1$ folgt $m\\cdot\\Delta m=-|\\nabla m|^2$, also $|\\nabla m|^2\\le|\\Delta m|$. Mit $|F|\\le\\frac12|\\nabla m|^2$ ist das die zweite."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige\n$$|Q[m]|^{3/4}\\le C\\,\\|m-e_3\\|^{\\frac12}\\,\\|\\Delta m\\|^{\\frac32}.$$\nBenutzen darfst du $\\|\\nabla m\\|^2\\le\\|m-e_3\\|\\|\\Delta m\\|$ und $|F|\\le\\frac12|\\Delta m|$.",
+    "tipp": "Schätze $\\|F\\|_{L^1}$ mit $\\nabla m$ ab und $\\|F\\|_{L^2}$ mit $\\Delta m$.",
+    "loesung": "Es ist $\\|F\\|_{L^1}\\le\\frac12\\|\\nabla m\\|^2$ und $\\|F\\|_{L^2}\\le\\frac12\\|\\Delta m\\|$, also\n$$|Q[m]|\\le C\\big(\\|\\nabla m\\|\\,\\|\\Delta m\\|\\big)^{4/3}.$$\nHoch $\\frac34$ und mit $\\|\\nabla m\\|\\le\\|m-e_3\\|^{1/2}\\|\\Delta m\\|^{1/2}$ folgt die Behauptung.\n\nDie rechte Seite ist skalierungsinvariant, wie es sein muss, weil $Q$ es auch ist."
+   },
+   {
+    "id": "c",
+    "frage": "Sei $H\\ge1$. Zeige\n$$E_H(m)\\ge c\\,H^{\\frac14}\\,|Q[m]|^{\\frac34}.$$\nBenutzen darfst du\n$$\\begin{aligned}\n&\\|\\nabla m\\|^2\\le\\|m-e_3\\|\\,\\|\\Delta m\\|,\\\\[2pt]\n&|Q[m]|^{3/4}\\le C\\,\\|m-e_3\\|^{\\frac12}\\,\\|\\Delta m\\|^{\\frac32}.\n\\end{aligned}$$",
+    "tipp": "Gewichtete Ungleichung zwischen arithmetischem und geometrischem Mittel, $\\frac34a+\\frac14b\\ge a^{3/4}b^{1/4}$.",
+    "loesung": "Mit $x=\\|\\Delta m\\|$ und $y=\\|m-e_3\\|$ ist wegen $xy\\le\\frac12x^2+\\frac12y^2$ und $H\\ge1$\n$$\\begin{aligned}\nE_H(m)&\\ge\\frac12\\big(x^2-xy+Hy^2\\big)\\\\[2pt]\n&\\ge\\frac14\\big(x^2+Hy^2\\big)\\\\[2pt]\n&\\ge\\frac14H^{\\frac14}\\,x^{\\frac32}y^{\\frac12}.\n\\end{aligned}$$\nFür festes $H\\in(\\frac14,1)$ geht es genauso, nur mit einer Konstante, die von $H$ abhängt. Eine explizite Konstante hat Harland (2014)."
+   },
+   {
+    "id": "d",
+    "frage": "Sei $I_1(H)$ das Infimum von $E_H$ über alle zulässigen $m$ mit $Q[m]=1$. Zeige, dass es $0<c\\le C$ gibt, sodass für alle $H\\ge1$ gilt\n$$c\\,H^{\\frac14}\\le I_1(H)\\le C\\,H^{\\frac14}.$$\nBenutzen darfst du $E_H(m)\\ge cH^{\\frac14}|Q[m]|^{\\frac34}$ und für $m_\\lambda(x)=m(\\lambda x)$\n$$\\begin{aligned}\n&\\inf_{\\lambda>0}E_H(m_\\lambda)\\\\[2pt]\n&\\quad\\le\\frac23(3H)^{\\frac14}\\,\\|m-e_3\\|^{\\frac12}\\,\\|\\Delta m\\|^{\\frac32}.\n\\end{aligned}$$",
+    "tipp": "Für die obere Schranke reicht ein festes $m$.",
+    "loesung": "Die untere Schranke ist die Ungleichung mit $Q=1$. Für die obere nimm irgendein zulässiges $m$ mit $Q[m]=1$, zum Beispiel eine geglättete Hopf-Abbildung. Alle $m_\\lambda$ haben auch $Q=1$, und rechts steht eine feste Zahl mal $H^{1/4}$.\n\nBacho und Melcher zeigen mehr: Minimierer konzentrieren sich für $H\\to\\infty$ auf der Länge $H^{-1/4}$ und konvergieren nach Reskalierung (Theorem 2)."
+   }
+  ]
+ },
+ {
+  "id": "hopfion-3",
+  "titel": "Die obere Schranke",
+  "reihe": "Hopfionen",
+  "nummer": 3,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "lang",
+  "einleitung": "Sei $e_3=(0,0,1)$, $\\|\\cdot\\|$ die Norm in $L^2(\\mathbb R^3)$ und $H>\\frac14$ fest. Zulässig sind alle $m:\\mathbb R^3\\to\\mathbb S^2$ mit $m-e_3\\in H^2(\\mathbb R^3)$, und\n$$\\begin{aligned}\nE_H(m)=\\frac12\\Big(&\\|\\Delta m\\|^2-\\|\\nabla m\\|^2\\\\[2pt]\n&+H\\,\\|m-e_3\\|^2\\Big).\n\\end{aligned}$$\nSei $I_k$ das Infimum von $E_H$ über alle zulässigen $m$ mit Hopf-Invariante $Q[m]=k$. Diese Aufgabe zeigt $I_k\\le C|k|^{3/4}$. Die Idee stammt von Lin und Yang (2004). Benutzen darfst du:\n\n- Um $I_k$ zu berechnen, reichen glatte $m$, die außerhalb einer Kugel gleich $e_3$ sind.\n- Für $g:\\mathbb S^2\\to\\mathbb S^2$ vom Grad $n$ ist $Q[g\\circ m]=n^2Q[m]$.\n- Sind $m$ und $m'$ außerhalb disjunkter Kugeln gleich $e_3$, dann hat die zusammengesetzte Abbildung die Hopf-Invariante $Q[m]+Q[m']$.\n\n$C$ hängt nicht von $n$ und $k$ ab.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Konstruiere für jedes $n\\in\\mathbb N$ eine glatte Abbildung $g_n:\\mathbb S^2\\to\\mathbb S^2$ vom Grad $n$, die nahe $e_3$ konstant gleich $e_3$ ist und\n$$|\\nabla g_n|\\le C\\sqrt n,\\qquad|\\nabla^2g_n|\\le Cn$$\nerfüllt.",
+    "tipp": "Wie viele disjunkte Scheiben vom Radius $r$ passen auf $\\mathbb S^2$?",
+    "loesung": "Außerhalb einer Umgebung von $e_3$ passen $n$ disjunkte Scheiben vom Radius $\\frac c{\\sqrt n}$ auf $\\mathbb S^2$, denn ihre Gesamtfläche ist von der Ordnung $c^2$.\n\nSei $\\psi:\\mathbb R^2\\to\\mathbb S^2$ glatt mit Grad $1$ und $\\psi=e_3$ außerhalb der Einheitskugel. Setze $g_n$ auf jede Scheibe als verkleinerte Kopie von $\\psi$ und sonst gleich $e_3$. Jede Kopie trägt Grad $1$ bei, und jede Ableitung kostet einen Faktor $\\frac{\\sqrt n}c$."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $g_n:\\mathbb S^2\\to\\mathbb S^2$ glatt vom Grad $n$ mit $g_n=e_3$ nahe $e_3$, $|\\nabla g_n|\\le C\\sqrt n$ und $|\\nabla^2g_n|\\le Cn$. Sei $m$ glatt mit $Q[m]=1$ und $m=e_3$ außerhalb einer Kugel. Zeige für\n$$m_n(x)=g_n\\big(m(x/\\sqrt n)\\big),$$\ndass $Q[m_n]=n^2$ und $E_H(m_n)\\le Cn^{3/2}$ ist. Folgere $I_{n^2}\\le C(n^2)^{3/4}$.",
+    "tipp": "Zeige, dass alle Ableitungen von $m_n$ bis zur zweiten Ordnung beschränkt sind. Wie groß ist die Menge $\\{m_n\\neq e_3\\}$?",
+    "loesung": "Strecken ändert $Q$ nicht, also ist $Q[m_n]=n^2$. Mit der Kettenregel ist\n$$\\begin{aligned}\n|\\nabla m_n|&\\le C\\sqrt n\\cdot\\frac1{\\sqrt n}\\le C,\\\\[2pt]\n|\\nabla^2m_n|&\\le Cn\\cdot\\frac1n+C\\sqrt n\\cdot\\frac1n\\le C.\n\\end{aligned}$$\nAußerhalb einer Kugel vom Radius $C\\sqrt n$ ist $m_n=e_3$. Diese Kugel hat Volumen $Cn^{3/2}$, und die Energiedichte ist beschränkt. Also ist $E_H(m_n)\\le Cn^{3/2}=C(n^2)^{3/4}$."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige $I_{k+l}\\le I_k+I_l$ für alle $k,l\\in\\mathbb Z$ und $I_{-k}=I_k$.",
+    "tipp": "Für die zweite Aussage: $x\\mapsto m(-x)$.",
+    "loesung": "Nimm glatte Abbildungen mit $Q=k$ und $Q=l$, deren Energie höchstens $\\varepsilon$ über $I_k$ und $I_l$ liegt und die außerhalb von Kugeln gleich $e_3$ sind. Verschiebe sie, bis die Kugeln disjunkt sind, und setze sie zusammen. Die Energien und die Hopf-Invarianten addieren sich.\n\nDie Spiegelung $x\\mapsto-x$ kehrt in $\\mathbb R^3$ die Orientierung um. Sie ändert die Energie nicht und macht aus $Q$ das Negative."
+   },
+   {
+    "id": "d",
+    "frage": "Benutze $I_{n^2}\\le Cn^{3/2}$, $I_{k+l}\\le I_k+I_l$ und $I_{-k}=I_k$ und zeige\n$$I_k\\le C|k|^{3/4}\\qquad\\text{für alle }k\\neq0.$$",
+    "tipp": "Liegt $k$ zwischen $n^2$ und $(n+1)^2$, wie groß ist dann der Rest $k-n^2$?",
+    "loesung": "Es reicht $k>0$. Wähle $n\\ge1$ mit $n^2\\le k<(n+1)^2$. Der Rest ist höchstens $2n$, also\n$$\\begin{aligned}\nI_k&\\le I_{n^2}+(k-n^2)\\,I_1\\\\[2pt]\n&\\le Cn^{3/2}+2n\\,I_1\\\\[2pt]\n&\\le C'n^{3/2}\\le C'k^{3/4}.\n\\end{aligned}$$\nZusammen mit der unteren Schranke wächst $I_k$ genau wie $|k|^{3/4}$, also langsamer als linear."
+   }
+  ]
+ },
+ {
+  "id": "hopfion-4",
+  "titel": "Wann zerfällt eine Minimalfolge?",
+  "reihe": "Hopfionen",
+  "nummer": 4,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "mittel",
+  "einleitung": "Sei $e_3=(0,0,1)$ und $H>\\frac14$ fest. Zulässig sind alle $m:\\mathbb R^3\\to\\mathbb S^2$ mit $m-e_3\\in H^2(\\mathbb R^3)$. Mit der Norm in $L^2(\\mathbb R^3)$ ist\n$$\\begin{aligned}\nE_H(m)=\\frac12\\Big(&\\|\\Delta m\\|^2-\\|\\nabla m\\|^2\\\\[2pt]\n&+H\\,\\|m-e_3\\|^2\\Big),\n\\end{aligned}$$\nund $I_k$ ist das Infimum von $E_H$ über alle zulässigen $m$ mit Hopf-Invariante $Q[m]=k$. Benutzen darfst du mit Konstanten $c,C>0$:\n\n- $E_H(m)\\ge c\\,\\|m-e_3\\|_{H^2}^2$ und $E_H(m)\\ge c\\,|Q[m]|^{3/4}$.\n- $I_k\\le C|k|^{3/4}$ und $I_{k+l}\\le I_k+I_l$.\n- **Der Existenzsatz** (Bacho und Melcher, Proposition 1): Ist $I_k<I_l+I_{k-l}$ für alle $l\\in\\mathbb Z\\setminus\\{0,k\\}$, dann gibt es einen Minimierer zu $I_k$.\n\nDer Existenzsatz beruht auf dem Konzentrations-Kompaktheits-Prinzip von Lions (1984).",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $I_k=I_l+I_{k-l}$ für ein $l\\in\\mathbb Z\\setminus\\{0,k\\}$. Konstruiere eine Minimalfolge für $I_k$, die auch nach Verschiebungen keine stark in $H^2$ konvergente Teilfolge hat.\n\nBenutzen darfst du: Für $I_l$ und $I_{k-l}$ gibt es Minimalfolgen aus glatten Abbildungen, die jeweils außerhalb einer Kugel gleich $e_3$ sind.",
+    "tipp": "Setze zwei Abbildungen in wachsendem Abstand zusammen.",
+    "loesung": "Setze das $n$-te Glied der beiden Minimalfolgen so zusammen, dass die Kugeln Abstand mindestens $n$ haben. Das Ergebnis $m_n$ hat $Q=k$, und die Energie geht gegen $I_l+I_{k-l}=I_k$.\n\nAngenommen, $m_n(\\cdot+y_n)$ konvergiert für eine Teilfolge stark. Dann liegt bis auf einen beliebig kleinen Rest die ganze $H^2$-Norm von $m_n-e_3$ in einer Kugel mit festem Radius $R$ um $y_n$. Für $n>2R$ trifft diese Kugel nur eines der beiden Stücke. Das andere hätte also beliebig kleine $H^2$-Norm und damit beliebig kleine Energie. Aber beide Stücke haben $Q\\neq0$ und damit Energie mindestens $c$."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige: Es gibt ein $k_0\\neq0$ mit $I_{k_0}\\le I_k$ für alle $k\\neq0$, und zu $I_{k_0}$ gibt es einen Minimierer.",
+    "tipp": "$c|k|^{3/4}\\le I_k$ geht gegen unendlich. Danach der Existenzsatz.",
+    "loesung": "Wegen $I_k\\ge c|k|^{3/4}$ ist $I_k>I_1$ für große $|k|$. Das Minimum läuft also nur über endlich viele $k$ und wird bei einem $k_0$ angenommen. Es ist $I_{k_0}\\ge c>0$. Für $l\\neq0,k_0$ sind $l$ und $k_0-l$ nicht null, also\n$$I_{k_0}<2I_{k_0}\\le I_l+I_{k_0-l}.$$\nDer Existenzsatz gibt den Minimierer."
+   },
+   {
+    "id": "c",
+    "frage": "Zum Verständnis zwei erfundene Folgen: Für welche $k\\neq0$ ist $I_k<I_l+I_{k-l}$ für alle $l\\in\\mathbb Z\\setminus\\{0,k\\}$ erfüllt, wenn\n\n- $I_k=|k|^{3/4}$ für alle $k$ ist,\n- $I_k=|k|$ für alle $k$ ist?",
+    "ergebnis": "Im ersten Fall für alle $k\\neq0$, im zweiten nur für $k=\\pm1$.",
+    "loesung": "**Erster Fall.** $t\\mapsto t^{3/4}$ wächst, und für $s,t>0$ ist $(s+t)^{3/4}<s^{3/4}+t^{3/4}$. Mit $|k|\\le|l|+|k-l|$ folgt\n$$\\begin{aligned}\n|k|^{3/4}&\\le(|l|+|k-l|)^{3/4}\\\\[2pt]\n&<|l|^{3/4}+|k-l|^{3/4}.\n\\end{aligned}$$\n\n**Zweiter Fall.** Für $k\\ge2$ gibt $l=1$ Gleichheit, für $k\\le-2$ genauso $l=-1$. Für $k=1$ ist $l\\ge2$ oder $l\\le-1$, und dann ist $|l|+|1-l|\\ge3>1$.\n\nBekannt ist nur, dass $I_k$ zwischen $c|k|^{3/4}$ und $C|k|^{3/4}$ liegt. Das reicht nicht für jedes einzelne $k$, aber für unendlich viele."
+   }
+  ]
+ },
+ {
+  "id": "hopfion-5",
+  "titel": "Unendlich viele Hopfionen",
+  "reihe": "Hopfionen",
+  "nummer": 5,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "mittel",
+  "einleitung": "Für $k\\in\\mathbb Z$ sei $I_k$ das Infimum der Energie über alle Abbildungen $\\mathbb R^3\\to\\mathbb S^2$ mit Hopf-Invariante $k$ im Modell von Bacho und Melcher ([arXiv:2610.13883](https://arxiv.org/abs/2610.13883)), bei festem $H>\\frac14$. Für diese Aufgabe braucht man nur zwei Dinge. Es gibt $c,C>0$ mit\n$$c\\,|k|^{3/4}\\le I_k\\le C\\,|k|^{3/4}$$\nfür alle $k\\neq0$, und es gilt der Existenzsatz: Zu jedem $k$ in\n$$\\begin{aligned}\n\\Sigma=\\big\\{k\\neq0:\\ &I_k<I_l+I_{k-l}\\\\[2pt]\n&\\text{für alle }l\\in\\mathbb Z\\setminus\\{0,k\\}\\big\\}\n\\end{aligned}$$\ngibt es eine Abbildung mit $Q=k$ und Energie $I_k$, ein *Hopfion*.\n\nDas Argument geht auf Lin und Yang (2004) zurück und benutzt keine Analysis mehr.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige: Jedes $k\\neq0$ ist eine Summe $k=d_1+\\dots+d_J$ mit $d_1,\\dots,d_J\\in\\Sigma$ und\n$$I_k\\ge I_{d_1}+\\dots+I_{d_J}.$$",
+    "tipp": "Ist $k\\notin\\Sigma$, dann zerlege $k$. Warum hört das Verfahren auf?",
+    "loesung": "Ist $k\\in\\Sigma$, dann ist $J=1$. Sonst gibt es $l\\neq0,k$ mit $I_k\\ge I_l+I_{k-l}$. Ersetze $k$ durch die Summanden $l$ und $k-l$ und mache mit jedem Summanden, der nicht in $\\Sigma$ liegt, genauso weiter. Alle Summanden bleiben ungleich null.\n\nIn jedem Schritt wächst die Zahl der Summanden um eins. Hat man $J$ Summanden, dann ist $I_k\\ge I_{d_1}+\\dots+I_{d_J}\\ge cJ$, also $J\\le\\frac{I_k}c$. Das Verfahren endet daher nach endlich vielen Schritten, und dann liegen alle Summanden in $\\Sigma$."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige, dass $\\Sigma$ unendlich ist. Folgere: Für unendlich viele $k$ gibt es ein Hopfion mit $Q=k$.\n\nBenutzen darfst du: Jedes $k\\neq0$ ist eine Summe von $d_1,\\dots,d_J\\in\\Sigma$ mit $I_k\\ge I_{d_1}+\\dots+I_{d_J}$.",
+    "tipp": "Angenommen, $|d|\\le K$ für alle $d\\in\\Sigma$. Vergleiche $|k|$ mit $I_k$.",
+    "loesung": "Angenommen, $\\Sigma$ ist endlich und $K$ ist das Maximum von $|d|$ über $d\\in\\Sigma$. Für jedes $k\\neq0$ ist dann\n$$\\begin{aligned}\n|k|&\\le\\sum_{i=1}^J|d_i|\\le KJ,\\\\[2pt]\ncJ&\\le I_k\\le C|k|^{3/4}.\n\\end{aligned}$$\nZusammen ist $|k|\\le\\frac{KC}c|k|^{3/4}$, und das ist für große $|k|$ falsch. Also ist $\\Sigma$ unendlich, und der Existenzsatz gibt die Hopfionen."
+   },
+   {
+    "id": "c",
+    "frage": "Welche Eigenschaften von $I_k$ hat der Beweis wirklich benutzt? Zeige, dass statt der beiden Schranken mit $|k|^{3/4}$ schon reicht:\n$$\\inf_{k\\neq0}I_k>0\\quad\\text{und}\\quad\\frac{I_k}{|k|}\\to0\\ \\text{ für }|k|\\to\\infty.$$\nZeige mit einem Beispiel, dass die zweite Bedingung nicht wegfallen darf.",
+    "tipp": "Für das Beispiel: Wann lohnt sich Zerlegen immer?",
+    "loesung": "Sei $c=\\inf_{k\\neq0}I_k>0$. Die Zerlegung in (a) braucht nur $I_d\\ge c$. Wäre $|d|\\le K$ für alle $d\\in\\Sigma$, dann wäre wieder $|k|\\le KJ\\le\\frac Kc\\,I_k$ für alle $k\\neq0$, und das widerspricht $\\frac{I_k}{|k|}\\to0$.\n\nFür $I_k=|k|$ ist $\\Sigma=\\{-1,1\\}$, denn für $|k|\\ge2$ kann man ohne Verlust eine $\\pm1$ abspalten.\n\n**Was offen bleibt.** Das Argument sagt nicht, welche $k$ in $\\Sigma$ liegen. Für $k=\\pm1$ zeigen Bacho und Melcher die Existenz für große $H$ (Theorem 1), mit einer konkreten Vergleichsabbildung aus der Hopf-Abbildung."
    }
   ]
  },
