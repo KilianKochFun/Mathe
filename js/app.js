@@ -1,6 +1,7 @@
-// Seiten: #/ Übersicht · #/a/<id> Aufgabe · #/lernen Karteikarten · #/ueben frei üben · #/konto
+// Seiten: #/ Übersicht · #/g/<gebiet>/<thema> Übersicht dazu · #/a/<id> Aufgabe · #/lernen Karteikarten · #/ueben frei üben · #/konto
 import { html as text } from './text.js';
-import { GEBIETE, STUDIUM } from './gebiete.js';
+import { STUDIUM } from './gebiete.js';
+import { reihen, auswahl, gebiete, themen, adresse, ausAdresse, kurz } from './reihen.js';
 import { hole, aendere } from './speicher.js';
 import { kartenAus } from './stand.js';
 import { bewerte, neueKarte, kartenVon, faellige } from './karten.js';
@@ -11,7 +12,9 @@ const t = md => text(md, window.katex);
 const zeile = md => t(md).replace(/^<p>|<\/p>$/g, '');
 const heute = () => Date.now();
 let aufgaben = [];
-let studium = 'Alle';
+let wahl = {};           // Gebiet, Thema und Studium der Übersicht
+const offen = new Set(); // aufgeklappte Reihen
+let zurueck = '#/';      // wohin „← Übersicht“ führt
 let tasten = null;   // Pedale der aktuellen Seite: { a, b, c }
 let neuerStand = null;   // was die Seite tut, wenn der Abgleich fertig ist
 
@@ -34,31 +37,57 @@ function uebersicht() {
   neuerStand = uebersicht;
   const stand = hole(), karten = kartenAus(stand), k = konto();
   const imStapel = Object.keys(karten).length, dran = faellige(karten, heute()).length;
-  const liste = aufgaben.filter(a => studium === 'Alle' || a.studium === studium);
-  const gebiete = Object.entries(GEBIETE).map(([gebiet, themen]) => {
-    const bloecke = themen.map(thema => {
-      const l = liste.filter(a => a.gebiet === gebiet && a.thema === thema);
-      if (!l.length) return '';
-      const reihen = [...new Set(l.map(a => a.reihe || ''))];
-      return `<h3>${thema}</h3>${reihen.map(r => `<div class="kachel liste">${r ? `<div class="reihe">${r}</div>` : ''}${
-        l.filter(a => (a.reihe || '') === r).sort((x, y) => x.nummer - y.nummer).map(a => {
-          const n = kartenVon(a).filter(k => stand[k]?.geloest).length;
-          return `<a class="eintrag" href="#/a/${a.id}"><span class="nr">${a.nummer || ''}</span><span class="titel">${zeile(a.titel)}</span>
-            <span class="leise">${a.studium} · ${a.umfang}</span><span class="stand${n === a.teile.length ? ' fertig' : ''}">${n} / ${a.teile.length}</span></a>`;
-        }).join('')}</div>`).join('')}`;
-    }).join('');
-    return bloecke ? `<section><h2>${gebiet}</h2>${bloecke}</section>` : '';
-  }).join('');
+  const alle = reihen(aufgaben), liste = auswahl(alle, wahl), { gebiet, thema } = wahl;
+  const knopf = (name, g, th, an, n) => `<a href="${adresse(g, th)}"${an ? ' aria-current="true"' : ''}>${name}${n ? ` <span class="zahl">${n}</span>` : ''}</a>`;
+  const unter = gebiet ? themen(alle, gebiet) : [];
+  const eintrag = a => {
+    const n = kartenVon(a).filter(k => stand[k]?.geloest).length;
+    return `<a class="eintrag" href="#/a/${a.id}"><span class="nr">${a.nummer || ''}</span><span class="titel">${zeile(a.titel)}</span>
+      <span class="leise">${a.studium} · ${a.umfang}</span><span class="stand${n === a.teile.length ? ' fertig' : ''}">${n} / ${a.teile.length}</span></a>`;
+  };
+  const reihe = r => {
+    const teile = r.aufgaben.flatMap(kartenVon), n = teile.filter(k => stand[k]?.geloest).length, auf = offen.has(r.id);
+    return `<section class="kachel liste" data-r="${r.id}">
+      <h2><button class="reihe" data-reihe="${r.id}" aria-expanded="${auf}"><span class="name">${zeile(r.name)}</span>
+        <span class="leise">${thema ? '' : `${r.thema} · `}${r.aufgaben.length}\u00a0${r.aufgaben.length === 1 ? 'Aufgabe' : 'Aufgaben'} · ${r.studium.join(', ')}</span>
+        <span class="stand${n === teile.length ? ' fertig' : ''}">${n} / ${teile.length}</span></button></h2>
+      <div data-inhalt="${r.id}"${auf ? '' : ' hidden'}>${r.aufgaben.map(eintrag).join('')}</div></section>`;
+  };
   app.innerHTML = `
     <div class="kopf"><h1>Matheaufgaben</h1><a class="knopf klein" href="#/konto">${k ? 'Konto' : 'Anmelden'}</a></div>
     <section class="kachel stapel">
-      <div><b>Karteikarten</b><div class="leise">${imStapel ? `${dran} von ${imStapel} heute dran` : 'Noch keine. In jeder Aufgabe gibt es dafür einen Knopf.'}</div></div>
+      <div><b>Karteikarten</b><div class="leise">${imStapel ? `${dran} von ${imStapel} heute dran` : 'Noch keine. Knopf dafür in jeder Aufgabe.'}</div></div>
       ${imStapel ? `<div class="knoepfe"><a class="knopf" href="#/ueben">Alle üben</a><a class="knopf haupt${dran ? '' : ' aus'}" ${dran ? 'href="#/lernen"' : 'aria-disabled="true"'}>Lernen</a></div>` : ''}
     </section>
-    <div class="wahl" role="group" aria-label="Studium">${['Alle', ...STUDIUM].map(s => `<button data-studium="${s}" aria-pressed="${s === studium}">${s}</button>`).join('')}</div>
-    ${gebiete || '<p class="leise">Hier gibt es noch keine Aufgaben.</p>'}
+    <nav class="gebiete" aria-label="Gebiet">${knopf('Alle', '', '', !gebiet, alle.length)}${gebiete(alle).map(g => knopf(g, g, '', g === gebiet, auswahl(alle, { gebiet: g }).length)).join('')}</nav>
+    ${unter.length > 1 ? `<nav class="themen" aria-label="Thema">${knopf('Alle', gebiet, '', !thema)}${unter.map(x => knopf(x, gebiet, x, x === thema, auswahl(alle, { gebiet, thema: x }).length)).join('')}</nav>` : ''}
+    <div class="zeile"><span class="leise">${liste.length} ${liste.length === 1 ? 'Reihe' : 'Reihen'}</span>
+      <label class="leise">Studium <select data-studium>${['Alle', ...STUDIUM].map(s => `<option${s === (wahl.studium || 'Alle') ? ' selected' : ''}>${s}</option>`).join('')}</select></label></div>
+    ${liste.map(reihe).join('') || '<p class="leise">Dazu gibt es hier noch keine Aufgaben.</p>'}
     <p class="leise fuss">${k ? ({ 'läuft': 'Lernstand wird abgeglichen …', gleich: 'Lernstand ist im Konto gespeichert.', fehler: 'Lernstand ist hier gespeichert und kommt ins Konto, sobald wieder Verbindung da ist.' })[k.zustand] : 'Dein Lernstand liegt nur in diesem Browser.'}</p>`;
-  klick('[data-studium]', el => { studium = el.dataset.studium; uebersicht(); app.querySelector(`[data-studium="${studium}"]`).focus(); });
+  app.querySelector('[data-studium]').onchange = ev => {
+    wahl.studium = ev.target.value === 'Alle' ? '' : ev.target.value;
+    uebersicht();
+    app.querySelector('[data-studium]').focus();
+  };
+  klick('[data-reihe]', el => {
+    const id = el.dataset.reihe, auf = !offen.has(id);
+    if (auf) offen.add(id); else offen.delete(id);
+    el.setAttribute('aria-expanded', auf);
+    app.querySelector(`[data-inhalt="${id}"]`).hidden = !auf;
+  });
+}
+
+function uebersichtSeite(g, t) {
+  const neu = ausAdresse(g, t), hier = adresse(neu.gebiet, neu.thema), zuletzt = [...offen].at(-1);
+  if (hier !== zurueck) offen.clear();
+  zurueck = hier;
+  wahl = { ...neu, studium: wahl.studium };
+  const liste = auswahl(reihen(aufgaben), wahl);
+  if (liste.length === 1) offen.add(liste[0].id);
+  uebersicht();
+  // von einer Aufgabe zurück: die Reihe wieder ins Bild holen
+  if (offen.has(zuletzt)) app.querySelector(`[data-r="${zuletzt}"]`)?.scrollIntoView({ block: 'nearest' });
 }
 
 // ── Aufgabe ──────────────────────────────────────────────────────────────────
@@ -71,8 +100,10 @@ function aufgabe(id) {
   document.title = `${a.reihe ? a.reihe + ' ' + a.nummer : 'Aufgabe'} · Matheaufgaben`;
   const nachbar = d => a.reihe && aufgaben.find(x => x.reihe === a.reihe && x.nummer === a.nummer + d);
   const vor = nachbar(-1), nach = nachbar(1);
+  const r = a.reihe ? kurz(a.reihe) : a.id;
+  offen.delete(r); offen.add(r);
   app.innerHTML = `
-    <div class="kopf"><a class="knopf klein" href="#/">← Übersicht</a><span class="leise">${a.gebiet} · ${a.thema} · ${a.studium}</span></div>
+    <div class="kopf"><a class="knopf klein" href="${zurueck}">← Übersicht</a><span class="leise pfad"><span class="breit"><a href="${adresse(a.gebiet)}">${a.gebiet}</a> › </span><a href="${adresse(a.gebiet, a.thema)}">${a.thema}</a></span></div>
     <h1>${a.reihe ? `<span class="leise">${a.reihe} ${a.nummer}</span> ` : ''}${zeile(a.titel)}</h1>
     <div class="text">${t(a.einleitung)}</div>
     <button class="stapel-knopf" data-stapel></button>
@@ -241,14 +272,14 @@ const mailText = s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(
 // ── Start ────────────────────────────────────────────────────────────────────
 
 function zeichne() {
-  const [, seite, id] = location.hash.split('/');
+  const [, seite, id, id2] = location.hash.split('/');
   scrollTo(0, 0);
   tasten = null; neuerStand = null;
   if (seite === 'a') aufgabe(decodeURIComponent(id || ''));
   else if (seite === 'lernen') lernen(false);
   else if (seite === 'ueben') lernen(true);
   else if (seite === 'konto') kontoSeite();
-  else uebersicht();
+  else uebersichtSeite(seite === 'g' ? id : '', id2);
 }
 
 try {

@@ -26,6 +26,14 @@ aus den Obsidian-Notizen übernehmen, keine persönlichen Notizen oder Fehlerlis
   Zahlen vorher nachrechnen.
 - Neues Thema: in `js/gebiete.js` eintragen. Leere Themen zeigt die Seite nicht.
 
+## Übersicht (Kilian, 29.12.2026: „sehr unübersichtlich, wenn man einfach hoch und runter scrollen soll“)
+
+- Oben Gebiet anklicken, darunter Thema, dann zugeklappte Reihen. Eine Reihe bleibt
+  immer ganz: Sie erscheint in jedem Thema, zu dem eine ihrer Aufgaben gehört, unter
+  „Alle“ einmal beim Thema ihrer Aufgabe 1. Logik in `js/reihen.js`.
+- Jede Auswahl hat eine Adresse: `#/g/differentialgleichungen/variationsrechnung`.
+  „← Übersicht“ führt zur letzten Auswahl zurück, die Reihe bleibt offen.
+
 ## Bedienung
 
 - Pedale nach Lage: links A, Mitte B, rechts C (Tasten a, b, c).
@@ -53,7 +61,7 @@ aus den Obsidian-Notizen übernehmen, keine persönlichen Notizen oder Fehlerlis
 
 ## Dateien
 
-`js/app.js` Seiten · `js/text.js` Markdown + KaTeX · `js/karten.js` Abstände ·
+`js/app.js` Seiten · `js/reihen.js` Gebiete, Themen, Reihen · `js/text.js` Markdown + KaTeX · `js/karten.js` Abstände ·
 `js/stand.js` Lernstand als Daten · `js/speicher.js` Lernstand im Browser ·
 `js/konto.js` Login und Abgleich · `js/gebiete.js` Einteilung · `scripts/bauen.mjs`
 liest die Aufgaben · `vendor/katex/` KaTeX 0.19.2 (MIT).

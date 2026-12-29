@@ -5,6 +5,8 @@ import { createRequire } from 'node:module';
 import { alle, alsJson, parse } from '../scripts/bauen.mjs';
 import { html } from '../js/text.js';
 import { geaendert, zusammen, neuerAls, kartenAus, ausZeile, alsZeile, ausAlt } from '../js/stand.js';
+import { reihen, auswahl, gebiete, themen, adresse, ausAdresse } from '../js/reihen.js';
+import { GEBIETE } from '../js/gebiete.js';
 import { bewerte, neueKarte, faellige, TAGE } from '../js/karten.js';
 
 const katex = createRequire(import.meta.url)('../vendor/katex/katex.min.js');
@@ -71,4 +73,28 @@ test('Stand der ersten Fassung wird übernommen', () => {
   const neu = ausAlt({ version: 1, karten: { 'x:a': { stufe: 1, faellig: 9 } }, geloest: { 'x:a': 3, 'x:b': 4 } }, 50);
   assert.deepEqual(neu, { 'x:a': { stufe: 1, faellig: 9, geloest: 3, zeit: 50 }, 'x:b': { stufe: null, faellig: null, geloest: 4, zeit: 50 } });
   assert.deepEqual(ausAlt(null, 50), {});
+});
+
+test('Übersicht: jede Reihe einmal und ganz, in jedem Thema ihrer Aufgaben', () => {
+  const alle = reihen(liste);
+  assert.equal(new Set(alle.map(r => r.id)).size, alle.length);
+  assert.equal(alle.flatMap(r => r.aufgaben).length, liste.length);
+  for (const r of alle) assert.deepEqual(r.aufgaben.map(a => a.nummer), r.aufgaben.map((_, i) => r.aufgaben[0].reihe ? i + 1 : undefined), r.name);
+  for (const a of liste) {
+    const da = auswahl(alle, { gebiet: a.gebiet, thema: a.thema, studium: a.studium });
+    assert.ok(da.some(r => r.aufgaben.includes(a)), a.id);
+    assert.ok(gebiete(alle).includes(a.gebiet) && themen(alle, a.gebiet).includes(a.thema), a.id);
+  }
+  assert.deepEqual(auswahl(alle), alle);
+});
+
+test('Übersicht: jedes Gebiet und Thema hat eine eigene Adresse', () => {
+  const adressen = Object.entries(GEBIETE).flatMap(([g, themen]) => [[g, undefined], ...themen.map(x => [g, x])]);
+  for (const [gebiet, thema] of adressen) {
+    const [, , g, x] = adresse(gebiet, thema).split('/');
+    assert.match(adresse(gebiet, thema), /^#\/g\/[a-z0-9/-]+$/);
+    assert.deepEqual(ausAdresse(g, x), { gebiet, thema });
+  }
+  assert.equal(adresse(), '#/');
+  assert.deepEqual(ausAdresse('gibtsnicht'), { gebiet: undefined, thema: undefined });
 });
