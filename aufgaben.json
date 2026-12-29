@@ -874,5 +874,228 @@
     "loesung": "Für $q=-\\pi^2$ löst $\\sin(\\pi x)$ die Gleichung mit $f=0$, und alle Lösungen davon sind Vielfache. Mit $T=\\pi^2S$ ist also $\\ker(1-T)$ der Spann von $\\sin(\\pi x)$.\n\n$T$ ist selbstadjungiert, und nach (b) ist das Bild von $1-T$ abgeschlossen. Also ist\n$$\\operatorname{Bild}(1-T)=\\ker(1-T)^\\perp.$$\nDie Gleichung $u-Tu=Sf$ ist genau dann lösbar, wenn $Sf$ senkrecht auf $\\sin(\\pi x)$ steht. Wegen $S\\sin(\\pi x)=\\frac1{\\pi^2}\\sin(\\pi x)$ ist\n$$\\begin{aligned}\n\\langle Sf,\\sin(\\pi x)\\rangle&=\\langle f,S\\sin(\\pi x)\\rangle\\\\[4pt]\n&=\\frac1{\\pi^2}\\int_0^1f(x)\\sin(\\pi x)\\,dx.\n\\end{aligned}$$\n\nGenauso geht es für $q=-n^2\\pi^2$ mit $\\sin(n\\pi x)$, und für andere Konstanten ist die Gleichung immer eindeutig lösbar."
    }
   ]
+ },
+ {
+  "id": "neel-1",
+  "titel": "Skalierung und Eindeutigkeit",
+  "reihe": "Néel-Wände",
+  "nummer": 1,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "kurz",
+  "einleitung": "Diese Reihe folgt zwei Arbeiten: Capella, Melcher, Morales, Plaza, *Nonlinear stability of static Néel walls* ([arXiv:2309.04432](https://arxiv.org/abs/2309.04432)), und Capella, Linse, Melcher, Morales, Plaza, *Time-periodic oscillating Néel walls in ferromagnetic thin films* ([arXiv:2602.11420](https://arxiv.org/abs/2602.11420)).\n\nAlle Funktionen sind reellwertig, und $\\|\\cdot\\|$ ist die Norm in $L^2(\\mathbb R)$. Der Operator $(-\\Delta)^{1/2}$ hat das Fourier-Symbol $|\\xi|$, und $\\|f\\|_{\\dot H^{1/2}}^2=\\langle f,(-\\Delta)^{1/2}f\\rangle$. Die Energie ist\n$$\\begin{aligned}\nE(\\theta)=\\frac12\\Big(&\\|\\theta'\\|^2+\\|\\cos\\theta\\|_{\\dot H^{1/2}}^2\\\\[2pt]\n&+\\|\\cos\\theta\\|^2\\Big).\n\\end{aligned}$$\n\nZulässig sind alle $\\theta\\in H^1_{\\mathrm{loc}}(\\mathbb R)$ mit Werten in $(-\\frac\\pi2,\\frac\\pi2)$ und $\\theta(\\pm\\infty)=\\pm\\frac\\pi2$. Sei $\\theta_0$ ein Minimierer mit $\\theta_0(0)=0$. Benutzen darfst du: $\\theta_0$ existiert, ist glatt, $\\theta_0'>0$, und $\\theta_0',\\cos\\theta_0\\in H^k(\\mathbb R)$ für alle $k$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige $\\|\\theta_0'\\|=\\|\\cos\\theta_0\\|$.",
+    "tipp": "Vergleiche $\\theta_0$ mit $x\\mapsto\\theta_0(\\lambda x)$. Wie skaliert jeder der drei Terme?",
+    "loesung": "Für $\\lambda>0$ ist $\\theta_\\lambda(x)=\\theta_0(\\lambda x)$ wieder zulässig. Die Substitution $y=\\lambda x$ gibt\n$$\\begin{aligned}\nE(\\theta_\\lambda)=\\frac12\\Big(&\\lambda\\,\\|\\theta_0'\\|^2+\\|\\cos\\theta_0\\|_{\\dot H^{1/2}}^2\\\\[2pt]\n&+\\frac1\\lambda\\,\\|\\cos\\theta_0\\|^2\\Big).\n\\end{aligned}$$\nDer mittlere Term ist in einer Dimension skalierungsinvariant. Bei $\\lambda=1$ liegt ein Minimum, also verschwindet dort die Ableitung:\n$$\\|\\theta_0'\\|^2-\\|\\cos\\theta_0\\|^2=0.$$"
+   },
+   {
+    "id": "b",
+    "frage": "Benutze $\\|\\theta_0'\\|=\\|\\cos\\theta_0\\|$ und zeige\n$$\\|\\theta_0'\\|^2\\ge2\\quad\\text{und}\\quad E(\\theta_0)>2.$$",
+    "tipp": "Was ist $\\int_{\\mathbb R}\\theta_0'\\cos\\theta_0\\,dx$?",
+    "loesung": "Der Integrand ist $(\\sin\\theta_0)'$. Mit den Randwerten und Cauchy–Schwarz folgt\n$$\\begin{aligned}\n2&=\\int_{\\mathbb R}\\theta_0'\\cos\\theta_0\\,dx\\\\[2pt]\n&\\le\\|\\theta_0'\\|\\,\\|\\cos\\theta_0\\|=\\|\\theta_0'\\|^2.\n\\end{aligned}$$\nFür die Energie bleibt\n$$E(\\theta_0)=\\|\\theta_0'\\|^2+\\frac12\\|\\cos\\theta_0\\|_{\\dot H^{1/2}}^2>2,$$\ndenn $\\cos\\theta_0$ ist nicht konstant."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige, dass $(s,p)\\mapsto\\frac{p^2}{1-s^2}$ auf $(-1,1)\\times\\mathbb R$ konvex ist. Drücke außerdem $(\\theta')^2$ dort, wo $\\theta\\neq0$ ist, durch $\\cos\\theta$ und $(\\cos\\theta)'$ aus.",
+    "tipp": "Schreibe den Quotienten als Supremum von Funktionen, die offensichtlich konvex sind.",
+    "ergebnis": "$$(\\theta')^2=\\frac{\\big((\\cos\\theta)'\\big)^2}{1-\\cos^2\\theta}.$$",
+    "loesung": "Quadratisches Ergänzen in $q$ gibt\n$$\\frac{p^2}{1-s^2}=\\sup_{q\\in\\mathbb R}\\big(2pq-q^2+q^2s^2\\big).$$\nFür festes $q$ ist die Klammer konvex in $(s,p)$, und ein Supremum konvexer Funktionen ist konvex.\n\nDie Formel für $(\\theta')^2$ folgt aus $(\\cos\\theta)'=-\\sin\\theta\\;\\theta'$ und $\\sin^2\\theta=1-\\cos^2\\theta$."
+   },
+   {
+    "id": "d",
+    "frage": "Seien $\\theta_1,\\theta_2$ zwei Minimierer mit $\\theta_1(0)=\\theta_2(0)=0$. Zeige $\\cos\\theta_1=\\cos\\theta_2$.\n\nBenutzen darfst du: $(s,p)\\mapsto\\frac{p^2}{1-s^2}$ ist auf $(-1,1)\\times\\mathbb R$ konvex.",
+    "tipp": "Mittle nicht die Winkel, sondern $\\cos\\theta_1$ und $\\cos\\theta_2$, und baue daraus wieder einen zulässigen Winkel. Auf der Menge $\\{\\theta=0\\}$ ist $\\theta'=0$ fast überall.",
+    "loesung": "**Der neue Winkel.** Sei $f=\\frac12(\\cos\\theta_1+\\cos\\theta_2)$. Dann ist $0<f\\le1$, $f(0)=1$ und $f(\\pm\\infty)=0$. Setze $\\theta=\\arccos f$ für $x\\ge0$ und $\\theta=-\\arccos f$ für $x<0$. Das ist stetig und hat die richtigen Randwerte.\n\n**Die Ableitung.** Wo $f<1$ ist, gilt $(\\theta')^2=\\frac{(f')^2}{1-f^2}$. Die Konvexität gibt dort fast überall\n$$(\\theta')^2\\le\\frac12(\\theta_1')^2+\\frac12(\\theta_2')^2.$$\nIst an einer Stelle nur $\\cos\\theta_1=1$, dann ist dort fast überall $\\theta_1'=0$, und die Ungleichung folgt mit $s\\to1$, $p=0$ im ersten Argument. Wo $f=1$ ist, ist $\\theta=0$. Also ist $\\theta\\in H^1_{\\mathrm{loc}}(\\mathbb R)$ zulässig, und die Ungleichung gilt fast überall.\n\n**Der Vergleich.** Für die beiden anderen Terme gilt die Parallelogrammgleichung, zum Beispiel\n$$\\begin{aligned}\n\\|f\\|^2={}&\\frac12\\|\\cos\\theta_1\\|^2+\\frac12\\|\\cos\\theta_2\\|^2\\\\[2pt]\n&-\\frac14\\|\\cos\\theta_1-\\cos\\theta_2\\|^2.\n\\end{aligned}$$\nZusammen ist\n$$\\begin{aligned}\nE(\\theta)\\le{}&\\frac12E(\\theta_1)+\\frac12E(\\theta_2)\\\\[2pt]\n&-\\frac18\\|\\cos\\theta_1-\\cos\\theta_2\\|^2.\n\\end{aligned}$$\nWeil $\\theta_1$ und $\\theta_2$ minimieren, muss der letzte Term null sein."
+   },
+   {
+    "id": "e",
+    "frage": "Benutze: Je zwei Minimierer mit $\\theta(0)=0$ haben denselben Kosinus. Folgere, dass $\\theta_0$ der einzige Minimierer mit $\\theta(0)=0$ ist und dass $\\theta_0$ ungerade ist.",
+    "tipp": "Welches Vorzeichen kann ein solcher Minimierer auf $(0,\\infty)$ haben?",
+    "loesung": "Sei $\\theta$ ein Minimierer mit $\\theta(0)=0$. Aus $\\cos\\theta=\\cos\\theta_0$ folgt $|\\theta|=|\\theta_0|$, und das ist für $x\\neq0$ positiv, weil $\\theta_0$ streng wächst. Also hat $\\theta$ auf $(0,\\infty)$ keine Nullstelle und wegen $\\theta(\\infty)=\\frac\\pi2$ das Vorzeichen $+$. Auf $(-\\infty,0)$ ist es genauso $-$. Damit ist $\\theta=\\theta_0$.\n\nDie Funktion $x\\mapsto-\\theta_0(-x)$ ist zulässig, hat dieselbe Energie und verschwindet in $0$. Sie ist also gleich $\\theta_0$."
+   }
+  ]
+ },
+ {
+  "id": "neel-2",
+  "titel": "Zweite Variation",
+  "reihe": "Néel-Wände",
+  "nummer": 2,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "mittel",
+  "einleitung": "Alle Funktionen sind reellwertig, $\\langle u,v\\rangle=\\int_{\\mathbb R}uv\\,dx$, und $\\|\\cdot\\|$ ist die Norm in $L^2(\\mathbb R)$. Der Operator $(-\\Delta)^{1/2}$ hat das Fourier-Symbol $|\\xi|$, und $\\|f\\|_{\\dot H^{1/2}}^2=\\langle f,(-\\Delta)^{1/2}f\\rangle$. Die Energie ist\n$$\\begin{aligned}\nE(\\theta)=\\frac12\\Big(&\\|\\theta'\\|^2+\\|\\cos\\theta\\|_{\\dot H^{1/2}}^2\\\\[2pt]\n&+\\|\\cos\\theta\\|^2\\Big).\n\\end{aligned}$$\n\nSei $\\theta_0$ der Minimierer von $E$ unter allen $\\theta:\\mathbb R\\to(-\\frac\\pi2,\\frac\\pi2)$ mit $\\theta(\\pm\\infty)=\\pm\\frac\\pi2$ und $\\theta(0)=0$. Benutzen darfst du: $\\theta_0$ ist glatt, $\\theta_0'>0$, und $\\theta_0',\\cos\\theta_0\\in H^k(\\mathbb R)$ für alle $k$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Leite die Euler-Lagrange-Gleichung her:\n$$\\theta_0''+\\sin\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0=0.$$",
+    "tipp": "$\\theta_0+\\varepsilon\\varphi$ mit $\\varphi\\in C_c^\\infty(\\mathbb R)$. Der Operator $1+(-\\Delta)^{1/2}$ ist symmetrisch.",
+    "loesung": "Für kleine $\\varepsilon$ ist $\\theta_0+\\varepsilon\\varphi$ zulässig. Die Ableitung von $\\cos(\\theta_0+\\varepsilon\\varphi)$ in $\\varepsilon=0$ ist $-\\varphi\\sin\\theta_0$, also\n$$\\begin{aligned}\n0={}&\\langle\\theta_0',\\varphi'\\rangle\\\\[2pt]\n&-\\big\\langle\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0,\\varphi\\sin\\theta_0\\big\\rangle.\n\\end{aligned}$$\nPartielle Integration im ersten Term gibt die Gleichung, weil $\\varphi$ beliebig ist."
+   },
+   {
+    "id": "b",
+    "frage": "Es ist\n$$\\nabla E(\\theta)=-\\theta''-\\sin\\theta\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta.$$\nSei $\\mathcal L_0$ die Linearisierung von $\\nabla E$ in $\\theta_0$. Zeige\n$$\\begin{aligned}\n\\mathcal L_0u={}&-u''\\\\[2pt]\n&+\\sin\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)(u\\sin\\theta_0)\\\\[2pt]\n&-u\\cos\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0.\n\\end{aligned}$$",
+    "tipp": "Produktregel: $\\theta$ kommt im nichtlokalen Term zweimal vor.",
+    "loesung": "Setze $\\theta_0+\\varepsilon u$ ein und leite in $\\varepsilon=0$ ab. Aus $-\\theta''$ wird $-u''$. Im zweiten Term hat $\\sin\\theta$ die Ableitung $u\\cos\\theta_0$ und $\\cos\\theta$ die Ableitung $-u\\sin\\theta_0$. Mit dem Minus davor sind das genau die beiden anderen Zeilen."
+   },
+   {
+    "id": "c",
+    "frage": "Benutze die Euler-Lagrange-Gleichung\n$$\\theta_0''+\\sin\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0=0$$\nund zeige $\\mathcal L_0\\theta_0'=0$ für\n$$\\begin{aligned}\n\\mathcal L_0u={}&-u''\\\\[2pt]\n&+\\sin\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)(u\\sin\\theta_0)\\\\[2pt]\n&-u\\cos\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0.\n\\end{aligned}$$",
+    "tipp": "Mit $\\theta_0$ löst auch jede Verschiebung von $\\theta_0$ die Gleichung.",
+    "loesung": "Leite die Gleichung nach $x$ ab. $(-\\Delta)^{1/2}$ vertauscht mit der Ableitung, und $(\\cos\\theta_0)'=-\\theta_0'\\sin\\theta_0$. Also ist\n$$\\begin{aligned}\n0={}&\\theta_0'''\\\\[2pt]\n&+\\theta_0'\\cos\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0\\\\[2pt]\n&-\\sin\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)(\\theta_0'\\sin\\theta_0).\n\\end{aligned}$$\nDie rechte Seite ist $-\\mathcal L_0\\theta_0'$."
+   },
+   {
+    "id": "d",
+    "frage": "Für $u\\in C_c^\\infty(\\mathbb R\\setminus\\{0\\})$ ist\n$$\\begin{aligned}\n\\langle\\mathcal L_0u,u\\rangle={}&\\|u'\\|^2+\\|u\\sin\\theta_0\\|^2\\\\[2pt]\n&+\\|u\\sin\\theta_0\\|_{\\dot H^{1/2}}^2\\\\[2pt]\n&-\\int_{\\mathbb R}u^2g\\,dx\n\\end{aligned}$$\nmit $g=\\cos\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0$. Zeige\n$$\\begin{aligned}\n\\langle\\mathcal L_0u,u\\rangle={}&\\big\\|u'-\\theta_0'\\cot(\\theta_0)\\,u\\big\\|^2+\\|\\theta_0'u\\|^2\\\\[2pt]\n&+\\|u\\sin\\theta_0\\|^2+\\|u\\sin\\theta_0\\|_{\\dot H^{1/2}}^2.\n\\end{aligned}$$",
+    "tipp": "Drücke $g$ für $x\\neq0$ mit der Euler-Lagrange-Gleichung $\\theta_0''+\\sin\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0=0$ durch $\\theta_0''$ und $\\theta_0$ aus. Multipliziere dann das erste Quadrat rechts aus.",
+    "loesung": "Für $x\\neq0$ ist $g=-\\theta_0''\\cot\\theta_0$. Zu zeigen ist also\n$$\\begin{aligned}\n&\\|u'\\|^2+\\int_{\\mathbb R}u^2\\,\\theta_0''\\cot\\theta_0\\,dx\\\\[2pt]\n&\\ =\\big\\|u'-\\theta_0'\\cot(\\theta_0)\\,u\\big\\|^2+\\|\\theta_0'u\\|^2.\n\\end{aligned}$$\nDer gemischte Term rechts ist $-(u^2)'\\,\\theta_0'\\cot\\theta_0$. Partielle Integration, ohne Randterme bei $0$, macht daraus\n$$\\int_{\\mathbb R}u^2\\Big(\\theta_0''\\cot\\theta_0-\\frac{(\\theta_0')^2}{\\sin^2\\theta_0}\\Big)dx.$$\nDazu kommen $\\int u^2(\\theta_0')^2\\cot^2\\theta_0$ aus dem Quadrat und $\\int u^2(\\theta_0')^2$. Wegen $\\cot^2+1=\\frac1{\\sin^2}$ heben sich diese drei Terme mit $(\\theta_0')^2$ weg."
+   },
+   {
+    "id": "e",
+    "frage": "Zeige, dass\n$$\\begin{aligned}\n\\langle\\mathcal L_0u,u\\rangle={}&\\big\\|u'-\\theta_0'\\cot(\\theta_0)\\,u\\big\\|^2+\\|\\theta_0'u\\|^2\\\\[2pt]\n&+\\|u\\sin\\theta_0\\|^2+\\|u\\sin\\theta_0\\|_{\\dot H^{1/2}}^2\n\\end{aligned}$$\nnicht nur für $u\\in C_c^\\infty(\\mathbb R\\setminus\\{0\\})$ gilt, sondern für alle $u\\in H^1(\\mathbb R)$ mit $u(0)=0$. Die linke Seite ist dabei die stetige Fortsetzung der quadratischen Form auf $H^1(\\mathbb R)$.",
+    "tipp": "$\\theta_0'\\cot\\theta_0$ verhält sich bei $0$ wie $\\frac1x$. Welche Ungleichung passt dazu?",
+    "loesung": "$C_c^\\infty(\\mathbb R\\setminus\\{0\\})$ liegt in $\\{u\\in H^1(\\mathbb R):u(0)=0\\}$ dicht. Es reicht also, dass beide Seiten dort stetig in der $H^1$-Norm sind.\n\nLinks und bei den letzten drei Termen rechts ist das klar, weil $\\theta_0'$, $\\sin\\theta_0$, $(\\sin\\theta_0)'$ und $\\cos\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0$ beschränkt sind.\n\nFür das erste Quadrat: Wegen $\\theta_0(0)=0$ und $\\theta_0'>0$ gibt es $C$ mit\n$$|\\theta_0'\\cot\\theta_0|\\le C\\Big(1+\\frac1{|x|}\\Big).$$\nDie Hardy-Ungleichung auf beiden Halbachsen gibt für $u(0)=0$\n$$\\Big\\|\\frac ux\\Big\\|\\le2\\,\\|u'\\|.$$\nAlso ist $u\\mapsto\\theta_0'\\cot(\\theta_0)\\,u$ stetig von diesem Raum nach $L^2(\\mathbb R)$."
+   }
+  ]
+ },
+ {
+  "id": "neel-3",
+  "titel": "Die Spektrallücke",
+  "reihe": "Néel-Wände",
+  "nummer": 3,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Variationsrechnung",
+  "umfang": "mittel",
+  "einleitung": "Alle Funktionen sind reellwertig, $\\langle u,v\\rangle=\\int_{\\mathbb R}uv\\,dx$, und $\\|\\cdot\\|$ ist die Norm in $L^2(\\mathbb R)$. Der Operator $(-\\Delta)^{1/2}$ hat das Fourier-Symbol $|\\xi|$.\n\nSei $\\theta_0:\\mathbb R\\to(-\\frac\\pi2,\\frac\\pi2)$ glatt mit $\\theta_0(0)=0$, $\\theta_0(\\pm\\infty)=\\pm\\frac\\pi2$, $\\theta_0'>0$ und $\\theta_0',\\cos\\theta_0\\in H^k(\\mathbb R)$ für alle $k$. Setze\n$$\\begin{aligned}\n\\mathcal L_0u={}&-u''\\\\[2pt]\n&+\\sin\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)(u\\sin\\theta_0)\\\\[2pt]\n&-u\\cos\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0.\n\\end{aligned}$$\nFür $u\\in H^1(\\mathbb R)$ ist $\\langle\\mathcal L_0u,u\\rangle$ als quadratische Form gemeint. Benutzen darfst du:\n\n- $\\mathcal L_0$ ist mit Definitionsbereich $H^2(\\mathbb R)$ selbstadjungiert, und $\\mathcal L_0\\theta_0'=0$.\n- Für $w\\in H^1(\\mathbb R)$ mit $w(0)=0$ ist $\\langle\\mathcal L_0w,w\\rangle\\ge\\|\\theta_0'w\\|^2+\\|w\\sin\\theta_0\\|^2$.\n\nSei $\\Lambda_0$ das Infimum von $\\langle\\mathcal L_0u,u\\rangle$ über alle $u\\in H^1(\\mathbb R)$ mit $\\|u\\|=1$ und $\\langle u,\\theta_0'\\rangle=0$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Zeige $\\langle\\mathcal L_0u,u\\rangle\\ge0$ für alle $u\\in H^1(\\mathbb R)$, mit Gleichheit genau für die Vielfachen von $\\theta_0'$.",
+    "tipp": "Zerlege $u$ in ein Vielfaches von $\\theta_0'$ und eine Funktion, die in $0$ verschwindet.",
+    "loesung": "Sei $\\alpha=\\frac{u(0)}{\\theta_0'(0)}$ und $w=u-\\alpha\\theta_0'$. Dann ist $w(0)=0$. Wegen $\\mathcal L_0\\theta_0'=0$ fallen alle Terme mit $\\theta_0'$ weg, also\n$$\\begin{aligned}\n\\langle\\mathcal L_0u,u\\rangle&=\\langle\\mathcal L_0w,w\\rangle\\\\[2pt]\n&\\ge\\|\\theta_0'w\\|^2\\ge0.\n\\end{aligned}$$\nGleichheit erzwingt $w=0$, weil $\\theta_0'>0$ ist."
+   },
+   {
+    "id": "b",
+    "frage": "Zeige\n$$\\Lambda_0\\ge\\inf_{\\mathbb R}\\big(\\sin^2\\theta_0+(\\theta_0')^2\\big)>0.$$",
+    "tipp": "Zerlege $u=\\alpha\\theta_0'+w$ mit $w(0)=0$ und vergleiche $\\|w\\|$ mit $\\|u\\|$, wenn $\\langle u,\\theta_0'\\rangle=0$ ist.",
+    "loesung": "Sei $\\langle u,\\theta_0'\\rangle=0$ und $u=\\alpha\\theta_0'+w$ mit $w(0)=0$. Dann ist $w=u-\\alpha\\theta_0'$ eine orthogonale Summe, also\n$$\\|w\\|^2=\\|u\\|^2+\\alpha^2\\|\\theta_0'\\|^2\\ge\\|u\\|^2.$$\nMit $\\mathcal L_0\\theta_0'=0$ folgt\n$$\\begin{aligned}\n\\langle\\mathcal L_0u,u\\rangle&=\\langle\\mathcal L_0w,w\\rangle\\\\[2pt]\n&\\ge\\int_{\\mathbb R}\\big(\\sin^2\\theta_0+(\\theta_0')^2\\big)w^2\\,dx\\\\[2pt]\n&\\ge\\inf_{\\mathbb R}\\big(\\sin^2\\theta_0+(\\theta_0')^2\\big)\\,\\|u\\|^2.\n\\end{aligned}$$\nDas Infimum ist positiv: Die Funktion ist stetig, überall positiv und geht für $|x|\\to\\infty$ gegen $1$."
+   },
+   {
+    "id": "c",
+    "frage": "Zeige $\\Lambda_0\\le1$.",
+    "tipp": "Teste mit breiten Funktionen, die weit weg von $0$ sitzen.",
+    "loesung": "Sei $\\varphi\\in C_c^\\infty(\\mathbb R)$ mit $\\|\\varphi\\|=1$ und\n$$u_R(x)=\\frac1{\\sqrt R}\\,\\varphi\\Big(\\frac{x-R^2}R\\Big).$$\nDann ist $\\|u_R\\|=1$ und $\\|u_R'\\|=\\frac1R\\|\\varphi'\\|\\to0$, und der Träger wandert nach $\\infty$. Dort gehen $\\cos\\theta_0$, $\\theta_0'$ und $\\cos\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0$ gleichmäßig gegen $0$. Aus\n$$\\begin{aligned}\n&\\|u_R\\sin\\theta_0\\|_{\\dot H^{1/2}}^2\\\\[2pt]\n&\\quad\\le\\|(u_R\\sin\\theta_0)'\\|\\,\\|u_R\\sin\\theta_0\\|\\to0\n\\end{aligned}$$\nfolgt $\\limsup\\,\\langle\\mathcal L_0u_R,u_R\\rangle\\le1$.\n\nEs fehlt die Orthogonalität. Es ist $\\langle u_R,\\theta_0'\\rangle\\to0$. Zieht man von $u_R$ die Projektion auf $\\theta_0'$ ab, ändert sich $\\langle\\mathcal L_0u_R,u_R\\rangle$ nicht, und die Norm geht weiter gegen $1$."
+   },
+   {
+    "id": "d",
+    "frage": "Benutze $\\Lambda_0>0$ und zeige: Es gibt $c>0$ mit\n$$\\langle\\mathcal L_0u,u\\rangle\\ge c\\,\\|u\\|_{H^1}^2$$\nfür alle $u\\in H^1(\\mathbb R)$ mit $\\langle u,\\theta_0'\\rangle=0$.",
+    "tipp": "Der letzte Term von $\\mathcal L_0$ ist eine Multiplikation mit einer beschränkten Funktion.",
+    "loesung": "Sei $K$ das Supremum von $\\big|\\cos\\theta_0\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta_0\\big|$. Lässt man die nichtnegativen Terme weg, bleibt\n$$\\|u'\\|^2\\le\\langle\\mathcal L_0u,u\\rangle+K\\|u\\|^2.$$\nMit $\\Lambda_0\\|u\\|^2\\le\\langle\\mathcal L_0u,u\\rangle$ folgt\n$$\\|u\\|_{H^1}^2\\le\\Big(1+\\frac{K+1}{\\Lambda_0}\\Big)\\langle\\mathcal L_0u,u\\rangle.$$"
+   },
+   {
+    "id": "e",
+    "frage": "Sei $f\\in L^2(\\mathbb R)$. Zeige: $\\mathcal L_0u=f$ hat genau dann eine Lösung $u\\in H^2(\\mathbb R)$, wenn $\\langle f,\\theta_0'\\rangle=0$. Wie eindeutig ist sie?\n\nBenutzen darfst du: Es gibt $c>0$ mit $\\langle\\mathcal L_0u,u\\rangle\\ge c\\,\\|u\\|_{H^1}^2$ für alle $u\\in H^1(\\mathbb R)$ mit $\\langle u,\\theta_0'\\rangle=0$.",
+    "tipp": "Riesz auf dem Raum $\\{u\\in H^1(\\mathbb R):\\langle u,\\theta_0'\\rangle=0\\}$.",
+    "ergebnis": "Die Lösung ist eindeutig bis auf Vielfache von $\\theta_0'$.",
+    "loesung": "**Notwendig.** Aus $\\mathcal L_0u=f$ folgt $\\langle f,\\theta_0'\\rangle=\\langle u,\\mathcal L_0\\theta_0'\\rangle=0$.\n\n**Hinreichend.** Auf dem Raum aus dem Tipp ist $\\langle\\mathcal L_0u,v\\rangle$ ein Skalarprodukt, dessen Norm zur $H^1$-Norm äquivalent ist. Nach Riesz gibt es dort ein $u$ mit\n$$\\langle\\mathcal L_0u,v\\rangle=\\langle f,v\\rangle$$\nfür alle $v$ aus dem Raum. Für $v=\\theta_0'$ sind beide Seiten null, also gilt die Gleichung für alle $v\\in H^1(\\mathbb R)$. In $\\mathcal L_0u=f$ liegen dann alle Terme außer $u''$ in $L^2(\\mathbb R)$, also ist $u\\in H^2(\\mathbb R)$.\n\n**Eindeutigkeit.** Für die Differenz $u$ zweier Lösungen ist $\\langle\\mathcal L_0u,u\\rangle=0$. Der Anteil von $u$ senkrecht zu $\\theta_0'$ verschwindet also."
+   }
+  ]
+ },
+ {
+  "id": "neel-4",
+  "titel": "Gedämpfte Wellengleichung",
+  "reihe": "Néel-Wände",
+  "nummer": 4,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "lang",
+  "einleitung": "$\\langle\\cdot,\\cdot\\rangle$ und $\\|\\cdot\\|$ sind Skalarprodukt und Norm in $L^2(\\mathbb R)$. Sei $\\mathcal L_0$ der selbstadjungierte Operator mit Definitionsbereich $H^2(\\mathbb R)$ aus der zweiten Variation der Néel-Wand $\\theta_0$. Benutzen darfst du:\n\n- $\\mathcal L_0\\theta_0'=0$ mit $\\theta_0'\\in H^2(\\mathbb R)$, $\\theta_0'\\neq0$.\n- $\\Lambda_0>0$ ist das Infimum von $\\langle\\mathcal L_0u,u\\rangle$ über alle $u\\in H^1(\\mathbb R)$ mit $\\|u\\|=1$ und $\\langle u,\\theta_0'\\rangle=0$.\n- Auf $\\{u\\in H^1(\\mathbb R):\\langle u,\\theta_0'\\rangle=0\\}$ ist $\\langle\\mathcal L_0u,u\\rangle$ äquivalent zu $\\|u\\|_{H^1}^2$.\n\nSei $\\nu>0$ und $u$ die Lösung von\n$$\\partial_t^2u+\\nu\\,\\partial_tu+\\mathcal L_0u=0$$\nmit $u(0)\\in H^2(\\mathbb R)$ und $\\partial_tu(0)\\in H^1(\\mathbb R)$. Sie liegt in $C^0H^2\\cap C^1H^1\\cap C^2L^2$ auf $[0,\\infty)$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Welche Gleichung erfüllt $\\langle u(t),\\theta_0'\\rangle$? Bestimme den Grenzwert für $t\\to\\infty$ aus den Anfangsdaten.",
+    "tipp": "$\\mathcal L_0$ ist symmetrisch.",
+    "ergebnis": "$$\\begin{aligned}\n&\\lim_{t\\to\\infty}\\langle u(t),\\theta_0'\\rangle\\\\[2pt]\n&\\quad=\\langle u(0),\\theta_0'\\rangle+\\frac1\\nu\\langle\\partial_tu(0),\\theta_0'\\rangle.\n\\end{aligned}$$",
+    "loesung": "Sei $a(t)=\\langle u(t),\\theta_0'\\rangle$. Wegen $\\langle\\mathcal L_0u,\\theta_0'\\rangle=\\langle u,\\mathcal L_0\\theta_0'\\rangle=0$ ist\n$$a''+\\nu a'=0,$$\nalso\n$$a(t)=a(0)+\\frac{1-e^{-\\nu t}}\\nu\\,a'(0).$$"
+   },
+   {
+    "id": "b",
+    "frage": "Seien $u(0)$ und $\\partial_tu(0)$ orthogonal zu $\\theta_0'$. Setze\n$$\\begin{aligned}\nf(t)={}&\\|\\partial_tu\\|^2+\\langle\\mathcal L_0u,u\\rangle\\\\[2pt]\n&+\\nu\\langle u,\\partial_tu\\rangle+\\frac{\\nu^2}2\\|u\\|^2.\n\\end{aligned}$$\nBerechne $f'$ und zeige\n$$\\|\\partial_tu\\|^2+\\langle\\mathcal L_0u,u\\rangle\\le2f(0)\\,e^{-Ct}$$\nmit einem expliziten $C>0$, das nur von $\\nu$ und $\\Lambda_0$ abhängt.",
+    "tipp": "Schätze $\\nu\\langle u,\\partial_tu\\rangle$ einmal nach unten und einmal nach oben ab. Für die obere Schranke brauchst du $\\Lambda_0$.",
+    "ergebnis": "Zum Beispiel\n$$C=\\frac\\nu{\\max\\{\\frac32,\\,1+\\frac{\\nu^2}{\\Lambda_0}\\}}.$$",
+    "loesung": "Nach (a) bleibt $u(t)$ orthogonal zu $\\theta_0'$. Einsetzen der Gleichung gibt\n$$f'=-\\nu\\big(\\|\\partial_tu\\|^2+\\langle\\mathcal L_0u,u\\rangle\\big).$$\n**Nach unten.** Mit $\\nu|\\langle u,\\partial_tu\\rangle|\\le\\frac12\\|\\partial_tu\\|^2+\\frac{\\nu^2}2\\|u\\|^2$ ist\n$$f\\ge\\frac12\\big(\\|\\partial_tu\\|^2+\\langle\\mathcal L_0u,u\\rangle\\big).$$\n**Nach oben.** Dieselbe Ungleichung und $\\|u\\|^2\\le\\frac1{\\Lambda_0}\\langle\\mathcal L_0u,u\\rangle$ geben\n$$\\begin{aligned}\nf\\le{}&\\frac32\\|\\partial_tu\\|^2\\\\[2pt]\n&+\\Big(1+\\frac{\\nu^2}{\\Lambda_0}\\Big)\\langle\\mathcal L_0u,u\\rangle.\n\\end{aligned}$$\nAlso ist $f'\\le-Cf$ mit dem $C$ aus dem Ergebnis, und Gronwall gibt mit der unteren Schranke die Behauptung."
+   },
+   {
+    "id": "c",
+    "frage": "Seien $u(0)$ und $\\partial_tu(0)$ orthogonal zu $\\theta_0'$. Bestimme mit dem Spektralsatz die beste Rate: das größte $\\zeta(\\nu)$, sodass für jedes $\\eta<\\zeta(\\nu)$ alle solchen Lösungen in $H^1\\times L^2$ mindestens wie $e^{-\\eta t}$ abklingen.",
+    "tipp": "Für jeden Spektralwert $\\mu$ von $\\mathcal L_0$ bleibt eine gewöhnliche Differentialgleichung mit $\\lambda^2+\\nu\\lambda+\\mu=0$.",
+    "ergebnis": "$$\\zeta(\\nu)=\\begin{cases}\\dfrac\\nu2&\\nu^2\\le4\\Lambda_0,\\\\[8pt]\\dfrac\\nu2-\\sqrt{\\dfrac{\\nu^2}4-\\Lambda_0}&\\nu^2\\ge4\\Lambda_0.\\end{cases}$$",
+    "loesung": "Auf dem Komplement von $\\theta_0'$ liegt das Spektrum von $\\mathcal L_0$ in $[\\Lambda_0,\\infty)$ und enthält $\\Lambda_0$. Für jedes $\\mu$ darin sind die Exponenten\n$$\\lambda_\\pm(\\mu)=-\\frac\\nu2\\pm\\sqrt{\\frac{\\nu^2}4-\\mu}.$$\nDer größere Realteil ist am größten bei $\\mu=\\Lambda_0$, und dort ist er $-\\zeta(\\nu)$.\n\n**Die Rate wird erreicht.** Sei $\\eta<\\zeta(\\nu)$. Für $\\mu\\ge\\frac{\\nu^2}2$ ist die Lösung $e^{-\\nu t/2}$ mal einer Schwingung, in der Norm $|\\partial_tu|^2+\\mu|u|^2$ gleichmäßig in $\\mu$ beschränkt. Für die übrigen $\\mu$, eine kompakte Menge, ist $e^{\\eta t}$ mal der Lösung gleichmäßig beschränkt, weil alles stetig von $\\mu$ abhängt. Der Spektralsatz setzt das zusammen, und $\\|\\partial_tu\\|^2+\\langle\\mathcal L_0u,u\\rangle$ ist äquivalent zur Norm in $H^1\\times L^2$.\n\n**Mehr geht nicht.** Sei $w\\neq0$ aus dem Spektralraum zu $[\\Lambda_0,\\Lambda_0+\\delta]$.\n\nFür $\\nu^2>4\\Lambda_0$ und kleines $\\delta$ starte mit $u(0)=w$ und $\\partial_tu(0)=\\lambda_+(\\mathcal L_0)w$. Dann ist $u(t)=e^{t\\lambda_+(\\mathcal L_0)}w$ und\n$$\\|u(t)\\|\\ge e^{t\\lambda_+(\\Lambda_0+\\delta)}\\|w\\|.$$\nFür $\\delta\\to0$ geht der Exponent gegen $-\\zeta(\\nu)$.\n\nFür $\\nu^2\\le4\\Lambda_0$ hat für jedes $\\mu$ die Matrix, die $(u(0),\\partial_tu(0))$ auf $(u(t),\\partial_tu(t))$ abbildet, die Determinante $e^{-\\nu t}$ und für $\\mu\\in[\\Lambda_0,\\Lambda_0+\\delta]$ eine Norm von höchstens $C(1+t)e^{-\\nu t/2}$. Keine Lösung zu $u(0)=w$ kann also schneller fallen als $\\frac{c}{1+t}\\,e^{-\\nu t/2}$."
+   },
+   {
+    "id": "d",
+    "frage": "Es sei\n$$\\zeta(\\nu)=\\begin{cases}\\dfrac\\nu2&\\nu^2\\le4\\Lambda_0,\\\\[8pt]\\dfrac\\nu2-\\sqrt{\\dfrac{\\nu^2}4-\\Lambda_0}&\\nu^2\\ge4\\Lambda_0.\\end{cases}$$\nFür welches $\\nu$ ist $\\zeta(\\nu)$ am größten, und wie groß ist es dann?",
+    "tipp": "Erweitere im zweiten Fall mit der Summe.",
+    "ergebnis": "$$\\nu=2\\sqrt{\\Lambda_0},\\qquad\\zeta=\\sqrt{\\Lambda_0}.$$",
+    "loesung": "Im ersten Fall wächst $\\zeta$. Im zweiten ist\n$$\\zeta(\\nu)=\\frac{\\Lambda_0}{\\frac\\nu2+\\sqrt{\\frac{\\nu^2}4-\\Lambda_0}},$$\nund das fällt in $\\nu$. Das Maximum liegt also bei $\\nu=2\\sqrt{\\Lambda_0}$. Mehr Dämpfung macht das Abklingen ab dort langsamer."
+   },
+   {
+    "id": "e",
+    "frage": "Betrachte auf $H^1(\\mathbb R)\\times L^2(\\mathbb R)$ den Operator\n$$\\mathcal A(u,v)=(v,\\,-\\mathcal L_0u-\\nu v)$$\nmit Definitionsbereich $H^2(\\mathbb R)\\times H^1(\\mathbb R)$. Zeige, dass sein Spektrum einen Punkt $\\lambda\\neq0$ mit $\\operatorname{Re}\\lambda\\ge-\\frac\\nu2$ enthält.",
+    "tipp": "$\\Lambda_0$ liegt im Spektrum von $\\mathcal L_0$. Nimm dazu eine Weyl-Folge.",
+    "loesung": "Sei $\\lambda$ die Lösung von $\\lambda^2+\\nu\\lambda+\\Lambda_0=0$ mit dem größeren Realteil. Die Summe beider Lösungen ist $-\\nu$, also ist $\\operatorname{Re}\\lambda\\ge-\\frac\\nu2$. Wegen $\\Lambda_0>0$ ist $\\lambda\\neq0$.\n\nWeil $\\Lambda_0$ im Spektrum von $\\mathcal L_0$ liegt, gibt es $w_k\\in H^2(\\mathbb R)$ mit $\\|w_k\\|=1$ und $(\\mathcal L_0-\\Lambda_0)w_k\\to0$ in $L^2(\\mathbb R)$. Dann ist\n$$\\begin{aligned}\n&(\\mathcal A-\\lambda)(w_k,\\lambda w_k)\\\\[2pt]\n&\\ =\\big(0,\\,-(\\mathcal L_0+\\nu\\lambda+\\lambda^2)w_k\\big)\\\\[2pt]\n&\\ =\\big(0,\\,-(\\mathcal L_0-\\Lambda_0)w_k\\big)\\to0,\n\\end{aligned}$$\naber $(w_k,\\lambda w_k)$ geht nicht gegen $0$. Also liegt $\\lambda$ im Spektrum von $\\mathcal A$."
+   }
+  ]
+ },
+ {
+  "id": "neel-5",
+  "titel": "Die zeitperiodische Wand",
+  "reihe": "Néel-Wände",
+  "nummer": 5,
+  "studium": "Master",
+  "gebiet": "Differentialgleichungen",
+  "thema": "Partielle Differentialgleichungen",
+  "umfang": "lang",
+  "einleitung": "$\\langle\\cdot,\\cdot\\rangle$ und $\\|\\cdot\\|$ sind Skalarprodukt und Norm in $L^2(\\mathbb R)$. $(-\\Delta)^{1/2}$ hat das Fourier-Symbol $|\\xi|$, und\n$$\\nabla E(\\theta)=-\\theta''-\\sin\\theta\\,\\big(1+(-\\Delta)^{1/2}\\big)\\cos\\theta.$$\n\nSei $\\nu>0$, $T>0$ und $H\\in C^1(\\mathbb R)$ mit $H(t+\\frac T2)=-H(t)$. Die Wandgleichung ist\n$$\\partial_t^2\\theta+\\nu\\,\\partial_t\\theta+\\nabla E(\\theta)=\\varepsilon H(t)\\cos\\theta$$\nmit $\\theta(\\pm\\infty,t)=\\pm\\frac\\pi2$. Benutzen darfst du:\n\n- $\\theta_0$ ist glatt und ungerade mit $\\nabla E(\\theta_0)=0$, $\\theta_0(\\pm\\infty)=\\pm\\frac\\pi2$ und $\\|\\theta_0'\\|^2\\ge2$.\n- Die Linearisierung $\\mathcal L_0$ von $\\nabla E$ in $\\theta_0$ ist selbstadjungiert auf $H^2(\\mathbb R)$, und $\\mathcal L_0\\theta_0'=0$.\n- Auf dem Komplement von $\\theta_0'$ liegt das Spektrum von $\\mathcal L_0$ in $[\\Lambda_0,\\infty)$ mit $\\Lambda_0>0$.",
+  "teile": [
+   {
+    "id": "a",
+    "frage": "Sei $\\theta(x,t)$ eine Lösung der Wandgleichung. Zeige, dass auch $-\\theta(-x,t+\\frac T2)$ eine Lösung ist.",
+    "tipp": "Was passiert mit $\\nabla E(\\theta)$, wenn du $\\theta$ durch $-\\theta(-x)$ ersetzt?",
+    "loesung": "$\\sin$ ist ungerade, $\\cos$ gerade, und $(-\\Delta)^{1/2}$ vertauscht mit der Spiegelung. Für $\\tilde\\theta(x,t)=-\\theta(-x,t+\\frac T2)$ ist die linke Seite der Wandgleichung also das Negative der linken Seite für $\\theta$ in $(-x,t+\\frac T2)$, das heißt\n$$\\begin{aligned}\n&-\\varepsilon H(t+\\tfrac T2)\\cos\\theta(-x,t+\\tfrac T2)\\\\[2pt]\n&\\qquad=\\varepsilon H(t)\\cos\\tilde\\theta(x,t).\n\\end{aligned}$$\nDie Randwerte stimmen auch."
+   },
+   {
+    "id": "b",
+    "frage": "Sei $f\\in L^2(0,T;L^2(\\mathbb R))$ in der Zeit $T$-periodisch mit $\\langle f(t),\\theta_0'\\rangle=0$ für fast alle $t$. Zeige: Die Gleichung\n$$\\partial_t^2u+\\nu\\,\\partial_tu+\\mathcal L_0u=f$$\nhat genau eine $T$-periodische schwache Lösung $u$ mit $\\langle u(t),\\theta_0'\\rangle=0$, und in $L^2(0,T;L^2(\\mathbb R))$ gilt $\\|u\\|\\le C\\|f\\|$ mit\n$$C=\\begin{cases}\\dfrac1{\\nu\\sqrt{\\Lambda_0-\\nu^2/4}}&\\text{für }\\nu^2\\le2\\Lambda_0,\\\\[10pt]\\dfrac1{\\Lambda_0}&\\text{für }\\nu^2\\ge2\\Lambda_0.\\end{cases}$$",
+    "tipp": "Fourier-Reihe in $t$, Spektralsatz in $x$. Dann bleibt das Minimum von $|\\mu-k^2+i\\nu k|$ über $\\mu\\ge\\Lambda_0$ und $k\\in\\mathbb R$.",
+    "loesung": "Schreibe $f=\\sum_kf_ke^{ikt}$ mit $k\\in\\frac{2\\pi}T\\mathbb Z$ und genauso $u$. Dann heißt die Gleichung für jedes $k$\n$$(\\mathcal L_0-k^2+i\\nu k)\\,u_k=f_k.$$\nNach dem Spektralsatz ist das auf dem Komplement von $\\theta_0'$ eindeutig lösbar mit $\\|u_k\\|\\le C\\|f_k\\|$, wenn $|\\mu-k^2+i\\nu k|\\ge\\frac1C$ für alle $\\mu\\ge\\Lambda_0$ gilt. Parseval setzt das zusammen.\n\n**Das Minimum.** In $k^2\\ge0$ ist\n$$(\\mu-k^2)^2+\\nu^2k^2$$\nein quadratisches Polynom mit Scheitel bei $k^2=\\mu-\\frac{\\nu^2}2$. Das Minimum ist also\n$$\\begin{cases}\\nu^2\\big(\\mu-\\frac{\\nu^2}4\\big)&\\text{für }\\mu\\ge\\frac{\\nu^2}2,\\\\[4pt]\\mu^2&\\text{für }\\mu\\le\\frac{\\nu^2}2.\\end{cases}$$\nBeides wächst in $\\mu$, und bei $\\mu=\\frac{\\nu^2}2$ stimmen die Werte überein. Über $\\mu\\ge\\Lambda_0$ wird das Minimum bei $\\mu=\\Lambda_0$ angenommen. Das gibt die beiden Fälle."
+   },
+   {
+    "id": "c",
+    "frage": "Setze $\\theta(x,t)=\\theta_0(x+\\varepsilon Y(t))+\\varepsilon\\rho(x,t)$ mit $\\langle\\rho(t),\\theta_0'\\rangle=0$ in die Wandgleichung ein. Leite aus der Ordnung $\\varepsilon$ eine Gleichung für $Y$ her. Warum hat sie eine $T$-periodische Lösung? Bestimme für $H(t)=\\cos\\omega t$ mit $\\omega=\\frac{2\\pi}T$ die Amplitude von $Y$ und schätze sie nach oben ab.",
+    "tipp": "Bilde das Skalarprodukt mit $\\theta_0'$. Was ist $\\int_{\\mathbb R}\\theta_0'\\cos\\theta_0\\,dx$?",
+    "ergebnis": "$$Y''+\\nu Y'=\\frac2{\\|\\theta_0'\\|^2}\\,H,$$\nund die Amplitude ist\n$$\\frac2{\\|\\theta_0'\\|^2\\,\\omega\\sqrt{\\omega^2+\\nu^2}}\\le\\frac1{\\omega\\sqrt{\\omega^2+\\nu^2}}.$$",
+    "loesung": "Es ist $\\theta=\\theta_0+\\varepsilon(Y\\theta_0'+\\rho)+O(\\varepsilon^2)$. Wegen $\\mathcal L_0\\theta_0'=0$ steht in der Ordnung $\\varepsilon$\n$$\\begin{aligned}\n&(Y''+\\nu Y')\\,\\theta_0'+\\partial_t^2\\rho+\\nu\\,\\partial_t\\rho+\\mathcal L_0\\rho\\\\[2pt]\n&\\qquad=H\\cos\\theta_0.\n\\end{aligned}$$\nIm Skalarprodukt mit $\\theta_0'$ fallen alle Terme mit $\\rho$ weg, und rechts steht\n$$\\begin{aligned}\n&H\\int_{\\mathbb R}\\theta_0'\\cos\\theta_0\\,dx\\\\[2pt]\n&\\quad=H\\,\\big[\\sin\\theta_0\\big]_{-\\infty}^\\infty=2H.\n\\end{aligned}$$\n\n**Periodische Lösung.** Die Gleichung für $Y'$ hat genau eine $T$-periodische Lösung. Integriert man sie über eine Periode, folgt $\\int_0^TY'\\,dt=\\frac2{\\nu\\|\\theta_0'\\|^2}\\int_0^TH\\,dt=0$, weil $H(t+\\frac T2)=-H(t)$ ist. Also ist auch $Y$ periodisch.\n\n**Amplitude.** Für $H=\\operatorname{Re}e^{i\\omega t}$ ist die Amplitude die rechte Seite geteilt durch $|-\\omega^2+i\\nu\\omega|$. Die Schranke ist $\\|\\theta_0'\\|^2\\ge2$."
+   },
+   {
+    "id": "d",
+    "frage": "Nenne eine $T$-periodische Funktion $f(x,t)$ symmetrisch, wenn $f(x,t)=-f(-x,t+\\frac T2)$ gilt, und ein $T$-periodisches $X(t)$, wenn $X(t)=-X(t+\\frac T2)$ gilt. Seien\n\n- $Z$ die symmetrischen Funktionen in $C^0(\\mathbb R;H^1(\\mathbb R))$,\n- $C^2_s$ die symmetrischen $X\\in C^2(\\mathbb R)$,\n- $D$ der Raum aller $T$-periodischen $u\\in C^0H^2\\cap C^1H^1\\cap C^2L^2$ mit $\\langle u(t),\\theta_0'\\rangle=0$ und $(\\partial_t^2-\\partial_x^2)u\\in C^0H^1$, und $D_s$ die symmetrischen darin.\n\nBenutzen darfst du: $\\partial_t^2+\\nu\\,\\partial_t+\\mathcal L_0$ bildet $D$ stetig und bijektiv auf die $T$-periodischen $f\\in C^0H^1$ mit $\\langle f(t),\\theta_0'\\rangle=0$ ab. Setzt man\n$$\\theta(x,t)=\\theta_0(x+X(t))+\\chi(x,t)$$\nin die Wandgleichung ein, dann ist die Differenz beider Seiten eine $C^1$-Abbildung $G(\\chi,X,\\varepsilon)$ von $D_s\\times C^2_s\\times\\mathbb R$ nach $Z$.\n\nZeige: Für kleine $\\varepsilon$ hat die Wandgleichung eine $T$-periodische Lösung dieser Form. An welcher Stelle brauchst du die Symmetrie?",
+    "tipp": "Zerlege die Ableitung bei $\\varepsilon=0$ in einen Teil in Richtung $\\theta_0'$ und einen Teil senkrecht dazu.",
+    "loesung": "Es ist $G(0,0,0)=0$, und die Ableitung nach $(\\chi,X)$ in $(0,0,0)$ ist\n$$\\begin{aligned}\n(\\rho,Y)\\mapsto{}&(Y''+\\nu Y')\\,\\theta_0'\\\\[2pt]\n&+(\\partial_t^2+\\nu\\,\\partial_t+\\mathcal L_0)\\rho.\n\\end{aligned}$$\nZu zeigen ist, dass sie $D_s\\times C^2_s$ bijektiv auf $Z$ abbildet. Dann ist sie nach Banach ein Isomorphismus, und der Satz über implizite Funktionen gibt die Lösung. Sei also $f\\in Z$.\n\n**Richtung $\\theta_0'$.** Es muss gelten\n$$Y''+\\nu Y'=g,\\qquad g(t)=\\frac{\\langle f(t),\\theta_0'\\rangle}{\\|\\theta_0'\\|^2}.$$\n$\\theta_0'$ ist gerade und $f$ symmetrisch, also ist $g(t+\\frac T2)=-g(t)$ und $\\int_0^Tg\\,dt=0$. Für $Y'$ gibt es genau eine periodische Lösung, sie ist symmetrisch und hat Mittelwert null. Also ist $Y$ periodisch, und die freie Konstante ist durch $Y(t+\\frac T2)=-Y(t)$ festgelegt.\n\n**Senkrecht dazu.** Es bleibt\n$$(\\partial_t^2+\\nu\\,\\partial_t+\\mathcal L_0)\\rho=f-g\\,\\theta_0'.$$\nDas hat genau eine Lösung $\\rho\\in D$. Mit $\\rho$ löst auch $-\\rho(-x,t+\\frac T2)$ dieselbe Gleichung, also ist $\\rho$ symmetrisch.\n\n**Wozu die Symmetrie?** Sie wird zweimal gebraucht. Ohne sie müsste $\\int_0^Tg\\,dt$ nicht null sein, und die Ableitung wäre nicht surjektiv. Außerdem wären konstante $Y$ erlaubt, also Verschiebungen der Wand, und die Ableitung wäre nicht injektiv."
+   },
+   {
+    "id": "e",
+    "frage": "Sei $H$ jetzt nur stetig und $\\theta$ eine glatte Lösung der Wandgleichung, deren Ableitungen für $|x|\\to\\infty$ schnell genug abfallen. Zeige für\n$$P(t)=\\int_{\\mathbb R}\\partial_t\\theta\\,\\partial_x\\theta\\,dx$$\ndie Gleichung $P'+\\nu P=2\\varepsilon H$. Sei nun $H$ konstant und $\\theta(x,t)=\\varphi(x-ct)$. Bestimme $c$.",
+    "tipp": "Teste mit $\\partial_x\\theta$. Was sagt die Translationsinvarianz von $E$ über $\\langle\\nabla E(\\theta),\\partial_x\\theta\\rangle$?",
+    "ergebnis": "$$c=-\\frac{2\\varepsilon H}{\\nu\\,\\|\\varphi'\\|^2}.$$",
+    "loesung": "Es ist\n$$\\begin{aligned}\nP'&=\\int_{\\mathbb R}\\partial_t^2\\theta\\,\\partial_x\\theta\\,dx+\\frac12\\int_{\\mathbb R}\\partial_x(\\partial_t\\theta)^2\\,dx\\\\[2pt]\n&=\\int_{\\mathbb R}\\partial_t^2\\theta\\,\\partial_x\\theta\\,dx.\n\\end{aligned}$$\n$E(\\theta(\\cdot+h,t))$ hängt nicht von $h$ ab, also ist $\\langle\\nabla E(\\theta),\\partial_x\\theta\\rangle=0$. Die Wandgleichung, getestet mit $\\partial_x\\theta$, gibt\n$$\\begin{aligned}\nP'+\\nu P&=\\varepsilon H\\int_{\\mathbb R}\\cos\\theta\\,\\partial_x\\theta\\,dx\\\\[2pt]\n&=2\\varepsilon H.\n\\end{aligned}$$\n\nFür $\\theta=\\varphi(x-ct)$ ist $\\partial_t\\theta=-c\\varphi'$, also $P=-c\\|\\varphi'\\|^2$ konstant. Damit ist $-\\nu c\\,\\|\\varphi'\\|^2=2\\varepsilon H$."
+   }
+  ]
  }
 ]
