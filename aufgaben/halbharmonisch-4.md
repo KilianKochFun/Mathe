@@ -2,7 +2,7 @@
 titel: Der Stabilitätssatz
 reihe: Halbharmonische Abbildungen
 nummer: 4
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: lang

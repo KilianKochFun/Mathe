@@ -2,7 +2,7 @@
 titel: Bubbling und der Fluss
 reihe: Halbharmonische Abbildungen
 nummer: 5
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Geometrische Flüsse
 umfang: lang

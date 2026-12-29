@@ -2,7 +2,7 @@
 titel: Wann gilt Gleichheit?
 reihe: Halbharmonische Abbildungen
 nummer: 2
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: mittel

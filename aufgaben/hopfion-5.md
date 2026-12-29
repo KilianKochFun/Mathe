@@ -2,7 +2,7 @@
 titel: Unendlich viele Hopfionen
 reihe: Hopfionen
 nummer: 5
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: mittel

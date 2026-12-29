@@ -2,7 +2,7 @@
 titel: Die Spektrallücke
 reihe: Néel-Wände
 nummer: 3
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: mittel

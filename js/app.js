@@ -62,7 +62,7 @@ function uebersicht() {
     <nav class="gebiete" aria-label="Gebiet">${knopf('Alle', '', '', !gebiet, alle.length)}${gebiete(alle).map(g => knopf(g, g, '', g === gebiet, auswahl(alle, { gebiet: g }).length)).join('')}</nav>
     ${unter.length > 1 ? `<nav class="themen" aria-label="Thema">${knopf('Alle', gebiet, '', !thema)}${unter.map(x => knopf(x, gebiet, x, x === thema, auswahl(alle, { gebiet, thema: x }).length)).join('')}</nav>` : ''}
     <div class="zeile"><span class="leise">${liste.length} ${liste.length === 1 ? 'Reihe' : 'Reihen'}</span>
-      <label class="leise">Studium <select data-studium>${['Alle', ...STUDIUM].map(s => `<option${s === (wahl.studium || 'Alle') ? ' selected' : ''}>${s}</option>`).join('')}</select></label></div>
+      <label class="leise">Niveau <select data-studium>${['Alle', ...STUDIUM].map(s => `<option${s === (wahl.studium || 'Alle') ? ' selected' : ''}>${s}</option>`).join('')}</select></label></div>
     ${liste.map(reihe).join('') || '<p class="leise">Dazu gibt es hier noch keine Aufgaben.</p>'}
     <p class="leise fuss">${k ? ({ 'läuft': 'Lernstand wird abgeglichen …', gleich: 'Lernstand ist im Konto gespeichert.', fehler: 'Lernstand ist hier gespeichert und kommt ins Konto, sobald wieder Verbindung da ist.' })[k.zustand] : 'Dein Lernstand liegt nur in diesem Browser.'}</p>`;
   app.querySelector('[data-studium]').onchange = ev => {

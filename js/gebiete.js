@@ -1,5 +1,6 @@
 // Einteilung der Aufgaben. Auf der Seite erscheint nur, wozu es Aufgaben gibt.
-export const STUDIUM = ['Bachelor', 'Master'];
+// Forschung: folgt einem aktuellen Paper
+export const STUDIUM = ['Bachelor', 'Master', 'Forschung'];
 export const UMFANG = ['kurz', 'mittel', 'lang'];
 export const GEBIETE = {
   Analysis: ['Analysis I–III', 'Maßtheorie', 'Fourieranalysis', 'Funktionentheorie', 'Funktionalanalysis'],

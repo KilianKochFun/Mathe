@@ -2,7 +2,7 @@
 titel: Energie und Grad
 reihe: Halbharmonische Abbildungen
 nummer: 1
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: kurz

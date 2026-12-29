@@ -2,7 +2,7 @@
 titel: Die zeitperiodische Wand
 reihe: Néel-Wände
 nummer: 5
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Partielle Differentialgleichungen
 umfang: lang

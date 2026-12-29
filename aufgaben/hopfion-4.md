@@ -2,7 +2,7 @@
 titel: Wann zerfällt eine Minimalfolge?
 reihe: Hopfionen
 nummer: 4
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: mittel

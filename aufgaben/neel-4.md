@@ -2,7 +2,7 @@
 titel: Gedämpfte Wellengleichung
 reihe: Néel-Wände
 nummer: 4
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Partielle Differentialgleichungen
 umfang: lang

@@ -2,7 +2,7 @@
 titel: Skalierung und Eindeutigkeit
 reihe: Néel-Wände
 nummer: 1
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: kurz

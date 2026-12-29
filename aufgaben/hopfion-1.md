@@ -2,7 +2,7 @@
 titel: Energie und Skalierung
 reihe: Hopfionen
 nummer: 1
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: mittel

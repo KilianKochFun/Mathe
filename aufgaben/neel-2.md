@@ -2,7 +2,7 @@
 titel: Zweite Variation
 reihe: Néel-Wände
 nummer: 2
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: mittel

@@ -10,7 +10,7 @@ Direkt auf `main` arbeiten; ein Push ist live.
 aus den Obsidian-Notizen übernehmen, keine persönlichen Notizen oder Fehlerlisten.
 
 1. Datei `aufgaben/<id>.md` anlegen (Vorlage: `aufgaben/benford-1.md`).
-   Kopf: `titel`, `studium` (Bachelor/Master), `gebiet` und `thema` (aus
+   Kopf: `titel`, `studium` (Bachelor/Master/Forschung, auf der Seite „Niveau“; Forschung = folgt einem aktuellen Paper), `gebiet` und `thema` (aus
    `js/gebiete.js`), `umfang` (kurz/mittel/lang), optional `reihe` + `nummer`.
    Danach Einleitung, je Teil `## (a)` mit Frage, `### Tipp`, `### Ergebnis`,
    `### Lösung` (Lösung ist Pflicht).

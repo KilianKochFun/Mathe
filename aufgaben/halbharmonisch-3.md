@@ -2,7 +2,7 @@
 titel: Poisson-Fortsetzung und Möbius-Invarianz
 reihe: Halbharmonische Abbildungen
 nummer: 3
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: mittel

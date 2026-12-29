@@ -2,7 +2,7 @@
 titel: Die obere Schranke
 reihe: Hopfionen
 nummer: 3
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: lang

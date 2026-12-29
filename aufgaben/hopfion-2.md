@@ -2,7 +2,7 @@
 titel: Die untere Schranke
 reihe: Hopfionen
 nummer: 2
-studium: Master
+studium: Forschung
 gebiet: Differentialgleichungen
 thema: Variationsrechnung
 umfang: mittel
